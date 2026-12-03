@@ -1,0 +1,689 @@
+{
+  "study": "N5 disjoint frequency-stratified query families; offline Astra annotations",
+  "metrics": {
+    "v3": {
+      "queries": 160,
+      "model_fallback_queries": 0,
+      "families": {
+        "exact_filters": 0.5604960274072452,
+        "exact_with_unresolved": 0.1332731977549385,
+        "filter_precision": 0.8914493746548872,
+        "filter_recall": 0.6962177350472262,
+        "coverage": 0.5965802901086082,
+        "false_apply_on_empty": 0.09217502529732086
+      },
+      "traffic": {
+        "exact_filters": 0.7837077083137998,
+        "exact_with_unresolved": 0.4097871231654364,
+        "filter_precision": 0.8884369943060849,
+        "filter_recall": 0.842303131352046,
+        "coverage": 0.5551105472982902,
+        "false_apply_on_empty": 0.14835001489030472
+      },
+      "latency_ms": {
+        "p50": 1.1427909998928953,
+        "p95": 1.9622499999059073
+      }
+    },
+    "v5_frozen": {
+      "queries": 160,
+      "model_fallback_queries": 0,
+      "families": {
+        "exact_filters": 0.5604960274072452,
+        "exact_with_unresolved": 0.1332731977549385,
+        "filter_precision": 0.8914493746548872,
+        "filter_recall": 0.6962177350472262,
+        "coverage": 0.5965802901086082,
+        "false_apply_on_empty": 0.09217502529732086
+      },
+      "traffic": {
+        "exact_filters": 0.7837077083137998,
+        "exact_with_unresolved": 0.4097871231654364,
+        "filter_precision": 0.8884369943060849,
+        "filter_recall": 0.842303131352046,
+        "coverage": 0.5551105472982902,
+        "false_apply_on_empty": 0.14835001489030472
+      },
+      "latency_ms": {
+        "p50": 1.0775840000860626,
+        "p95": 1.8140829999993002
+      }
+    },
+    "v5_control": {
+      "queries": 160,
+      "model_fallback_queries": 0,
+      "families": {
+        "exact_filters": 0.5604960274072452,
+        "exact_with_unresolved": 0.1332731977549385,
+        "filter_precision": 0.8914493746548872,
+        "filter_recall": 0.6962177350472262,
+        "coverage": 0.5965802901086082,
+        "false_apply_on_empty": 0.09217502529732086
+      },
+      "traffic": {
+        "exact_filters": 0.7837077083137998,
+        "exact_with_unresolved": 0.4097871231654364,
+        "filter_precision": 0.8884369943060849,
+        "filter_recall": 0.842303131352046,
+        "coverage": 0.5551105472982902,
+        "false_apply_on_empty": 0.14835001489030472
+      },
+      "latency_ms": {
+        "p50": 1.107958999909897,
+        "p95": 1.8383340000127646
+      }
+    },
+    "v5_control_fixed": {
+      "queries": 160,
+      "model_fallback_queries": 0,
+      "families": {
+        "exact_filters": 0.5593651140753698,
+        "exact_with_unresolved": 0.1332731977549385,
+        "filter_precision": 0.8913400501260291,
+        "filter_recall": 0.6954319631155668,
+        "coverage": 0.5954493767767327,
+        "false_apply_on_empty": 0.09217502529732086
+      },
+      "traffic": {
+        "exact_filters": 0.7738598518055018,
+        "exact_with_unresolved": 0.4097871231654364,
+        "filter_precision": 0.8872424608239593,
+        "filter_recall": 0.8322594131510729,
+        "coverage": 0.5452626907899922,
+        "false_apply_on_empty": 0.14835001489030472
+      },
+      "latency_ms": {
+        "p50": 1.0956670000723534,
+        "p95": 1.7586250000931614
+      }
+    },
+    "v5_qwen": {
+      "queries": 160,
+      "model_fallback_queries": 0,
+      "families": {
+        "exact_filters": 0.5616269407391207,
+        "exact_with_unresolved": 0.13440411108681402,
+        "filter_precision": 0.8915584794185097,
+        "filter_recall": 0.6970035069788855,
+        "coverage": 0.5977112034404838,
+        "false_apply_on_empty": 0.09217502529732086
+      },
+      "traffic": {
+        "exact_filters": 0.7875720570702205,
+        "exact_with_unresolved": 0.4136514719218572,
+        "filter_precision": 0.8888988495687346,
+        "filter_recall": 0.8462443372283773,
+        "coverage": 0.558974896054711,
+        "false_apply_on_empty": 0.14835001489030472
+      },
+      "latency_ms": {
+        "p50": 1.0977500000990403,
+        "p95": 1.8089580000832939
+      }
+    },
+    "v5_qwen_fixed": {
+      "queries": 160,
+      "model_fallback_queries": 0,
+      "families": {
+        "exact_filters": 0.5593651140753698,
+        "exact_with_unresolved": 0.1332731977549385,
+        "filter_precision": 0.8913400501260291,
+        "filter_recall": 0.6954319631155668,
+        "coverage": 0.5954493767767327,
+        "false_apply_on_empty": 0.09217502529732086
+      },
+      "traffic": {
+        "exact_filters": 0.7738598518055018,
+        "exact_with_unresolved": 0.4097871231654364,
+        "filter_precision": 0.8872424608239593,
+        "filter_recall": 0.8322594131510729,
+        "coverage": 0.5452626907899922,
+        "false_apply_on_empty": 0.14835001489030472
+      },
+      "latency_ms": {
+        "p50": 1.120749999927284,
+        "p95": 1.8079999999827123
+      }
+    },
+    "v5_qwen_hidden": {
+      "queries": 160,
+      "model_fallback_queries": 0,
+      "families": {
+        "exact_filters": 0.5616269407391207,
+        "exact_with_unresolved": 0.13440411108681402,
+        "filter_precision": 0.8915584794185097,
+        "filter_recall": 0.6970035069788855,
+        "coverage": 0.5977112034404838,
+        "false_apply_on_empty": 0.09217502529732086
+      },
+      "traffic": {
+        "exact_filters": 0.7875720570702205,
+        "exact_with_unresolved": 0.4136514719218572,
+        "filter_precision": 0.8888988495687346,
+        "filter_recall": 0.8462443372283773,
+        "coverage": 0.558974896054711,
+        "false_apply_on_empty": 0.14835001489030472
+      },
+      "latency_ms": {
+        "p50": 1.0977500000990403,
+        "p95": 1.8089580000832939
+      }
+    }
+  },
+  "thresholds": {
+    "v3": 0.995,
+    "v5_frozen": 0.995,
+    "v5_control": 0.99,
+    "v5_qwen": 0.99
+  },
+  "hidden_threshold": 0.95,
+  "raw_exact": {
+    "v3": 107,
+    "v5_frozen": 107,
+    "v5_control": 107,
+    "v5_control_fixed": 106,
+    "v5_qwen": 108,
+    "v5_qwen_fixed": 106,
+    "v5_qwen_hidden": 108
+  },
+  "v5_qwen_vs_v3": {
+    "wins": 1,
+    "ties": 159,
+    "losses": 0
+  },
+  "hidden": {
+    "all": {
+      "gold": 57,
+      "predicted": 0,
+      "tp": 0,
+      "f1": 0.0
+    },
+    "ownership_condition": {
+      "gold": 0,
+      "predicted": 0,
+      "tp": 0,
+      "f1": null
+    },
+    "vehicle_condition": {
+      "gold": 14,
+      "predicted": 0,
+      "tp": 0,
+      "f1": 0.0
+    },
+    "provenance": {
+      "gold": 3,
+      "predicted": 0,
+      "tp": 0,
+      "f1": 0.0
+    },
+    "equipment_feature": {
+      "gold": 4,
+      "predicted": 0,
+      "tp": 0,
+      "f1": 0.0
+    },
+    "transaction_condition": {
+      "gold": 21,
+      "predicted": 0,
+      "tp": 0,
+      "f1": 0.0
+    },
+    "other": {
+      "gold": 15,
+      "predicted": 0,
+      "tp": 0,
+      "f1": 0.0
+    }
+  },
+  "comparisons": {
+    "v5_frozen_vs_v3": {
+      "families": {
+        "filter_precision": {
+          "difference": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_replicates": 2000
+        },
+        "filter_recall": {
+          "difference": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_replicates": 2000
+        },
+        "exact_filters": {
+          "difference": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_replicates": 2000
+        }
+      },
+      "traffic": {
+        "filter_precision": {
+          "difference": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_replicates": 2000
+        },
+        "filter_recall": {
+          "difference": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_replicates": 2000
+        },
+        "exact_filters": {
+          "difference": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_replicates": 2000
+        }
+      }
+    },
+    "v5_control_vs_v5_frozen": {
+      "families": {
+        "filter_precision": {
+          "difference": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_replicates": 2000
+        },
+        "filter_recall": {
+          "difference": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_replicates": 2000
+        },
+        "exact_filters": {
+          "difference": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_replicates": 2000
+        }
+      },
+      "traffic": {
+        "filter_precision": {
+          "difference": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_replicates": 2000
+        },
+        "filter_recall": {
+          "difference": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_replicates": 2000
+        },
+        "exact_filters": {
+          "difference": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_replicates": 2000
+        }
+      }
+    },
+    "v5_qwen_vs_v3": {
+      "families": {
+        "filter_precision": {
+          "difference": 0.00010910476362258059,
+          "ci95": [
+            0.0,
+            0.0004256512373924659
+          ],
+          "valid_replicates": 2000
+        },
+        "filter_recall": {
+          "difference": 0.000785771931659407,
+          "ci95": [
+            0.0,
+            0.002614303094027326
+          ],
+          "valid_replicates": 2000
+        },
+        "exact_filters": {
+          "difference": 0.0011309133318754272,
+          "ci95": [
+            0.0,
+            0.0033927399956265036
+          ],
+          "valid_replicates": 2000
+        }
+      },
+      "traffic": {
+        "filter_precision": {
+          "difference": 0.00046185526264952426,
+          "ci95": [
+            0.0,
+            0.0020757072659604026
+          ],
+          "valid_replicates": 2000
+        },
+        "filter_recall": {
+          "difference": 0.0039412058763312885,
+          "ci95": [
+            0.0,
+            0.014246158255728725
+          ],
+          "valid_replicates": 2000
+        },
+        "exact_filters": {
+          "difference": 0.0038643487564207213,
+          "ci95": [
+            0.0,
+            0.013625122446462634
+          ],
+          "valid_replicates": 2000
+        }
+      }
+    },
+    "v5_qwen_vs_v5_control": {
+      "families": {
+        "filter_precision": {
+          "difference": 0.00010910476362258059,
+          "ci95": [
+            0.0,
+            0.0004256512373924659
+          ],
+          "valid_replicates": 2000
+        },
+        "filter_recall": {
+          "difference": 0.000785771931659407,
+          "ci95": [
+            0.0,
+            0.002614303094027326
+          ],
+          "valid_replicates": 2000
+        },
+        "exact_filters": {
+          "difference": 0.0011309133318754272,
+          "ci95": [
+            0.0,
+            0.0033927399956265036
+          ],
+          "valid_replicates": 2000
+        }
+      },
+      "traffic": {
+        "filter_precision": {
+          "difference": 0.00046185526264952426,
+          "ci95": [
+            0.0,
+            0.0020757072659604026
+          ],
+          "valid_replicates": 2000
+        },
+        "filter_recall": {
+          "difference": 0.0039412058763312885,
+          "ci95": [
+            0.0,
+            0.014246158255728725
+          ],
+          "valid_replicates": 2000
+        },
+        "exact_filters": {
+          "difference": 0.0038643487564207213,
+          "ci95": [
+            0.0,
+            0.013625122446462634
+          ],
+          "valid_replicates": 2000
+        }
+      }
+    },
+    "v5_qwen_fixed_vs_v5_control_fixed": {
+      "families": {
+        "filter_precision": {
+          "difference": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_replicates": 2000
+        },
+        "filter_recall": {
+          "difference": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_replicates": 2000
+        },
+        "exact_filters": {
+          "difference": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_replicates": 2000
+        }
+      },
+      "traffic": {
+        "filter_precision": {
+          "difference": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_replicates": 2000
+        },
+        "filter_recall": {
+          "difference": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_replicates": 2000
+        },
+        "exact_filters": {
+          "difference": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_replicates": 2000
+        }
+      }
+    }
+  },
+  "candidate_coverage": {
+    "v3": {
+      "gold": 190,
+      "supplied": 143,
+      "recall": 0.7526315789473684,
+      "by_attribute": {
+        "110000": {
+          "gold": 69,
+          "supplied": 60
+        },
+        "164669": {
+          "gold": 18,
+          "supplied": 16
+        },
+        "110001": {
+          "gold": 65,
+          "supplied": 37
+        },
+        "110008": {
+          "gold": 8,
+          "supplied": 8
+        },
+        "110006": {
+          "gold": 5,
+          "supplied": 2
+        },
+        "110007": {
+          "gold": 1,
+          "supplied": 1
+        },
+        "110003": {
+          "gold": 14,
+          "supplied": 10
+        },
+        "110012": {
+          "gold": 7,
+          "supplied": 6
+        },
+        "633": {
+          "gold": 2,
+          "supplied": 2
+        },
+        "2687": {
+          "gold": 1,
+          "supplied": 1
+        }
+      }
+    },
+    "v5": {
+      "gold": 190,
+      "supplied": 143,
+      "recall": 0.7526315789473684,
+      "by_attribute": {
+        "110000": {
+          "gold": 69,
+          "supplied": 60
+        },
+        "164669": {
+          "gold": 18,
+          "supplied": 16
+        },
+        "110001": {
+          "gold": 65,
+          "supplied": 37
+        },
+        "110008": {
+          "gold": 8,
+          "supplied": 8
+        },
+        "110006": {
+          "gold": 5,
+          "supplied": 2
+        },
+        "110007": {
+          "gold": 1,
+          "supplied": 1
+        },
+        "110003": {
+          "gold": 14,
+          "supplied": 10
+        },
+        "110012": {
+          "gold": 7,
+          "supplied": 6
+        },
+        "633": {
+          "gold": 2,
+          "supplied": 2
+        },
+        "2687": {
+          "gold": 1,
+          "supplied": 1
+        }
+      }
+    }
+  },
+  "promotion_gate": {
+    "filter_precision": true,
+    "filter_recall": false,
+    "exact_filters": true
+  },
+  "promoted": false,
+  "dev": {
+    "families": 80
+  },
+  "model_sha256": {
+    "v3": "93410a1d02d566f52320865eb52efd581267b42d3fae90dcbccd4c14ddf49679",
+    "v5_frozen": "93410a1d02d566f52320865eb52efd581267b42d3fae90dcbccd4c14ddf49679",
+    "v5_control": "f8af01705774fc45321fe82cc0a66aa18766d85206539d5dbf94b28205f04086",
+    "v5_qwen": "2e7b9b26d659c89a78f9850bc1bf0acfff7f48e1773bd9b54a3637f0e141c8ce",
+    "hidden": "230bf71d11f0cace9d904262ed4a39fd4280a44e1c8c7ddddc59238531fd6b38"
+  },
+  "audited_rows": 86,
+  "bio_training": {
+    "positive_queries": 23,
+    "negative_queries": 63,
+    "steps": 200,
+    "device": "cpu"
+  },
+  "population": {
+    "scope": "Output behavior across the search export; no reference filters",
+    "totals": {
+      "texts": {
+        "inputs": 70323,
+        "filters": 40898,
+        "hidden": 0
+      },
+      "search_events": {
+        "inputs": 1370084,
+        "filters": 556312,
+        "hidden": 0
+      }
+    },
+    "hidden_types": {
+      "texts": {},
+      "search_events": {}
+    },
+    "archive_sha256": "540493dc05dc2f1708a133acd100e17739c2cab53c000881c88cf448ddb1e7ab"
+  },
+  "blind_overlap": {
+    "queries": 32,
+    "filter_set_matches": 29,
+    "hidden_span_set_matches": 28,
+    "adjudicated": 7
+  },
+  "discovery": {
+    "scope": "Development-only Qwen proposals; discovered inputs are not a population sample",
+    "queries": 400,
+    "responses": {
+      "qwen_candidate": 310,
+      "invalid_response": 90
+    },
+    "proposed_hidden_spans": {
+      "equipment_feature": 10,
+      "transaction_condition": 15,
+      "other": 6,
+      "provenance": 9,
+      "ownership_condition": 22,
+      "vehicle_condition": 7
+    },
+    "distinct_evidence_phrases": {
+      "vehicle_condition": 7,
+      "other": 5,
+      "provenance": 9,
+      "transaction_condition": 12,
+      "ownership_condition": 22,
+      "equipment_feature": 10
+    },
+    "inference_seconds": 1207.444797625,
+    "prompt_revisions": [
+      "f179fcbb674d22250e89e01e94c9be818a4eccb14b893a252c79447a0a10a371"
+    ],
+    "model_revisions": [
+      "4dcb3d101c2a062e5c1d4bb173588c54ea6c4d25"
+    ],
+    "batch_sizes": [
+      12
+    ]
+  }
+}

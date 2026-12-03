@@ -75,7 +75,7 @@ def train(catalog, propose, args, read_rows):
     eligible = {"reviewed"}
     if args.linker == "v2":
         eligible.add("qwen_consensus")
-    if args.linker in {"v3", "v4"}:
+    if args.linker in {"v3", "v4", "v5"}:
         eligible.add("audited_pairs")
     if any(row.get("status") not in eligible for row in pseudo):
         raise ValueError("Expected reviewed examples for this linker")
@@ -98,7 +98,7 @@ def train(catalog, propose, args, read_rows):
     if args.linker == "v1":
         reference = {label: reference[label] + weak[label] for label in (0, 1)}
         weak = {0: [], 1: []}
-    distinct_weak = args.linker in {"v3", "v4"}
+    distinct_weak = args.linker in {"v3", "v4", "v5"}
     if distinct_weak:
         weak = {label: list(dict.fromkeys(weak[label])) for label in (0, 1)}
     for _ in range(args.steps):
@@ -128,14 +128,9 @@ def student_runner(catalog, model_path, propose, assemble, threshold=0.5, allow_
     tokenizer = AutoTokenizer.from_pretrained(model_path, local_files_only=True)
     model = AutoModelForSequenceClassification.from_pretrained(model_path, local_files_only=True).eval()
 
-    def infer(query):
-        baseline, options = propose(catalog, query)
+    def choose(baseline, options, probabilities, threshold):
         if not options:
             return baseline
-        inputs = tokenizer([query] * len(options), [description(row) for row in options],
-                           padding=True, truncation=True, max_length=128, return_tensors="pt")
-        with torch.inference_mode():
-            probabilities = model(**inputs).logits.softmax(dim=-1)[:, 1].tolist()
         ranked = sorted(zip(probabilities, options, strict=True), key=lambda item: -item[0])
         choices = []
         attributes, spans = set(), {}
@@ -148,4 +143,28 @@ def student_runner(catalog, model_path, propose, assemble, threshold=0.5, allow_
                 spans[span] = attr
                 choices.append(row)
         return assemble(baseline, choices, allow_linked=allow_linked)
+
+    def infer_batch(queries, *, at=threshold):
+        prepared = [propose(catalog, query) for query in queries]
+        pairs = [(query, description(row)) for query, (_, options) in zip(queries, prepared, strict=True)
+                 for row in options]
+        probabilities = []
+        if pairs:
+            left, right = zip(*pairs, strict=True)
+            inputs = tokenizer(list(left), list(right), padding=True, truncation=True, max_length=128,
+                               return_tensors="pt")
+            with torch.inference_mode():
+                probabilities = model(**inputs).logits.softmax(dim=-1)[:, 1].tolist()
+        offset = 0
+        output = []
+        for baseline, options in prepared:
+            end = offset + len(options)
+            output.append(choose(baseline, options, probabilities[offset:end], at))
+            offset = end
+        return output
+
+    def infer(query, *, at=threshold):
+        return infer_batch([query], at=at)[0]
+
+    infer.batch = infer_batch
     return infer

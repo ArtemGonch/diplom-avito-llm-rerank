@@ -106,7 +106,7 @@ _TEACHER_PROMPTS = (
 
 
 def qwen_runner(catalog, model_path, propose=proposals, consensus=False):
-    allow_linked = propose in (proposals_v2, proposals_v3, proposals_v4)
+    allow_linked = propose is not proposals
     from mlx_lm import generate, load
     from mlx_lm.sample_utils import make_sampler
 
@@ -260,7 +260,7 @@ def serve(catalog, port, *, student=None, student_label=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--archive", type=Path)
-    parser.add_argument("--linker", choices=("v1", "v2", "v3", "v4"), default="v1")
+    parser.add_argument("--linker", choices=("v1", "v2", "v3", "v4", "v5"), default="v1")
     sub = parser.add_subparsers(dest="command", required=True)
     p = sub.add_parser("parse")
     p.add_argument("query")
@@ -315,7 +315,9 @@ def main():
     else:
         from avito_text2filter import Catalog
         catalog = Catalog.from_zip(args.archive)
-        propose = {"v1": proposals, "v2": proposals_v2, "v3": proposals_v3, "v4": proposals_v4}[args.linker]
+        from avito_text2filter.n5 import proposals_v5
+        propose = {"v1": proposals, "v2": proposals_v2, "v3": proposals_v3,
+                   "v4": proposals_v4, "v5": proposals_v5}[args.linker]
         if args.command == "serve":
             student = student_label = None
             if args.student:
