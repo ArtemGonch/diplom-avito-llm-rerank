@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avito Auto · Эксперименты по диплому</title>
+<style>
+  :root {
+    color-scheme: light;
+    --paper: #f3f5f0;
+    --ink: #132621;
+    --muted: #465e53;
+    --accent: #00684d;
+    --line: #d7e1d7;
+    --white: #fff;
+    font: 16px/1.55 system-ui, sans-serif;
+  }
+  * { box-sizing: border-box }
+  body { margin: 0; background: var(--paper); color: var(--ink) }
+  header { background: #102b23; color: #f2fdf6; padding: 46px 24px 44px }
+  header div, main, nav { max-width: 1080px; margin-inline: auto }
+  header p { margin: 0; color: #b7d5c6 }
+  h1 { margin: 7px 0; max-width: 22ch; font-size: clamp(2rem, 5vw, 3.65rem); line-height: 1.08; letter-spacing: -.05em }
+  nav { display: flex; flex-wrap: wrap; gap: .6rem; padding: 1rem 24px 0 }
+  nav a { color: var(--accent); font-weight: 650; text-decoration: none; padding: .35rem .7rem; border-radius: .45rem }
+  nav a:hover, nav a:focus-visible { background: #dcece0; text-decoration: underline }
+  main { padding: 0 24px 42px }
+  section { padding: 1.4rem 0 2rem; border-bottom: 1px solid var(--line); scroll-margin-top: 1rem }
+  h2 { margin: 0; font-size: clamp(1.35rem, 3vw, 2rem); letter-spacing: -.035em }
+  h3 { margin: 0 0 .7rem; font-size: 1.03rem }
+  .summary { color: var(--muted); max-width: 78ch; margin: .4rem 0 1.1rem }
+  .table-wrap { overflow-x: auto; margin: 1rem 0; border: 1px solid var(--line); border-radius: .75rem; background: var(--white) }
+  table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums }
+  caption { text-align: left; font-weight: 700; padding: .9rem 1rem .7rem }
+  th, td { padding: .6rem 1rem; text-align: left; border-top: 1px solid var(--line); vertical-align: top }
+  th { background: #eef5ef; white-space: nowrap }
+  td:first-child { min-width: 12rem }
+  .examples { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: .8rem }
+  .example { border-left: 3px solid #6c9c84; padding: .95rem 1rem; background: #e9f2ea; border-radius: .45rem }
+  dl { margin: 0; overflow-wrap: anywhere }
+  dt { font-weight: 650 }
+  dd { margin: .12rem 0 .55rem }
+  dd:last-child { margin-bottom: 0 }
+  .notes { color: var(--muted); padding-left: 1.3rem; margin-bottom: 0 }
+  @media (max-width: 480px) { header { padding: 29px 16px } nav, main { padding-inline: 16px } th, td { padding-inline: .7rem } }
+</style>
+</head>
+<body>
+<header><div>
+  <p>Avito Auto · Магистерский диплом</p>
+  <h1>Фильтры и ранжирование</h1>
+  <p>Состояние на $updated</p>
+</div></header>
+<nav aria-label="Разделы отчёта">$navigation</nav>
+<main>$content</main>
+</body>
+</html>

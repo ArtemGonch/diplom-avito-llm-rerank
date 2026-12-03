@@ -365,6 +365,16 @@ experiments:
     execution_report: docs/avito_text2filter.md
     notes: "160 fresh families; 107 versus 108 exact filter sets for v3 and audited-Qwen v5. Family recall interval includes zero. BIO predicted zero of 57 hidden spans at the frozen threshold. v3 remains the default."
 
+  avito_bx_rerank_20261203:
+    method: top-five history reranking, Qwen supervision, and direct profile pilot
+    dataset: bx_usedcars_notext_400k
+    script: scripts/avito/evaluate_bx_experiment.py
+    status: done
+    finished: "2026-12-03"
+    metrics: results/current/metrics/avito_bx_rerank_20261203.json
+    execution_report: docs/avito_bx_notext.md
+    notes: "Full test 157,358 groups; contact NDCG 0.536432 BX, 0.573831 history control, 0.573318 Qwen student. Paired interval versus matched control includes zero. Direct Qwen and profile comparisons on a separately reported 512-group pilot."
+
 paper_targets:
   ur4rec_ml1m:
     source: "UR4Rec Table 6, DLCM backbone"

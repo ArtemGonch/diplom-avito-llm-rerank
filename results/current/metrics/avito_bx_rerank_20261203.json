@@ -1,0 +1,1786 @@
+{
+  "full": {
+    "protocol": {
+      "rerank_top_k": 5,
+      "fit_dates": [
+        "2026-10-18",
+        "2026-10-21"
+      ],
+      "dev_date": "2026-10-22",
+      "test_dates": [
+        "2026-10-23",
+        "2026-10-25"
+      ],
+      "train_label_timestamp": "not provided",
+      "claim_scope": "offline retrospective",
+      "strict_history": "BTC/contact only before the query, strict known load time for price",
+      "retrospective_history": "adds attributes effective by event/query; ingestion time unverified",
+      "pilot_strata": null,
+      "history_windows_days": {
+        "profiles": 30,
+        "BTC_controls": 7
+      },
+      "profile_max_items": 40
+    },
+    "groups": 157358,
+    "candidates": 4807032,
+    "teacher_valid": 2048,
+    "teacher_requested": 2048,
+    "training_counts": {
+      "student_no_history": {
+        "observed_pairs": 637850,
+        "teacher_pairs": 0,
+        "iterations": 22
+      },
+      "student_strict": {
+        "observed_pairs": 637850,
+        "teacher_pairs": 0,
+        "iterations": 30
+      },
+      "student_history": {
+        "observed_pairs": 637850,
+        "teacher_pairs": 0,
+        "iterations": 38
+      },
+      "student_qwen": {
+        "observed_pairs": 637850,
+        "teacher_pairs": 19956,
+        "iterations": 32
+      }
+    },
+    "teacher_prompt_order_copies": 67,
+    "score_coverage": {
+      "previous_item_changed": 10888,
+      "top_brand_changed": 5071,
+      "student_no_history_changed": 0,
+      "student_strict_changed": 20622,
+      "student_history_changed": 86315,
+      "student_qwen_changed": 93266
+    },
+    "primary_label": "target_contact_s_d7",
+    "metrics": {
+      "target": {
+        "eligible": 150060,
+        "baseline": 0.41536312747111925,
+        "variants": {
+          "previous_item": {
+            "delta": 0.0018985472201926692,
+            "wins": 3448,
+            "losses": 1344,
+            "reordered_gains": 4792,
+            "ndcg": 0.4172616746913119
+          },
+          "top_brand": {
+            "delta": 0.00031287026579128664,
+            "wins": 1018,
+            "losses": 714,
+            "reordered_gains": 1732,
+            "ndcg": 0.41567599773691055
+          },
+          "student_no_history": {
+            "delta": 0.0,
+            "wins": 0,
+            "losses": 0,
+            "reordered_gains": 0,
+            "ndcg": 0.41536312747111925
+          },
+          "student_strict": {
+            "delta": 0.005866356676406055,
+            "wins": 6431,
+            "losses": 3348,
+            "reordered_gains": 9779,
+            "ndcg": 0.4212294841475253
+          },
+          "student_history": {
+            "delta": 0.010088721906702252,
+            "wins": 16760,
+            "losses": 9977,
+            "reordered_gains": 26737,
+            "ndcg": 0.4254518493778215
+          },
+          "student_qwen": {
+            "delta": 0.01013965128215746,
+            "wins": 18458,
+            "losses": 12411,
+            "reordered_gains": 30869,
+            "ndcg": 0.4255027787532767
+          }
+        }
+      },
+      "btc_s": {
+        "eligible": 116498,
+        "baseline": 0.44989268596628756,
+        "variants": {
+          "previous_item": {
+            "delta": 0.001476103782616749,
+            "wins": 2131,
+            "losses": 1096,
+            "reordered_gains": 3227,
+            "ndcg": 0.4513687897489043
+          },
+          "top_brand": {
+            "delta": 0.00037065774328250205,
+            "wins": 917,
+            "losses": 645,
+            "reordered_gains": 1562,
+            "ndcg": 0.45026334370957005
+          },
+          "student_no_history": {
+            "delta": 0.0,
+            "wins": 0,
+            "losses": 0,
+            "reordered_gains": 0,
+            "ndcg": 0.44989268596628756
+          },
+          "student_strict": {
+            "delta": 0.004521373371106783,
+            "wins": 4005,
+            "losses": 2637,
+            "reordered_gains": 6642,
+            "ndcg": 0.45441405933739437
+          },
+          "student_history": {
+            "delta": 0.009127260542359475,
+            "wins": 11634,
+            "losses": 7283,
+            "reordered_gains": 18917,
+            "ndcg": 0.459019946508647
+          },
+          "student_qwen": {
+            "delta": 0.009406753848684017,
+            "wins": 13046,
+            "losses": 9144,
+            "reordered_gains": 22190,
+            "ndcg": 0.45929943981497157
+          }
+        }
+      },
+      "fav_s": {
+        "eligible": 84170,
+        "baseline": 0.43082955047779575,
+        "variants": {
+          "previous_item": {
+            "delta": -0.0007492200450863233,
+            "wins": 443,
+            "losses": 918,
+            "reordered_gains": 1361,
+            "ndcg": 0.43008033043270943
+          },
+          "top_brand": {
+            "delta": 0.00019468602923022389,
+            "wins": 572,
+            "losses": 459,
+            "reordered_gains": 1031,
+            "ndcg": 0.431024236507026
+          },
+          "student_no_history": {
+            "delta": 0.0,
+            "wins": 0,
+            "losses": 0,
+            "reordered_gains": 0,
+            "ndcg": 0.43082955047779575
+          },
+          "student_strict": {
+            "delta": -0.0013385649209092382,
+            "wins": 941,
+            "losses": 2231,
+            "reordered_gains": 3172,
+            "ndcg": 0.42949098555688653
+          },
+          "student_history": {
+            "delta": 0.003995691679850569,
+            "wins": 7121,
+            "losses": 5889,
+            "reordered_gains": 13010,
+            "ndcg": 0.43482524215764634
+          },
+          "student_qwen": {
+            "delta": 0.00447268570304392,
+            "wins": 8286,
+            "losses": 7271,
+            "reordered_gains": 15557,
+            "ndcg": 0.4353022361808397
+          }
+        }
+      },
+      "btc_wo_fav_s": {
+        "eligible": 45699,
+        "baseline": 0.4792754431785716,
+        "variants": {
+          "previous_item": {
+            "delta": 0.005218052168312674,
+            "wins": 1845,
+            "losses": 364,
+            "reordered_gains": 2209,
+            "ndcg": 0.4844934953468843
+          },
+          "top_brand": {
+            "delta": 0.0006681050892611581,
+            "wins": 425,
+            "losses": 243,
+            "reordered_gains": 668,
+            "ndcg": 0.4799435482678328
+          },
+          "student_no_history": {
+            "delta": 0.0,
+            "wins": 0,
+            "losses": 0,
+            "reordered_gains": 0,
+            "ndcg": 0.4792754431785716
+          },
+          "student_strict": {
+            "delta": 0.01449112663337323,
+            "wins": 3350,
+            "losses": 864,
+            "reordered_gains": 4214,
+            "ndcg": 0.49376656981194483
+          },
+          "student_history": {
+            "delta": 0.017698114574966672,
+            "wins": 5584,
+            "losses": 2297,
+            "reordered_gains": 7881,
+            "ndcg": 0.4969735577535383
+          },
+          "student_qwen": {
+            "delta": 0.017894439000021786,
+            "wins": 5991,
+            "losses": 2958,
+            "reordered_gains": 8949,
+            "ndcg": 0.4971698821785934
+          }
+        }
+      },
+      "btc_s_d7": {
+        "eligible": 115779,
+        "baseline": 0.45982192705139846,
+        "variants": {
+          "previous_item": {
+            "delta": 0.0016275464823957983,
+            "wins": 2585,
+            "losses": 1184,
+            "reordered_gains": 3769,
+            "ndcg": 0.4614494735337943
+          },
+          "top_brand": {
+            "delta": 0.0003838457868884182,
+            "wins": 1010,
+            "losses": 691,
+            "reordered_gains": 1701,
+            "ndcg": 0.4602057728382869
+          },
+          "student_no_history": {
+            "delta": 0.0,
+            "wins": 0,
+            "losses": 0,
+            "reordered_gains": 0,
+            "ndcg": 0.45982192705139846
+          },
+          "student_strict": {
+            "delta": 0.004877907586064303,
+            "wins": 4994,
+            "losses": 2845,
+            "reordered_gains": 7839,
+            "ndcg": 0.4646998346374628
+          },
+          "student_history": {
+            "delta": 0.009618899638800667,
+            "wins": 13445,
+            "losses": 7986,
+            "reordered_gains": 21431,
+            "ndcg": 0.46944082669019915
+          },
+          "student_qwen": {
+            "delta": 0.010031809302162057,
+            "wins": 15000,
+            "losses": 9941,
+            "reordered_gains": 24941,
+            "ndcg": 0.46985373635356054
+          }
+        }
+      },
+      "fav_s_d7": {
+        "eligible": 86714,
+        "baseline": 0.4369326480520565,
+        "variants": {
+          "previous_item": {
+            "delta": -0.0006529271858680808,
+            "wins": 631,
+            "losses": 1113,
+            "reordered_gains": 1744,
+            "ndcg": 0.43627972086618844
+          },
+          "top_brand": {
+            "delta": 0.00022047043603015592,
+            "wins": 637,
+            "losses": 499,
+            "reordered_gains": 1136,
+            "ndcg": 0.43715311848808663
+          },
+          "student_no_history": {
+            "delta": 0.0,
+            "wins": 0,
+            "losses": 0,
+            "reordered_gains": 0,
+            "ndcg": 0.4369326480520565
+          },
+          "student_strict": {
+            "delta": -0.0011074498502626944,
+            "wins": 1337,
+            "losses": 2703,
+            "reordered_gains": 4040,
+            "ndcg": 0.43582519820179383
+          },
+          "student_history": {
+            "delta": 0.004403223918302413,
+            "wins": 8289,
+            "losses": 6744,
+            "reordered_gains": 15033,
+            "ndcg": 0.4413358719703589
+          },
+          "student_qwen": {
+            "delta": 0.005008652349995174,
+            "wins": 9605,
+            "losses": 8199,
+            "reordered_gains": 17804,
+            "ndcg": 0.4419413004020517
+          }
+        }
+      },
+      "btc_wo_fav_s_d7": {
+        "eligible": 52274,
+        "baseline": 0.4821179829237449,
+        "variants": {
+          "previous_item": {
+            "delta": 0.005003378872422045,
+            "wins": 2315,
+            "losses": 468,
+            "reordered_gains": 2783,
+            "ndcg": 0.48712136179616694
+          },
+          "top_brand": {
+            "delta": 0.0006382023732362235,
+            "wins": 526,
+            "losses": 308,
+            "reordered_gains": 834,
+            "ndcg": 0.4827561852969811
+          },
+          "student_no_history": {
+            "delta": 0.0,
+            "wins": 0,
+            "losses": 0,
+            "reordered_gains": 0,
+            "ndcg": 0.4821179829237449
+          },
+          "student_strict": {
+            "delta": 0.014158046493737959,
+            "wins": 4352,
+            "losses": 1120,
+            "reordered_gains": 5472,
+            "ndcg": 0.4962760294174829
+          },
+          "student_history": {
+            "delta": 0.01791572494368624,
+            "wins": 7308,
+            "losses": 2964,
+            "reordered_gains": 10272,
+            "ndcg": 0.5000337078674312
+          },
+          "student_qwen": {
+            "delta": 0.01826012003935438,
+            "wins": 7835,
+            "losses": 3760,
+            "reordered_gains": 11595,
+            "ndcg": 0.5003781029630993
+          }
+        }
+      },
+      "contact_s": {
+        "eligible": 20282,
+        "baseline": 0.48966915616637,
+        "variants": {
+          "previous_item": {
+            "delta": 0.005050714006020301,
+            "wins": 825,
+            "losses": 223,
+            "reordered_gains": 1048,
+            "ndcg": 0.49471987017239033
+          },
+          "top_brand": {
+            "delta": 0.0007247978895876408,
+            "wins": 205,
+            "losses": 112,
+            "reordered_gains": 317,
+            "ndcg": 0.49039395405595765
+          },
+          "student_no_history": {
+            "delta": 0.0,
+            "wins": 0,
+            "losses": 0,
+            "reordered_gains": 0,
+            "ndcg": 0.48966915616637
+          },
+          "student_strict": {
+            "delta": 0.013387193892827446,
+            "wins": 1448,
+            "losses": 519,
+            "reordered_gains": 1967,
+            "ndcg": 0.5030563500591975
+          },
+          "student_history": {
+            "delta": 0.016922932528928573,
+            "wins": 2411,
+            "losses": 1104,
+            "reordered_gains": 3515,
+            "ndcg": 0.5065920886952986
+          },
+          "student_qwen": {
+            "delta": 0.017284031399123646,
+            "wins": 2629,
+            "losses": 1399,
+            "reordered_gains": 4028,
+            "ndcg": 0.5069531875654937
+          }
+        }
+      },
+      "contact_s_d7": {
+        "eligible": 26230,
+        "baseline": 0.4857113155297035,
+        "variants": {
+          "previous_item": {
+            "delta": 0.005034909704574822,
+            "wins": 1184,
+            "losses": 317,
+            "reordered_gains": 1501,
+            "ndcg": 0.4907462252342783
+          },
+          "top_brand": {
+            "delta": 0.0007404340166134447,
+            "wins": 279,
+            "losses": 149,
+            "reordered_gains": 428,
+            "ndcg": 0.4864517495463169
+          },
+          "student_no_history": {
+            "delta": 0.0,
+            "wins": 0,
+            "losses": 0,
+            "reordered_gains": 0,
+            "ndcg": 0.4857113155297035
+          },
+          "student_strict": {
+            "delta": 0.01373407357036732,
+            "wins": 2161,
+            "losses": 798,
+            "reordered_gains": 2959,
+            "ndcg": 0.4994453891000708
+          },
+          "student_history": {
+            "delta": 0.0180323408375876,
+            "wins": 3602,
+            "losses": 1617,
+            "reordered_gains": 5219,
+            "ndcg": 0.5037436563672911
+          },
+          "student_qwen": {
+            "delta": 0.018690570612806122,
+            "wins": 3918,
+            "losses": 2017,
+            "reordered_gains": 5935,
+            "ndcg": 0.5044018861425096
+          }
+        }
+      },
+      "target_contact_s_d7": {
+        "eligible": 6372,
+        "baseline": 0.5364318617017095,
+        "variants": {
+          "previous_item": {
+            "delta": 0.01208112473320342,
+            "wins": 546,
+            "losses": 57,
+            "reordered_gains": 603,
+            "ndcg": 0.548512986434913,
+            "ci95": [
+              0.010811814358984697,
+              0.013398418672388338
+            ]
+          },
+          "top_brand": {
+            "delta": 0.0013773926392633667,
+            "wins": 95,
+            "losses": 42,
+            "reordered_gains": 137,
+            "ndcg": 0.5378092543409729,
+            "ci95": [
+              0.0006963036313426917,
+              0.0020405081552345833
+            ]
+          },
+          "student_no_history": {
+            "delta": 0.0,
+            "wins": 0,
+            "losses": 0,
+            "reordered_gains": 0,
+            "ndcg": 0.5364318617017095,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "student_strict": {
+            "delta": 0.034328459821649095,
+            "wins": 1014,
+            "losses": 158,
+            "reordered_gains": 1172,
+            "ndcg": 0.5707603215233586,
+            "ci95": [
+              0.03168229262660436,
+              0.03701600363440636
+            ]
+          },
+          "student_history": {
+            "delta": 0.0373993312141486,
+            "wins": 1236,
+            "losses": 307,
+            "reordered_gains": 1543,
+            "ndcg": 0.5738311929158582,
+            "ci95": [
+              0.03441855791021234,
+              0.040353923253846416
+            ]
+          },
+          "student_qwen": {
+            "delta": 0.03688605101994453,
+            "wins": 1274,
+            "losses": 389,
+            "reordered_gains": 1663,
+            "ndcg": 0.5733179127216541,
+            "ci95": [
+              0.03367134679645186,
+              0.040067179882143915
+            ]
+          }
+        }
+      }
+    },
+    "teacher_over_control_ci": [
+      -0.001811137253142447,
+      0.000711407468108882
+    ],
+    "blend": {
+      "student_no_history": 0.0,
+      "student_strict": 2.0,
+      "student_history": 2.0,
+      "student_qwen": 2.0
+    }
+  },
+  "pilot": {
+    "protocol": {
+      "rerank_top_k": 5,
+      "fit_dates": [
+        "2026-10-18",
+        "2026-10-21"
+      ],
+      "dev_date": "2026-10-22",
+      "test_dates": [
+        "2026-10-23",
+        "2026-10-25"
+      ],
+      "train_label_timestamp": "not provided",
+      "claim_scope": "offline retrospective",
+      "strict_history": "BTC/contact only before the query, strict known load time for price",
+      "retrospective_history": "adds attributes effective by event/query; ingestion time unverified",
+      "pilot_strata": "Primary eligible/other, inverse inclusion weighting",
+      "history_windows_days": {
+        "profiles": 30,
+        "BTC_controls": 7
+      },
+      "profile_max_items": 40
+    },
+    "groups": 512,
+    "candidates": 16148,
+    "teacher_valid": 2048,
+    "teacher_requested": 2048,
+    "training_counts": {
+      "student_no_history": {
+        "observed_pairs": 637850,
+        "teacher_pairs": 0,
+        "iterations": 22
+      },
+      "student_strict": {
+        "observed_pairs": 637850,
+        "teacher_pairs": 0,
+        "iterations": 30
+      },
+      "student_history": {
+        "observed_pairs": 637850,
+        "teacher_pairs": 0,
+        "iterations": 38
+      },
+      "student_qwen": {
+        "observed_pairs": 637850,
+        "teacher_pairs": 19956,
+        "iterations": 32
+      }
+    },
+    "teacher_prompt_order_copies": 67,
+    "score_coverage": {
+      "previous_item_changed": 75,
+      "top_brand_changed": 23,
+      "student_no_history_changed": 0,
+      "student_strict_changed": 122,
+      "student_history_changed": 293,
+      "student_qwen_changed": 319,
+      "qwen_listwise_plain_changed": 497,
+      "qwen_listwise_template_changed": 410,
+      "qwen_listwise_profile_changed": 414,
+      "qwen_pointwise_changed": 306,
+      "qwen_pointwise_gate_changed": 37,
+      "match_template_changed": 58,
+      "match_profile_changed": 68,
+      "pointwise": 506,
+      "listwise_plain": 506,
+      "listwise_template": 423,
+      "listwise_llm": 423,
+      "template_facts": 427,
+      "llm_facts": 427,
+      "direct_profile_vs_template_common": 423,
+      "direct_profile_vs_template_same_k": 422,
+      "match_profile_vs_template_common": 427,
+      "match_profile_vs_template_same_k": 426,
+      "direct_profile_vs_template_primary_common": 226,
+      "direct_profile_vs_template_primary_same_k": 226,
+      "match_profile_vs_template_primary_common": 226,
+      "match_profile_vs_template_primary_same_k": 226
+    },
+    "primary_label": "target_contact_s_d7",
+    "metrics": {
+      "target": {
+        "eligible": 500,
+        "baseline": 0.3925153796463051,
+        "variants": {
+          "previous_item": {
+            "delta": 0.004790760174656131,
+            "wins": 39,
+            "losses": 5,
+            "reordered_gains": 44,
+            "ndcg": 0.39730613982096125
+          },
+          "top_brand": {
+            "delta": -3.507127189524299e-05,
+            "wins": 8,
+            "losses": 4,
+            "reordered_gains": 12,
+            "ndcg": 0.3924803083744099
+          },
+          "student_no_history": {
+            "delta": 0.0,
+            "wins": 0,
+            "losses": 0,
+            "reordered_gains": 0,
+            "ndcg": 0.3925153796463051
+          },
+          "student_strict": {
+            "delta": 0.007341536048469318,
+            "wins": 64,
+            "losses": 14,
+            "reordered_gains": 78,
+            "ndcg": 0.39985691569477444
+          },
+          "student_history": {
+            "delta": 0.013903821326350868,
+            "wins": 85,
+            "losses": 29,
+            "reordered_gains": 114,
+            "ndcg": 0.406419200972656
+          },
+          "student_qwen": {
+            "delta": 0.011137705686722104,
+            "wins": 87,
+            "losses": 43,
+            "reordered_gains": 130,
+            "ndcg": 0.40365308533302724
+          },
+          "qwen_pointwise": {
+            "delta": 0.005292781586142775,
+            "wins": 62,
+            "losses": 81,
+            "reordered_gains": 143,
+            "ndcg": 0.3978081612324479
+          },
+          "qwen_pointwise_gate": {
+            "delta": 0.001282087603553344,
+            "wins": 6,
+            "losses": 5,
+            "reordered_gains": 11,
+            "ndcg": 0.3937974672498585
+          },
+          "qwen_listwise_plain": {
+            "delta": -0.017812381189126085,
+            "wins": 89,
+            "losses": 164,
+            "reordered_gains": 253,
+            "ndcg": 0.374702998457179
+          },
+          "qwen_listwise_template": {
+            "delta": 0.008536710037942109,
+            "wins": 95,
+            "losses": 112,
+            "reordered_gains": 207,
+            "ndcg": 0.4010520896842472
+          },
+          "qwen_listwise_profile": {
+            "delta": 0.006630333119665031,
+            "wins": 99,
+            "losses": 116,
+            "reordered_gains": 215,
+            "ndcg": 0.39914571276597016
+          },
+          "match_template": {
+            "delta": 0.0008881039254528111,
+            "wins": 11,
+            "losses": 9,
+            "reordered_gains": 20,
+            "ndcg": 0.3934034835717579
+          },
+          "match_profile": {
+            "delta": 0.00037982039991588427,
+            "wins": 12,
+            "losses": 6,
+            "reordered_gains": 18,
+            "ndcg": 0.392895200046221
+          }
+        }
+      },
+      "btc_s": {
+        "eligible": 430,
+        "baseline": 0.4497352633683127,
+        "variants": {
+          "previous_item": {
+            "delta": 0.005295936985316147,
+            "wins": 27,
+            "losses": 8,
+            "reordered_gains": 35,
+            "ndcg": 0.4550312003536289
+          },
+          "top_brand": {
+            "delta": -3.839112953509619e-05,
+            "wins": 7,
+            "losses": 3,
+            "reordered_gains": 10,
+            "ndcg": 0.44969687223877763
+          },
+          "student_no_history": {
+            "delta": 0.0,
+            "wins": 0,
+            "losses": 0,
+            "reordered_gains": 0,
+            "ndcg": 0.4497352633683127
+          },
+          "student_strict": {
+            "delta": 0.007592945062852826,
+            "wins": 39,
+            "losses": 18,
+            "reordered_gains": 57,
+            "ndcg": 0.45732820843116556
+          },
+          "student_history": {
+            "delta": 0.010119725580656314,
+            "wins": 51,
+            "losses": 27,
+            "reordered_gains": 78,
+            "ndcg": 0.45985498894896903
+          },
+          "student_qwen": {
+            "delta": 0.007142966054093172,
+            "wins": 52,
+            "losses": 36,
+            "reordered_gains": 88,
+            "ndcg": 0.45687822942240586
+          },
+          "qwen_pointwise": {
+            "delta": 0.007816831517973926,
+            "wins": 45,
+            "losses": 64,
+            "reordered_gains": 109,
+            "ndcg": 0.4575520948862866
+          },
+          "qwen_pointwise_gate": {
+            "delta": 0.0017573766591387938,
+            "wins": 6,
+            "losses": 5,
+            "reordered_gains": 11,
+            "ndcg": 0.4514926400274515
+          },
+          "qwen_listwise_plain": {
+            "delta": -0.018221701240679497,
+            "wins": 71,
+            "losses": 124,
+            "reordered_gains": 195,
+            "ndcg": 0.4315135621276332
+          },
+          "qwen_listwise_template": {
+            "delta": 0.005436324142520629,
+            "wins": 74,
+            "losses": 81,
+            "reordered_gains": 155,
+            "ndcg": 0.45517158751083336
+          },
+          "qwen_listwise_profile": {
+            "delta": 0.005350841981825306,
+            "wins": 79,
+            "losses": 87,
+            "reordered_gains": 166,
+            "ndcg": 0.455086105350138
+          },
+          "match_template": {
+            "delta": 0.0001781630513907157,
+            "wins": 7,
+            "losses": 6,
+            "reordered_gains": 13,
+            "ndcg": 0.44991342641970344
+          },
+          "match_profile": {
+            "delta": 0.0005977219942586531,
+            "wins": 7,
+            "losses": 4,
+            "reordered_gains": 11,
+            "ndcg": 0.4503329853625714
+          }
+        }
+      },
+      "fav_s": {
+        "eligible": 261,
+        "baseline": 0.43212055817461903,
+        "variants": {
+          "previous_item": {
+            "delta": 0.0036510512673684973,
+            "wins": 9,
+            "losses": 5,
+            "reordered_gains": 14,
+            "ndcg": 0.4357716094419875
+          },
+          "top_brand": {
+            "delta": 3.566078017077673e-05,
+            "wins": 2,
+            "losses": 1,
+            "reordered_gains": 3,
+            "ndcg": 0.4321562189547898
+          },
+          "student_no_history": {
+            "delta": 0.0,
+            "wins": 0,
+            "losses": 0,
+            "reordered_gains": 0,
+            "ndcg": 0.43212055817461903
+          },
+          "student_strict": {
+            "delta": 0.0012634110906149076,
+            "wins": 10,
+            "losses": 11,
+            "reordered_gains": 21,
+            "ndcg": 0.4333839692652339
+          },
+          "student_history": {
+            "delta": 0.007820686892067195,
+            "wins": 22,
+            "losses": 15,
+            "reordered_gains": 37,
+            "ndcg": 0.43994124506668625
+          },
+          "student_qwen": {
+            "delta": 0.003698944585246647,
+            "wins": 22,
+            "losses": 21,
+            "reordered_gains": 43,
+            "ndcg": 0.4358195027598657
+          },
+          "qwen_pointwise": {
+            "delta": 0.005864249613176989,
+            "wins": 27,
+            "losses": 27,
+            "reordered_gains": 54,
+            "ndcg": 0.437984807787796
+          },
+          "qwen_pointwise_gate": {
+            "delta": 0.0024850464362159825,
+            "wins": 5,
+            "losses": 1,
+            "reordered_gains": 6,
+            "ndcg": 0.43460560461083503
+          },
+          "qwen_listwise_plain": {
+            "delta": -0.02176774062263168,
+            "wins": 35,
+            "losses": 71,
+            "reordered_gains": 106,
+            "ndcg": 0.4103528175519873
+          },
+          "qwen_listwise_template": {
+            "delta": 0.01286319139901537,
+            "wins": 36,
+            "losses": 43,
+            "reordered_gains": 79,
+            "ndcg": 0.4449837495736344
+          },
+          "qwen_listwise_profile": {
+            "delta": 0.014195153850158213,
+            "wins": 40,
+            "losses": 37,
+            "reordered_gains": 77,
+            "ndcg": 0.44631571202477727
+          },
+          "match_template": {
+            "delta": -5.2499938585967946e-05,
+            "wins": 2,
+            "losses": 2,
+            "reordered_gains": 4,
+            "ndcg": 0.43206805823603306
+          },
+          "match_profile": {
+            "delta": 0.001075763493237903,
+            "wins": 5,
+            "losses": 2,
+            "reordered_gains": 7,
+            "ndcg": 0.43319632166785693
+          }
+        }
+      },
+      "btc_wo_fav_s": {
+        "eligible": 260,
+        "baseline": 0.48658867445973136,
+        "variants": {
+          "previous_item": {
+            "delta": 0.00823162837175316,
+            "wins": 23,
+            "losses": 6,
+            "reordered_gains": 29,
+            "ndcg": 0.49482030283148454
+          },
+          "top_brand": {
+            "delta": -0.000174856111905936,
+            "wins": 5,
+            "losses": 2,
+            "reordered_gains": 7,
+            "ndcg": 0.48641381834782543
+          },
+          "student_no_history": {
+            "delta": 0.0,
+            "wins": 0,
+            "losses": 0,
+            "reordered_gains": 0,
+            "ndcg": 0.48658867445973136
+          },
+          "student_strict": {
+            "delta": 0.01791509123357123,
+            "wins": 34,
+            "losses": 9,
+            "reordered_gains": 43,
+            "ndcg": 0.5045037656933026
+          },
+          "student_history": {
+            "delta": 0.011340428051203517,
+            "wins": 37,
+            "losses": 15,
+            "reordered_gains": 52,
+            "ndcg": 0.49792910251093486
+          },
+          "student_qwen": {
+            "delta": 0.011701340455291474,
+            "wins": 38,
+            "losses": 19,
+            "reordered_gains": 57,
+            "ndcg": 0.49829001491502284
+          },
+          "qwen_pointwise": {
+            "delta": 0.009045920540828095,
+            "wins": 27,
+            "losses": 45,
+            "reordered_gains": 72,
+            "ndcg": 0.49563459500055945
+          },
+          "qwen_pointwise_gate": {
+            "delta": 0.0011840346840985012,
+            "wins": 3,
+            "losses": 4,
+            "reordered_gains": 7,
+            "ndcg": 0.48777270914382986
+          },
+          "qwen_listwise_plain": {
+            "delta": -0.010322542314135956,
+            "wins": 48,
+            "losses": 74,
+            "reordered_gains": 122,
+            "ndcg": 0.47626613214559543
+          },
+          "qwen_listwise_template": {
+            "delta": -0.02344809660908832,
+            "wins": 48,
+            "losses": 56,
+            "reordered_gains": 104,
+            "ndcg": 0.46314057785064305
+          },
+          "qwen_listwise_profile": {
+            "delta": -0.018842584983226194,
+            "wins": 51,
+            "losses": 66,
+            "reordered_gains": 117,
+            "ndcg": 0.46774608947650514
+          },
+          "match_template": {
+            "delta": 0.0005341217627189475,
+            "wins": 5,
+            "losses": 5,
+            "reordered_gains": 10,
+            "ndcg": 0.4871227962224503
+          },
+          "match_profile": {
+            "delta": -0.0004806574552742228,
+            "wins": 3,
+            "losses": 3,
+            "reordered_gains": 6,
+            "ndcg": 0.48610801700445716
+          }
+        }
+      },
+      "btc_s_d7": {
+        "eligible": 432,
+        "baseline": 0.4713480931454746,
+        "variants": {
+          "previous_item": {
+            "delta": 0.005976486542029371,
+            "wins": 32,
+            "losses": 9,
+            "reordered_gains": 41,
+            "ndcg": 0.47732457968750397
+          },
+          "top_brand": {
+            "delta": -6.324943466535459e-05,
+            "wins": 7,
+            "losses": 3,
+            "reordered_gains": 10,
+            "ndcg": 0.47128484371080925
+          },
+          "student_no_history": {
+            "delta": 0.0,
+            "wins": 0,
+            "losses": 0,
+            "reordered_gains": 0,
+            "ndcg": 0.4713480931454746
+          },
+          "student_strict": {
+            "delta": 0.007738590102602094,
+            "wins": 49,
+            "losses": 16,
+            "reordered_gains": 65,
+            "ndcg": 0.4790866832480767
+          },
+          "student_history": {
+            "delta": 0.009671095795055708,
+            "wins": 65,
+            "losses": 32,
+            "reordered_gains": 97,
+            "ndcg": 0.4810191889405303
+          },
+          "student_qwen": {
+            "delta": 0.006789844263187141,
+            "wins": 68,
+            "losses": 42,
+            "reordered_gains": 110,
+            "ndcg": 0.47813793740866173
+          },
+          "qwen_pointwise": {
+            "delta": 0.009715914088777143,
+            "wins": 59,
+            "losses": 72,
+            "reordered_gains": 131,
+            "ndcg": 0.48106400723425174
+          },
+          "qwen_pointwise_gate": {
+            "delta": 0.002508144999598353,
+            "wins": 9,
+            "losses": 5,
+            "reordered_gains": 14,
+            "ndcg": 0.47385623814507294
+          },
+          "qwen_listwise_plain": {
+            "delta": -0.01762362765891987,
+            "wins": 87,
+            "losses": 140,
+            "reordered_gains": 227,
+            "ndcg": 0.4537244654865547
+          },
+          "qwen_listwise_template": {
+            "delta": 0.0017753748407154431,
+            "wins": 88,
+            "losses": 99,
+            "reordered_gains": 187,
+            "ndcg": 0.47312346798619004
+          },
+          "qwen_listwise_profile": {
+            "delta": 0.007220834226272188,
+            "wins": 96,
+            "losses": 102,
+            "reordered_gains": 198,
+            "ndcg": 0.4785689273717468
+          },
+          "match_template": {
+            "delta": 0.0009072269167043962,
+            "wins": 8,
+            "losses": 8,
+            "reordered_gains": 16,
+            "ndcg": 0.472255320062179
+          },
+          "match_profile": {
+            "delta": 0.0011958737211203248,
+            "wins": 10,
+            "losses": 5,
+            "reordered_gains": 15,
+            "ndcg": 0.47254396686659494
+          }
+        }
+      },
+      "fav_s_d7": {
+        "eligible": 296,
+        "baseline": 0.4492107365994329,
+        "variants": {
+          "previous_item": {
+            "delta": 0.004639209185244559,
+            "wins": 11,
+            "losses": 7,
+            "reordered_gains": 18,
+            "ndcg": 0.45384994578467747
+          },
+          "top_brand": {
+            "delta": -3.966533047110974e-06,
+            "wins": 2,
+            "losses": 1,
+            "reordered_gains": 3,
+            "ndcg": 0.44920677006638576
+          },
+          "student_no_history": {
+            "delta": 0.0,
+            "wins": 0,
+            "losses": 0,
+            "reordered_gains": 0,
+            "ndcg": 0.4492107365994329
+          },
+          "student_strict": {
+            "delta": 0.0026358895841654888,
+            "wins": 14,
+            "losses": 14,
+            "reordered_gains": 28,
+            "ndcg": 0.4518466261835984
+          },
+          "student_history": {
+            "delta": 0.008014840187872352,
+            "wins": 27,
+            "losses": 20,
+            "reordered_gains": 47,
+            "ndcg": 0.45722557678730524
+          },
+          "student_qwen": {
+            "delta": 0.003657017190462246,
+            "wins": 28,
+            "losses": 28,
+            "reordered_gains": 56,
+            "ndcg": 0.45286775378989513
+          },
+          "qwen_pointwise": {
+            "delta": 0.009376252583098767,
+            "wins": 38,
+            "losses": 35,
+            "reordered_gains": 73,
+            "ndcg": 0.45858698918253166
+          },
+          "qwen_pointwise_gate": {
+            "delta": 0.0036224500349054415,
+            "wins": 8,
+            "losses": 2,
+            "reordered_gains": 10,
+            "ndcg": 0.45283318663433836
+          },
+          "qwen_listwise_plain": {
+            "delta": -0.015556120297459461,
+            "wins": 53,
+            "losses": 80,
+            "reordered_gains": 133,
+            "ndcg": 0.43365461630197344
+          },
+          "qwen_listwise_template": {
+            "delta": 0.007324166916425983,
+            "wins": 51,
+            "losses": 52,
+            "reordered_gains": 103,
+            "ndcg": 0.45653490351585885
+          },
+          "qwen_listwise_profile": {
+            "delta": 0.01661923712016313,
+            "wins": 56,
+            "losses": 48,
+            "reordered_gains": 104,
+            "ndcg": 0.465829973719596
+          },
+          "match_template": {
+            "delta": 0.0006665577576709183,
+            "wins": 2,
+            "losses": 3,
+            "reordered_gains": 5,
+            "ndcg": 0.44987729435710383
+          },
+          "match_profile": {
+            "delta": 0.0017956863249031503,
+            "wins": 7,
+            "losses": 3,
+            "reordered_gains": 10,
+            "ndcg": 0.451006422924336
+          }
+        }
+      },
+      "btc_wo_fav_s_d7": {
+        "eligible": 321,
+        "baseline": 0.463601779782521,
+        "variants": {
+          "previous_item": {
+            "delta": 0.007365751729576164,
+            "wins": 28,
+            "losses": 7,
+            "reordered_gains": 35,
+            "ndcg": 0.47096753151209714
+          },
+          "top_brand": {
+            "delta": -0.00010790440283883862,
+            "wins": 6,
+            "losses": 3,
+            "reordered_gains": 9,
+            "ndcg": 0.4634938753796821
+          },
+          "student_no_history": {
+            "delta": 0.0,
+            "wins": 0,
+            "losses": 0,
+            "reordered_gains": 0,
+            "ndcg": 0.463601779782521
+          },
+          "student_strict": {
+            "delta": 0.014591295114093057,
+            "wins": 46,
+            "losses": 12,
+            "reordered_gains": 58,
+            "ndcg": 0.47819307489661406
+          },
+          "student_history": {
+            "delta": 0.009748334554833295,
+            "wins": 54,
+            "losses": 23,
+            "reordered_gains": 77,
+            "ndcg": 0.4733501143373543
+          },
+          "student_qwen": {
+            "delta": 0.010091946115689945,
+            "wins": 56,
+            "losses": 29,
+            "reordered_gains": 85,
+            "ndcg": 0.4736937258982109
+          },
+          "qwen_pointwise": {
+            "delta": 0.0044192114722790546,
+            "wins": 34,
+            "losses": 56,
+            "reordered_gains": 90,
+            "ndcg": 0.4680209912548
+          },
+          "qwen_pointwise_gate": {
+            "delta": 0.0004757038037571265,
+            "wins": 3,
+            "losses": 4,
+            "reordered_gains": 7,
+            "ndcg": 0.4640774835862781
+          },
+          "qwen_listwise_plain": {
+            "delta": -0.0077487536758916635,
+            "wins": 60,
+            "losses": 102,
+            "reordered_gains": 162,
+            "ndcg": 0.4558530261066293
+          },
+          "qwen_listwise_template": {
+            "delta": -0.02173022599858825,
+            "wins": 56,
+            "losses": 84,
+            "reordered_gains": 140,
+            "ndcg": 0.4418715537839327
+          },
+          "qwen_listwise_profile": {
+            "delta": -0.007707000004554529,
+            "wins": 64,
+            "losses": 86,
+            "reordered_gains": 150,
+            "ndcg": 0.45589477977796644
+          },
+          "match_template": {
+            "delta": 0.0007290087703943921,
+            "wins": 6,
+            "losses": 8,
+            "reordered_gains": 14,
+            "ndcg": 0.4643307885529154
+          },
+          "match_profile": {
+            "delta": -0.0004387603595084795,
+            "wins": 4,
+            "losses": 4,
+            "reordered_gains": 8,
+            "ndcg": 0.4631630194230125
+          }
+        }
+      },
+      "contact_s": {
+        "eligible": 168,
+        "baseline": 0.49869521354144003,
+        "variants": {
+          "previous_item": {
+            "delta": 0.002132000366485165,
+            "wins": 13,
+            "losses": 6,
+            "reordered_gains": 19,
+            "ndcg": 0.5008272139079252
+          },
+          "top_brand": {
+            "delta": 0.0009158377528551915,
+            "wins": 4,
+            "losses": 1,
+            "reordered_gains": 5,
+            "ndcg": 0.4996110512942952
+          },
+          "student_no_history": {
+            "delta": 0.0,
+            "wins": 0,
+            "losses": 0,
+            "reordered_gains": 0,
+            "ndcg": 0.49869521354144003
+          },
+          "student_strict": {
+            "delta": 0.003013103587477689,
+            "wins": 15,
+            "losses": 8,
+            "reordered_gains": 23,
+            "ndcg": 0.5017083171289177
+          },
+          "student_history": {
+            "delta": 0.0037812611594695627,
+            "wins": 19,
+            "losses": 11,
+            "reordered_gains": 30,
+            "ndcg": 0.5024764747009096
+          },
+          "student_qwen": {
+            "delta": -0.007633481420635392,
+            "wins": 19,
+            "losses": 14,
+            "reordered_gains": 33,
+            "ndcg": 0.4910617321208046
+          },
+          "qwen_pointwise": {
+            "delta": -0.0364728567776082,
+            "wins": 13,
+            "losses": 32,
+            "reordered_gains": 45,
+            "ndcg": 0.46222235676383183
+          },
+          "qwen_pointwise_gate": {
+            "delta": -0.00037034488927582457,
+            "wins": 0,
+            "losses": 2,
+            "reordered_gains": 2,
+            "ndcg": 0.4983248686521642
+          },
+          "qwen_listwise_plain": {
+            "delta": -0.05176058123748131,
+            "wins": 29,
+            "losses": 44,
+            "reordered_gains": 73,
+            "ndcg": 0.4469346323039587
+          },
+          "qwen_listwise_template": {
+            "delta": -0.04107901664858581,
+            "wins": 28,
+            "losses": 30,
+            "reordered_gains": 58,
+            "ndcg": 0.4576161968928542
+          },
+          "qwen_listwise_profile": {
+            "delta": -0.029128541622815057,
+            "wins": 31,
+            "losses": 34,
+            "reordered_gains": 65,
+            "ndcg": 0.469566671918625
+          },
+          "match_template": {
+            "delta": -0.00046064948524702647,
+            "wins": 0,
+            "losses": 2,
+            "reordered_gains": 2,
+            "ndcg": 0.498234564056193
+          },
+          "match_profile": {
+            "delta": -0.00016929122098232314,
+            "wins": 1,
+            "losses": 1,
+            "reordered_gains": 2,
+            "ndcg": 0.4985259223204577
+          }
+        }
+      },
+      "contact_s_d7": {
+        "eligible": 246,
+        "baseline": 0.4477938487690016,
+        "variants": {
+          "previous_item": {
+            "delta": 0.01120861842600734,
+            "wins": 20,
+            "losses": 7,
+            "reordered_gains": 27,
+            "ndcg": 0.4590024671950089
+          },
+          "top_brand": {
+            "delta": 0.0006655677859432615,
+            "wins": 5,
+            "losses": 2,
+            "reordered_gains": 7,
+            "ndcg": 0.44845941655494487
+          },
+          "student_no_history": {
+            "delta": 0.0,
+            "wins": 0,
+            "losses": 0,
+            "reordered_gains": 0,
+            "ndcg": 0.4477938487690016
+          },
+          "student_strict": {
+            "delta": 0.016166503379248635,
+            "wins": 30,
+            "losses": 9,
+            "reordered_gains": 39,
+            "ndcg": 0.4639603521482502
+          },
+          "student_history": {
+            "delta": 0.011463276201586811,
+            "wins": 40,
+            "losses": 18,
+            "reordered_gains": 58,
+            "ndcg": 0.4592571249705884
+          },
+          "student_qwen": {
+            "delta": 0.006383497932104216,
+            "wins": 39,
+            "losses": 24,
+            "reordered_gains": 63,
+            "ndcg": 0.4541773467011058
+          },
+          "qwen_pointwise": {
+            "delta": 0.0019176421551901294,
+            "wins": 22,
+            "losses": 39,
+            "reordered_gains": 61,
+            "ndcg": 0.4497114909241917
+          },
+          "qwen_pointwise_gate": {
+            "delta": -0.0002361403635955222,
+            "wins": 0,
+            "losses": 2,
+            "reordered_gains": 2,
+            "ndcg": 0.44755770840540604
+          },
+          "qwen_listwise_plain": {
+            "delta": 0.007282987212897764,
+            "wins": 45,
+            "losses": 75,
+            "reordered_gains": 120,
+            "ndcg": 0.45507683598189935
+          },
+          "qwen_listwise_template": {
+            "delta": -0.02419110171052752,
+            "wins": 39,
+            "losses": 58,
+            "reordered_gains": 97,
+            "ndcg": 0.42360274705847406
+          },
+          "qwen_listwise_profile": {
+            "delta": 0.016735680738510814,
+            "wins": 47,
+            "losses": 57,
+            "reordered_gains": 104,
+            "ndcg": 0.4645295295075124
+          },
+          "match_template": {
+            "delta": -0.0028383581755412534,
+            "wins": 2,
+            "losses": 6,
+            "reordered_gains": 8,
+            "ndcg": 0.44495549059346035
+          },
+          "match_profile": {
+            "delta": -0.003566812174367921,
+            "wins": 2,
+            "losses": 3,
+            "reordered_gains": 5,
+            "ndcg": 0.44422703659463364
+          }
+        }
+      },
+      "target_contact_s_d7": {
+        "eligible": 256,
+        "baseline": 0.5548510992060572,
+        "variants": {
+          "previous_item": {
+            "delta": 0.013024215460812956,
+            "wins": 24,
+            "losses": 1,
+            "reordered_gains": 25,
+            "ndcg": 0.5678753146668702,
+            "ci95": [
+              0.007531661303214403,
+              0.019070051698990297
+            ]
+          },
+          "top_brand": {
+            "delta": 0.0033437082036474543,
+            "wins": 7,
+            "losses": 2,
+            "reordered_gains": 9,
+            "ndcg": 0.5581948074097047,
+            "ci95": [
+              -0.0008165188478842404,
+              0.007688212506293084
+            ]
+          },
+          "student_no_history": {
+            "delta": 0.0,
+            "wins": 0,
+            "losses": 0,
+            "reordered_gains": 0,
+            "ndcg": 0.5548510992060572,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "student_strict": {
+            "delta": 0.03499328885080933,
+            "wins": 38,
+            "losses": 4,
+            "reordered_gains": 42,
+            "ndcg": 0.5898443880568666,
+            "ci95": [
+              0.02307518766429163,
+              0.04787728902166624
+            ]
+          },
+          "student_history": {
+            "delta": 0.039438324333600484,
+            "wins": 45,
+            "losses": 10,
+            "reordered_gains": 55,
+            "ndcg": 0.5942894235396577,
+            "ci95": [
+              0.024841133074823014,
+              0.05448694442645527
+            ]
+          },
+          "student_qwen": {
+            "delta": 0.0374356740873628,
+            "wins": 46,
+            "losses": 14,
+            "reordered_gains": 60,
+            "ndcg": 0.59228677329342,
+            "ci95": [
+              0.021220623705864788,
+              0.05409084464409195
+            ]
+          },
+          "qwen_pointwise": {
+            "delta": -0.025576826208128615,
+            "wins": 24,
+            "losses": 43,
+            "reordered_gains": 67,
+            "ndcg": 0.5292742729979286,
+            "ci95": [
+              -0.04407919412545207,
+              -0.00814791069076086
+            ]
+          },
+          "qwen_pointwise_gate": {
+            "delta": -0.001962475469056636,
+            "wins": 0,
+            "losses": 3,
+            "reordered_gains": 3,
+            "ndcg": 0.5528886237370007,
+            "ci95": [
+              -0.004518441124559138,
+              0.0
+            ]
+          },
+          "qwen_listwise_plain": {
+            "delta": -0.0513153595077641,
+            "wins": 37,
+            "losses": 77,
+            "reordered_gains": 114,
+            "ndcg": 0.5035357396982931,
+            "ci95": [
+              -0.07484701171354229,
+              -0.027658804574018415
+            ]
+          },
+          "qwen_listwise_template": {
+            "delta": -0.01470963816781846,
+            "wins": 40,
+            "losses": 55,
+            "reordered_gains": 95,
+            "ndcg": 0.5401414610382388,
+            "ci95": [
+              -0.0395227636055793,
+              0.00915291260469822
+            ]
+          },
+          "qwen_listwise_profile": {
+            "delta": -0.0061339840167378215,
+            "wins": 47,
+            "losses": 55,
+            "reordered_gains": 102,
+            "ndcg": 0.5487171151893194,
+            "ci95": [
+              -0.02957305672614987,
+              0.015869676865535136
+            ]
+          },
+          "match_template": {
+            "delta": -0.001001423117786664,
+            "wins": 2,
+            "losses": 4,
+            "reordered_gains": 6,
+            "ndcg": 0.5538496760882706,
+            "ci95": [
+              -0.0039485120800867995,
+              0.0015790534800423374
+            ]
+          },
+          "match_profile": {
+            "delta": 0.0009339136054456934,
+            "wins": 4,
+            "losses": 2,
+            "reordered_gains": 6,
+            "ndcg": 0.5557850128115029,
+            "ci95": [
+              -0.0018111874016052943,
+              0.0036263314486104925
+            ]
+          }
+        }
+      }
+    },
+    "teacher_over_control_ci": [
+      -0.007054299220421448,
+      0.0027313287393268175
+    ],
+    "blend": {
+      "student_no_history": 0.0,
+      "student_strict": 2.0,
+      "student_history": 2.0,
+      "student_qwen": 2.0
+    },
+    "qwen": {
+      "seconds": 1737.861164083,
+      "stats": {
+        "select": {
+          "calls": 427,
+          "seconds": 175.75812345700024
+        },
+        "listwise_plain": {
+          "calls": 506,
+          "seconds": 359.0170390810008
+        },
+        "listwise_template": {
+          "calls": 423,
+          "seconds": 343.5656487490005
+        },
+        "listwise_llm": {
+          "calls": 423,
+          "seconds": 335.59140954000077
+        },
+        "pointwise": {
+          "calls": 2495,
+          "seconds": 521.4128904139998
+        }
+      },
+      "requested": 512,
+      "model_revision": "4dcb3d101c2a062e5c1d4bb173588c54ea6c4d25"
+    },
+    "profile_paired": {
+      "direct_profile_vs_template": {
+        "all": {
+          "delta": 0.008575654151080638,
+          "ci95": [
+            -0.004982163262809791,
+            0.021215405564605393
+          ],
+          "eligible": 256
+        },
+        "common": {
+          "delta": 0.009714015321578067,
+          "ci95": [
+            -0.005938591517656236,
+            0.02546109542544994
+          ],
+          "eligible": 226
+        },
+        "same_k": {
+          "delta": 0.009714015321578067,
+          "ci95": [
+            -0.005938591517656236,
+            0.02546109542544994
+          ],
+          "eligible": 226
+        }
+      },
+      "match_profile_vs_template": {
+        "all": {
+          "delta": 0.0019353367232323572,
+          "ci95": [
+            -0.0007208969599160822,
+            0.004900074452455107
+          ],
+          "eligible": 256
+        },
+        "common": {
+          "delta": 0.00219223982808621,
+          "ci95": [
+            -0.0008427527228795013,
+            0.0056327021256403565
+          ],
+          "eligible": 226
+        },
+        "same_k": {
+          "delta": 0.00219223982808621,
+          "ci95": [
+            -0.0008427527228795013,
+            0.0056327021256403565
+          ],
+          "eligible": 226
+        }
+      }
+    }
+  },
+  "verification": {
+    "full": {
+      "compared_pairs": 60,
+      "eligible_counts_match": true,
+      "maximum_absolute_difference": 1.017519402068956e-13
+    },
+    "pilot": {
+      "compared_pairs": 130,
+      "eligible_counts_match": true,
+      "maximum_absolute_difference": 6.106226635438361e-16
+    }
+  }
+}
