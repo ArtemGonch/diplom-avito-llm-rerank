@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parents[2]
 TEMPLATE = ROOT / "apps" / "avito_case_browser" / "meeting.html"
 SECTIONS = {
     "filters": ("Text2Filter", "Поисковый запрос и фильтры"),
+    "errors": ("Ошибки Text2Filter", "Ошибки BERT v3 на тесте N6"),
     "bx": ("Полный тест BX", "Переранжирование объявлений"),
     "profiles": ("Пилот Qwen", "Профили и прямое ранжирование"),
 }
@@ -45,15 +46,42 @@ def render_example(example):
     return f'<article class="example"><h3>{html_text(example["title"])}</h3><dl>{fields}</dl></article>'
 
 
+def render_errors(errors):
+    rows = errors["rows"]
+    columns = errors["columns"]
+    headings = "".join(f'<th scope="col">{html_text(label)}</th>' for label in columns)
+    rendered = []
+    for row in rows:
+        if len(row["cells"]) != len(columns):
+            raise ValueError("Invalid error row")
+        kind = escape(" ".join(row["kinds"]), quote=True)
+        cells = "".join(f"<td>{html_text(value or None)}</td>" for value in row["cells"])
+        rendered.append(f'<tr data-kinds="{kind}">{cells}</tr>')
+    return (
+        '<div class="error-controls">'
+        '<label>Поиск <input id="error-search" type="search" placeholder="Например, модель"></label>'
+        '<label>Тип ошибки <select id="error-kind">'
+        '<option value="missing">Все пропуски</option>'
+        '<option value="generator">Нет среди кандидатов</option>'
+        '<option value="selection">Кандидат не попал в ответ</option>'
+        '<option value="extra">Лишние фильтры</option><option value="">Все ошибки</option>'
+        '</select></label><output id="error-count" aria-live="polite"></output></div>'
+        '<div class="table-wrap error-table" tabindex="0"><table>'
+        f'<caption>Запросы с ошибками</caption><thead><tr>{headings}</tr></thead>'
+        f'<tbody>{"".join(rendered)}</tbody></table></div>'
+    )
+
+
 def render_section(key, title, section):
     summary = section.get("summary", "Данные готовятся")
     notes = "".join(f"<li>{html_text(note)}</li>" for note in section.get("notes", []))
     tables = "".join(render_table(table) for table in section.get("tables", []))
     examples = "".join(render_example(example) for example in section.get("examples", []))
+    errors = render_errors(section["errors"]) if "errors" in section else ""
     return (
         f'<section id="{key}" aria-labelledby="{key}-heading">'
         f'<h2 id="{key}-heading">{html_text(title)}</h2><p class="summary">{html_text(summary)}</p>'
-        f'{tables}<div class="examples">{examples}</div>'
+        f'{tables}{errors}<div class="examples">{examples}</div>'
         + (f'<ul class="notes">{notes}</ul>' if notes else "")
         + "</section>"
     )
@@ -61,10 +89,11 @@ def render_section(key, title, section):
 
 def render(payload):
     sections = payload["sections"]
-    navigation = "".join(f'<a href="#{key}">{label}</a>' for key, (label, _) in SECTIONS.items())
+    visible = {key: titles for key, titles in SECTIONS.items() if key != "errors" or key in sections}
+    navigation = "".join(f'<a href="#{key}">{label}</a>' for key, (label, _) in visible.items())
     content = "".join(
         render_section(key, title, sections.get(key, {}))
-        for key, (_, title) in SECTIONS.items()
+        for key, (_, title) in visible.items()
     )
     return Template(TEMPLATE.read_text(encoding="utf-8")).substitute(
         updated=html_text(payload["updated"]), navigation=navigation, content=content

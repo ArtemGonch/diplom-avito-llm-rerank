@@ -269,12 +269,11 @@ def collect(args):
                 "Закрытый тест N6 на 560 семействах. Показаны два проверенных примера "
                 "из теста без персональных данных и один демонстрационный запрос."
             )
-    return {
-        "updated": args.date,
-        "sections": {"filters": filters,
-                     "bx": bx,
-                     "profiles": profiles},
-    }
+    sections = {"filters": filters, "bx": bx, "profiles": profiles}
+    if getattr(args, "text_archive", None):
+        from text2filter_error_report import build_errors
+        sections["errors"] = build_errors(args.text_followup, args.text_archive)
+    return {"updated": args.date, "sections": sections}
 
 
 def main():
@@ -283,9 +282,12 @@ def main():
     parser.add_argument("--bx", required=True, type=Path)
     parser.add_argument("--bx-followup", type=Path)
     parser.add_argument("--text-followup", type=Path)
+    parser.add_argument("--text-archive", type=Path, help="Include the private N6 error breakdown")
     parser.add_argument("--out", required=True, type=Path)
     parser.add_argument("--date", required=True)
     args = parser.parse_args()
+    if args.text_archive and not args.text_followup:
+        parser.error("--text-archive requires --text-followup")
     payload = collect(args)
     with args.out.open("x", encoding="utf-8") as file:
         json.dump(payload, file, ensure_ascii=False, indent=2, allow_nan=False)
