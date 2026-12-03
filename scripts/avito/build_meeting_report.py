@@ -13,6 +13,7 @@ TEMPLATE = ROOT / "apps" / "avito_case_browser" / "meeting.html"
 SECTIONS = {
     "filters": ("Text2Filter", "Поисковый запрос и фильтры"),
     "errors": ("Ошибки Text2Filter", "Ошибки BERT v3 на тесте N6"),
+    "no-filters": ("Запросы без фильтров Astra", "Запросы без применимых фильтров по Astra"),
     "bx": ("Полный тест BX", "Переранжирование объявлений"),
     "profiles": ("Пилот Qwen", "Профили и прямое ранжирование"),
 }
@@ -57,17 +58,20 @@ def render_errors(errors):
         kind = escape(" ".join(row["kinds"]), quote=True)
         cells = "".join(f"<td>{html_text(value or None)}</td>" for value in row["cells"])
         rendered.append(f'<tr data-kinds="{kind}">{cells}</tr>')
+    defaults = [("generator selection", "Все пропуски"), ("generator", "Нет среди кандидатов"),
+                ("selection", "Кандидат не попал в ответ"), ("extra", "Лишние фильтры"),
+                ("", "Все ошибки")]
+    options = "".join(f'<option value="{html_text(value)}">{html_text(label)}</option>'
+                      for value, label in errors.get("options", defaults))
+    label = html_text(errors.get("label", "Тип ошибки"))
+    caption = html_text(errors.get("caption", "Запросы с ошибками"))
     return (
         '<div class="error-controls">'
-        '<label>Поиск <input id="error-search" type="search" placeholder="Например, модель"></label>'
-        '<label>Тип ошибки <select id="error-kind">'
-        '<option value="missing">Все пропуски</option>'
-        '<option value="generator">Нет среди кандидатов</option>'
-        '<option value="selection">Кандидат не попал в ответ</option>'
-        '<option value="extra">Лишние фильтры</option><option value="">Все ошибки</option>'
-        '</select></label><output id="error-count" aria-live="polite"></output></div>'
+        '<label>Поиск <input data-search type="search" placeholder="Слово из запроса или ответа"></label>'
+        f'<label>{label} <select data-kind>{options}</select></label>'
+        '<output data-count aria-live="polite"></output></div>'
         '<div class="table-wrap error-table" tabindex="0"><table>'
-        f'<caption>Запросы с ошибками</caption><thead><tr>{headings}</tr></thead>'
+        f'<caption>{caption}</caption><thead><tr>{headings}</tr></thead>'
         f'<tbody>{"".join(rendered)}</tbody></table></div>'
     )
 
@@ -89,7 +93,8 @@ def render_section(key, title, section):
 
 def render(payload):
     sections = payload["sections"]
-    visible = {key: titles for key, titles in SECTIONS.items() if key != "errors" or key in sections}
+    optional = {"errors", "no-filters"}
+    visible = {key: titles for key, titles in SECTIONS.items() if key not in optional or key in sections}
     navigation = "".join(f'<a href="#{key}">{label}</a>' for key, (label, _) in visible.items())
     content = "".join(
         render_section(key, title, sections.get(key, {}))

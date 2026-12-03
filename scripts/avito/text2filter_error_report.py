@@ -62,10 +62,22 @@ def build_errors(directory, archive):
     counts = Counter()
     by_attr = {}
     rows = []
+    empty_rows = []
     for row in gold:
         actual = predictions[row["id"]]
         expected = {filter_key(item): item for item in row["filters"]}
         output = {filter_key(item): item for item in actual["filters"]}
+        output_text = ", ".join(describe(item, names) for item in output.values())
+        if not expected:
+            hidden = [redact(item["evidence"]) for item in row["unresolved"]
+                      if item.get("reason") == "hidden"]
+            status = "extra" if output else "empty"
+            counts.update({"empty_gold": 1, "empty_false_apply": bool(output), "empty_hidden": bool(hidden)})
+            empty_rows.append({
+                "kinds": [status, *(["hidden"] if hidden else [])],
+                "cells": [redact(row["query"]), ", ".join(hidden), output_text or "Пусто",
+                          "Лишний фильтр" if output else "Совпало с Astra"],
+            })
         missing = expected.keys() - output.keys()
         extra = output.keys() - expected.keys()
         counts["expected"] += len(expected)
@@ -83,12 +95,12 @@ def build_errors(directory, archive):
             "kinds": [key for key, values in (("generator", absent), ("selection", rejected),
                                              ("extra", excess)) if values],
             "cells": [redact(row["query"]), ", ".join(describe(item, names) for item in expected.values()),
-                      ", ".join(describe(item, names) for item in output.values()), ", ".join(absent),
+                      output_text, ", ".join(absent),
                       ", ".join(rejected), ", ".join(excess)],
         })
     rows.sort(key=lambda row: ("generator" not in row["kinds"] and "selection" not in row["kinds"],
                                row["cells"][0].casefold()))
-    return {
+    errors = {
         "summary": (
             f"Полнота BERT v3 с весами семейств — {displayed_recall}. "
             f"Хотя бы один фильтр пропущен в {counts['affected']} из {len(gold)} запросов. "
@@ -109,3 +121,21 @@ def build_errors(directory, archive):
         }],
         "counts": dict(counts),
     }
+    empty_rows.sort(key=lambda row: ("extra" not in row["kinds"], row["cells"][0].casefold()))
+    no_filters = {
+        "summary": (
+            f"Astra оставила пустой набор фильтров в {counts['empty_gold']} из {len(gold)} запросов. "
+            f"В {counts['empty_hidden']} из них разметка содержит скрытое пожелание. "
+            f"BERT v3 вернул пустой набор в {counts['empty_gold'] - counts['empty_false_apply']} случаях "
+            f"и применил лишний фильтр в {counts['empty_false_apply']}."
+        ),
+        "errors": {
+            "caption": "Запросы с пустым эталоном Astra",
+            "label": "Что показать",
+            "options": [("", "Все запросы"), ("extra", "BERT применил лишний фильтр"),
+                        ("empty", "BERT вернул пустой набор"), ("hidden", "Есть скрытое пожелание")],
+            "columns": ["Запрос", "Скрытые пожелания по Astra", "Ответ BERT v3", "Оценка ответа"],
+            "rows": empty_rows,
+        },
+    }
+    return errors, no_filters

@@ -272,7 +272,7 @@ def collect(args):
     sections = {"filters": filters, "bx": bx, "profiles": profiles}
     if getattr(args, "text_archive", None):
         from text2filter_error_report import build_errors
-        sections["errors"] = build_errors(args.text_followup, args.text_archive)
+        sections["errors"], sections["no-filters"] = build_errors(args.text_followup, args.text_archive)
     return {"updated": args.date, "sections": sections}
 
 

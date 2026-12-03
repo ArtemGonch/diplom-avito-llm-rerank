@@ -42,6 +42,19 @@ class MeetingReportTests(unittest.TestCase):
         self.assertIn("&lt;необработанный&gt;", page)
         self.assertNotIn("<необработанный>", page)
 
+    def test_empty_reference_section_renders_custom_filter_options(self):
+        page = report.render({
+            "updated": "03.12.2026",
+            "sections": {"no-filters": {"errors": {
+                "options": [("", "Все запросы"), ("hidden", "Есть скрытое пожелание")],
+                "columns": ["Запрос"],
+                "rows": [{"kinds": ["empty", "hidden"], "cells": ["без ДТП"]}],
+            }}},
+        })
+        self.assertIn('href="#no-filters"', page)
+        self.assertIn('<option value="">Все запросы</option>', page)
+        self.assertIn('data-kinds="empty hidden"', page)
+
     def test_wrong_table_shape_fails(self):
         with self.assertRaises(ValueError):
             report.render_table({"title": "Сравнение", "columns": ["NDCG"], "rows": [["x", "y"]]})

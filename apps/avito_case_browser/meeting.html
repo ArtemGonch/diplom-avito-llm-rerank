@@ -60,19 +60,17 @@
 <nav aria-label="Разделы отчёта">$navigation</nav>
 <main>$content</main>
 <script>
-  const search = document.getElementById("error-search");
-  if (search) {
-    const kind = document.getElementById("error-kind");
-    const count = document.getElementById("error-count");
-    const rows = [...document.querySelectorAll("#errors tr[data-kinds]")];
+  for (const search of document.querySelectorAll("[data-search]")) {
+    const section = search.closest("section");
+    const kind = section.querySelector("[data-kind]");
+    const count = section.querySelector("[data-count]");
+    const rows = [...section.querySelectorAll("tr[data-kinds]")];
     function filterRows() {
       const term = search.value.trim().toLocaleLowerCase("ru");
       let shown = 0;
       for (const row of rows) {
         const kinds = row.dataset.kinds.split(" ");
-        const matches = kind.value === "missing"
-          ? kinds.includes("generator") || kinds.includes("selection")
-          : !kind.value || kinds.includes(kind.value);
+        const matches = !kind.value || kind.value.split(" ").some(value => kinds.includes(value));
         row.hidden = !matches || !row.textContent.toLocaleLowerCase("ru").includes(term);
         if (!row.hidden) shown++;
       }
