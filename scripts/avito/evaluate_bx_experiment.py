@@ -3,14 +3,18 @@
 
 from argparse import ArgumentParser
 from collections import Counter, defaultdict
+from hashlib import file_digest
 import json
 from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 from avito_bx_baseline import PRIMARY_LABEL, TARGETS
-from avito_bx_experiment import PILOT, SCOPES, cluster_ci, short_orders, train_students
-from avito_bx_rerank import candidate_features, ndcg_delta, norm_scores, rerank_top, stable_key, TOP_K
+from avito_bx_experiment import (
+    BTC_SCOPES, FOLLOWUP_SCOPES, PILOT, QWEN_WEIGHTS, SCOPES, cluster_ci,
+    row_events, row_features, short_orders, train_students,
+)
+from avito_bx_rerank import ndcg_delta, norm_scores, rerank_top, stable_key, TOP_K
 from bx_qwen_local import fact_lines, profiles, sample_groups, write_json
 
 
@@ -59,11 +63,22 @@ def from_cache(path, key):
     return rows, data
 
 
-def fit(db, work, supervised_only):
-    teacher, data = ({}, {}) if supervised_only else from_cache(work / "teacher.json", "teacher")
-    train = db.from_parquet(str(work / "train-groups.parquet"))
+def fit(db, work, supervised_only, followup_source=None):
+    source = followup_source or work
+    teacher_path = source / "teacher.json"
+    teacher, data = ({}, {}) if supervised_only else from_cache(teacher_path, "teacher")
+    train = db.from_parquet(str(source / "train-groups.parquet"))
+    if followup_source:
+        if not teacher:
+            raise ValueError("The follow-up requires the validated frozen teacher cache")
+        train.create_view("train_groups")
+        db.from_parquet(str(work / "btc-activity.parquet")).create_view("activity")
+        train = db.sql("""
+            SELECT g.*, a.btc_activity FROM train_groups g
+            LEFT JOIN activity a ON a.split = 'train' AND a.serp_x = g.serp_x
+        """)
     fit_rows = train.filter("search_at < TIMESTAMP '2026-10-22'").arrow(2048)
-    models, counts = train_students((row for b in fit_rows for row in b.to_pylist()), teacher)
+    models, counts = train_students((row for b in fit_rows for row in b.to_pylist()), teacher, followup=bool(followup_source))
     dev = train.filter("search_at >= TIMESTAMP '2026-10-22' AND search_at < TIMESTAMP '2026-10-23'")
     cutoff = (train.project("candidates[1].baseline-candidates[2].baseline AS margin")
               .aggregate("quantile_cont(margin,0.25)").fetchall()[0][0])
@@ -78,13 +93,12 @@ def fit(db, work, supervised_only):
             dev_support += 1
             base = list(range(len(g)))
             features = {}
-            events = row["events"] or []
             for name, coefficient in models.items():
-                scope = SCOPES[name]
-                if not events and scope != "none":
+                scope = FOLLOWUP_SCOPES[name]
+                if not row_events(row, scope) and scope != "none":
                     continue
                 if scope not in features:
-                    features[scope] = candidate_features(row["candidates"], events, scope)
+                    features[scope] = row_features(row, scope)
                 x = features[scope]
                 raw_score = norm_scores(x @ coefficient)
                 for alpha in alphas[1:]:
@@ -97,12 +111,31 @@ def fit(db, work, supervised_only):
     if "student_qwen" in models:
         # Keep the BX blend identical to the matched supervised student.
         blend["student_qwen"] = blend["student_history"]
+    selection = {}
+    if followup_source:
+        control = "student_history"
+        for name in QWEN_WEIGHTS:
+            blend[name] = blend[control]
+        qwen_grid = {control: 0., **QWEN_WEIGHTS}
+        qwen_chosen = max(qwen_grid, key=lambda n: (dev_totals[n][blend[n]], -qwen_grid[n]))
+        btc_chosen = max(BTC_SCOPES, key=lambda n: dev_totals[n][blend[n]])
+        with teacher_path.open("rb") as handle:
+            teacher_sha256 = file_digest(handle, "sha256").hexdigest()
+        selection = {
+            "btc_selected": btc_chosen, "qwen_selected": qwen_chosen,
+            "qwen_weight": qwen_grid[qwen_chosen], "qwen_grid": qwen_grid,
+            "teacher_sha256": teacher_sha256,
+        }
+    dev_summary = {name: {a: dev_totals[name][a] / dev_support for a in alphas} for name in models}
+    if followup_source:
+        chosen = set(SCOPES) | {"student_btc_control", btc_chosen, qwen_chosen}
+        models = {n: models[n] for n in models if n in chosen}
     path = work / ("models-supervised.json" if supervised_only else "models.json")
     write_json(path, {"coefficients": models, "training_counts": counts,
                       "teacher_valid": len(teacher), "teacher_requested": data.get("n", 0), "gate": cutoff,
                       "teacher_prompt_order_copies": data.get("prompt_order_copies", 0),
-                      "blend": blend, "dev_shortlist_only": {"eligible": dev_support, "delta": {
-                          name: {a: dev_totals[name][a] / dev_support for a in alphas} for name in models}}})
+                      "blend": blend, "followup_selection": selection,
+                      "dev_shortlist_only": {"eligible": dev_support, "delta": dev_summary}})
     print(f"Fitted {len(models)} compact controls; valid teacher groups={len(teacher)}", flush=True)
 
 
@@ -139,12 +172,16 @@ def profile_case(row, decision, orders):
     }
 
 
-def evaluate(db, work, mode, supervised_only):
+def evaluate(db, work, mode, supervised_only, followup_source=None):
+    source = followup_source or work
     model_path = work / ("models-supervised.json" if supervised_only else "models.json")
     model = json.loads(model_path.read_text())
     decisions, pilot = ({}, {}) if mode == "full" else from_cache(work / "pilot.json", None)
     if mode == "pilot" and not decisions:
         raise ValueError("Completed pilot required")
+    selection = model.get("followup_selection", {})
+    if bool(selection) != bool(followup_source):
+        raise ValueError("The model selection and invocation must use the same follow-up protocol")
     counts = Counter()
     weights = Counter()
     base_sum = Counter()
@@ -155,15 +192,15 @@ def evaluate(db, work, mode, supervised_only):
     columns = ["previous_item", "top_brand", *model["coefficients"]]
     if mode == "pilot":
         columns += list(PILOT)
-    db.from_parquet(str(work / "test-groups.parquet")).create_view("shortlists")
-    db.from_parquet(str(work / "test-ranked.parquet")).create_view("ranked")
+    db.from_parquet(str(source / "test-groups.parquet")).create_view("shortlists")
+    db.from_parquet(str(source / "test-ranked.parquet")).create_view("ranked")
     where = ""
     if mode == "pilot":
-        selection = json.loads((work / "pilot-selection.json").read_text())
-        if set(decisions) != {r["serp_x"] for r in selection}:
+        pilot_selection = json.loads((work / "pilot-selection.json").read_text())
+        if set(decisions) != {r["serp_x"] for r in pilot_selection}:
             raise ValueError("Pilot score keys differ from the frozen cohort")
-        strata_n = Counter(r["suitable"] for r in selection)
-        row_weights = {r["serp_x"]: r["population"] / strata_n[r["suitable"]] for r in selection}
+        strata_n = Counter(r["suitable"] for r in pilot_selection)
+        row_weights = {r["serp_x"]: r["population"] / strata_n[r["suitable"]] for r in pilot_selection}
         import pyarrow as pa
         db.register("pilot_keys", pa.table({"serp_x": list(decisions)}))
         where = "WHERE serp_x IN (SELECT serp_x FROM pilot_keys)"
@@ -175,9 +212,14 @@ def evaluate(db, work, mode, supervised_only):
         FROM ranked {where} GROUP BY serp_x""")
     n_rows = n_groups = 0
     valid = Counter()
-    db.from_parquet(str(work / "test-btc.parquet")).create_view("btc")
-    query = "SELECT * FROM shortlists JOIN gains USING (serp_x) LEFT JOIN btc USING (serp_x)"
-    for batch in db.sql(query).arrow(1024):
+    db.from_parquet(str(source / "test-btc.parquet")).create_view("btc")
+    inputs = "FROM shortlists JOIN gains USING (serp_x) LEFT JOIN btc USING (serp_x)"
+    projection = "*"
+    if selection:
+        db.from_parquet(str(work / "btc-activity.parquet")).create_view("activity")
+        projection = "shortlists.*, gains.* EXCLUDE (serp_x), btc.btc_events, a.btc_activity"
+        inputs += " LEFT JOIN activity a ON a.split = 'test' AND shortlists.serp_x = a.serp_x"
+    for batch in db.sql(f"SELECT {projection} {inputs}").arrow(1024):
         for row in batch.to_pylist():
             n_groups += 1
             keys = row["keys"]
@@ -235,6 +277,13 @@ def evaluate(db, work, mode, supervised_only):
                 if label == PRIMARY_LABEL:
                     if "student_qwen" in primary:
                         primary["teacher_over_control"] = primary["student_qwen"] - primary["student_history"]
+                    if selection:
+                        primary["btc_selected_over_control"] = (
+                            primary[selection["btc_selected"]] - primary["student_btc_control"]
+                        )
+                        primary["qwen_selected_over_control"] = (
+                            primary[selection["qwen_selected"]] - primary["student_history"]
+                        )
                     if decision:
                         pairs = {
                             "direct_profile_vs_template": ("qwen_listwise_profile", "qwen_listwise_template"),
@@ -297,6 +346,16 @@ def evaluate(db, work, mode, supervised_only):
             if label == PRIMARY_LABEL:
                 variants[name]["ci95"] = cluster_ci(clusters[name])
         output["metrics"][label] = {"eligible": counts[label], "baseline": baseline, "variants": variants}
+    if selection:
+        output["protocol"]["claim_scope"] = "exploratory replay on a previously examined test"
+        output["protocol"]["btc_followup"] = "BTC only, before search_at, maximum 40 distinct items"
+        output["followup_selection"] = selection
+        output["followup_paired"] = {
+            name: {"delta": sum(d for d, _ in clusters[name].values()) /
+                            sum(n for _, n in clusters[name].values()),
+                   "ci95": cluster_ci(clusters[name]), "eligible": counts[PRIMARY_LABEL]}
+            for name in ("btc_selected_over_control", "qwen_selected_over_control")
+        }
     if pilot:
         output["qwen"] = {"seconds": pilot["seconds"], "stats": pilot["stats"],
                           "requested": pilot["n"], "model_revision": Path(pilot["weights"]).name}
@@ -323,13 +382,17 @@ def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--work", type=Path, required=True)
     parser.add_argument("--supervised-only", action="store_true")
+    parser.add_argument("--followup-source", type=Path, help="Frozen prior shortlist and Qwen cache directory")
     parser.add_argument("mode", choices=("fit", "full", "pilot"))
     args = parser.parse_args()
+    if args.followup_source and (args.supervised_only or args.mode == "pilot" or
+                                 args.followup_source.resolve() == args.work.resolve()):
+        parser.error("Use a separate work directory and fit/full mode for the follow-up")
     with duckdb.connect(config={"threads": 4, "memory_limit": "4GB"}) as db:
         if args.mode == "fit":
-            fit(db, args.work, args.supervised_only)
+            fit(db, args.work, args.supervised_only, args.followup_source)
         else:
-            evaluate(db, args.work, args.mode, args.supervised_only)
+            evaluate(db, args.work, args.mode, args.supervised_only, args.followup_source)
 
 
 if __name__ == "__main__":

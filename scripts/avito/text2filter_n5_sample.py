@@ -34,7 +34,9 @@ def historical_families(reports):
     return families
 
 
-def sample(counts, excluded, has_unresolved):
+def sample(counts, excluded, has_unresolved, *, seed=SEED, study_name="n5",
+           test_sizes=(40, 40, 40, 40), dev_sizes=(20, 20, 20, 20),
+           random_discovery=100, total_discovery=400, overlap_size=32):
     variants = defaultdict(Counter)
     for query, count in counts.items():
         variants[family_key(query)][query] += count
@@ -46,7 +48,7 @@ def sample(counts, excluded, has_unresolved):
         "tail_repeat": [key for key in ordered[4000:] if frequency[key] > 1],
         "singleton": [key for key in ordered[4000:] if frequency[key] == 1],
     }
-    rng = random.Random(SEED)
+    rng = random.Random(seed)
     manifest = []
     packets = defaultdict(list)
     reserved = set(excluded)
@@ -60,7 +62,7 @@ def sample(counts, excluded, has_unresolved):
         if key in reserved:
             raise ValueError("Text family appeared in multiple packets or a prior experiment")
         reserved.add(key)
-        item_id = sha256(("usedcars-n5\0" + key).encode()).hexdigest()[:24]
+        item_id = sha256((f"usedcars-{study_name}\0" + key).encode()).hexdigest()[:24]
         manifest.append({
             "id": item_id, "split": split, "family_key": key,
             "query_sha256": sha256(query.encode()).hexdigest(),
@@ -69,29 +71,31 @@ def sample(counts, excluded, has_unresolved):
         })
         packets[split].append({"id": item_id, "query": query})
 
-    for stratum, groups in strata.items():
+    for (stratum, groups), test_size, dev_size in zip(
+        strata.items(), test_sizes, dev_sizes, strict=True,
+    ):
         eligible = [key for key in groups if key not in excluded]
         populations[stratum] = len(eligible)
-        chosen = rng.sample(eligible, 60)
-        for split, keys in (("test", chosen[:40]), ("dev", chosen[40:])):
+        chosen = rng.sample(eligible, test_size + dev_size)
+        for split, keys in (("test", chosen[:test_size]), ("dev", chosen[test_size:])):
             for key in keys:
                 add(split, key, representative(key), stratum, len(keys) / len(eligible))
     pool = [key for key in ordered if key not in reserved]
-    for key in rng.sample(pool, 100):
+    for key in rng.sample(pool, random_discovery):
         add("discovery", key, representative(key), "random")
     pool = [key for key in pool if key not in reserved]
     rng.shuffle(pool)
     for key in pool:
+        if len(packets["discovery"]) == total_discovery:
+            break
         query = representative(key)
         if has_unresolved(query):
             add("discovery", key, query, "parser_unresolved")
-            if len(packets["discovery"]) == 400:
-                break
-    if len(packets["discovery"]) != 400:
+    if len(packets["discovery"]) != total_discovery:
         raise ValueError("Insufficient independent queries for discovery")
     for packet in packets.values():
         rng.shuffle(packet)
-    overlap = rng.sample(packets["test"], 32)
+    overlap = rng.sample(packets["test"], overlap_size)
     return manifest, packets, overlap, populations
 
 

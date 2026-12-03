@@ -365,6 +365,26 @@ experiments:
     execution_report: docs/avito_text2filter.md
     notes: "160 fresh families; 107 versus 108 exact filter sets for v3 and audited-Qwen v5. Family recall interval includes zero. BIO predicted zero of 57 hidden spans at the frozen threshold. v3 remains the default."
 
+  avito_text2filter_n6_20261203:
+    method: catalog spelling links, matched ruBERT annotation budgets, and BIO for unsupported preferences
+    dataset: avito_usedcars_text_queries_20261119
+    script: scripts/avito/run_text2filter_n6.py
+    status: done
+    finished: "2026-12-03"
+    metrics: results/current/metrics/avito_text2filter_n6_20261203.json
+    execution_report: docs/avito_text2filter.md
+    notes: "560 closed families. The new linker adds nine correct brand candidates, with higher recall using frozen v3 weights. The dev-selected Qwen arm fails the promotion gate. For hidden spans BIO reaches 0.209091 exact micro F1 versus 0.089552 for rules."
+
+  avito_bx_followup_20261203:
+    method: fixed-top-five BTC repeat and recency ablations with a matched cached Qwen weight comparison
+    dataset: bx_usedcars_notext_400k
+    script: scripts/avito/evaluate_bx_experiment.py
+    status: done
+    finished: "2026-12-03"
+    metrics: results/current/metrics/avito_bx_followup_20261203.json
+    execution_report: docs/avito_bx_notext.md
+    notes: "Exploratory October replay. Contact NDCG 0.570736 to 0.574698 within the matched BTC-only protocol, paired CI above zero. The 50% teacher weight again selected on dev; the paired test CI against the zero-weight control includes zero."
+
   avito_bx_rerank_20261203:
     method: top-five history reranking, Qwen supervision, and direct profile pilot
     dataset: bx_usedcars_notext_400k

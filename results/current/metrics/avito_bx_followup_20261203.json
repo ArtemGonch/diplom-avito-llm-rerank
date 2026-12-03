@@ -1,0 +1,802 @@
+{
+  "full": {
+    "protocol": {
+      "rerank_top_k": 5,
+      "fit_dates": [
+        "2026-10-18",
+        "2026-10-21"
+      ],
+      "dev_date": "2026-10-22",
+      "test_dates": [
+        "2026-10-23",
+        "2026-10-25"
+      ],
+      "train_label_timestamp": "not provided",
+      "claim_scope": "exploratory replay on a previously examined test",
+      "strict_history": "BTC/contact only before the query, strict known load time for price",
+      "retrospective_history": "adds attributes effective by event/query; ingestion time unverified",
+      "pilot_strata": null,
+      "history_windows_days": {
+        "profiles": 30,
+        "BTC_controls": 7
+      },
+      "profile_max_items": 40,
+      "btc_followup": "BTC only, before search_at, maximum 40 distinct items"
+    },
+    "groups": 157358,
+    "candidates": 4807032,
+    "teacher_valid": 2048,
+    "teacher_requested": 2048,
+    "training_counts": {
+      "student_no_history": {
+        "observed_pairs": 637850,
+        "teacher_pairs": 0,
+        "iterations": 22
+      },
+      "student_strict": {
+        "observed_pairs": 637850,
+        "teacher_pairs": 0,
+        "iterations": 30
+      },
+      "student_history": {
+        "observed_pairs": 637850,
+        "teacher_pairs": 0,
+        "iterations": 38
+      },
+      "student_qwen": {
+        "observed_pairs": 637850,
+        "teacher_pairs": 19956,
+        "iterations": 32
+      },
+      "student_btc_control": {
+        "observed_pairs": 637850,
+        "teacher_pairs": 0,
+        "iterations": 30
+      },
+      "student_btc_repeat": {
+        "observed_pairs": 637850,
+        "teacher_pairs": 0,
+        "iterations": 23
+      },
+      "student_btc_recency": {
+        "observed_pairs": 637850,
+        "teacher_pairs": 0,
+        "iterations": 33
+      },
+      "qwen_weight_05": {
+        "observed_pairs": 637850,
+        "teacher_pairs": 19956,
+        "iterations": 40
+      },
+      "qwen_weight_15": {
+        "observed_pairs": 637850,
+        "teacher_pairs": 19956,
+        "iterations": 37
+      },
+      "qwen_weight_30": {
+        "observed_pairs": 637850,
+        "teacher_pairs": 19956,
+        "iterations": 32
+      }
+    },
+    "teacher_prompt_order_copies": 67,
+    "score_coverage": {
+      "previous_item_changed": 10888,
+      "top_brand_changed": 5071,
+      "student_no_history_changed": 0,
+      "student_strict_changed": 20622,
+      "student_history_changed": 86315,
+      "student_qwen_changed": 93266,
+      "student_btc_control_changed": 20618,
+      "student_btc_recency_changed": 19724
+    },
+    "primary_label": "target_contact_s_d7",
+    "metrics": {
+      "target": {
+        "eligible": 150060,
+        "baseline": 0.4153631274711229,
+        "variants": {
+          "previous_item": {
+            "delta": 0.0018985472201926703,
+            "wins": 3448,
+            "losses": 1344,
+            "reordered_gains": 4792,
+            "ndcg": 0.4172616746913156
+          },
+          "top_brand": {
+            "delta": 0.0003128702657912868,
+            "wins": 1018,
+            "losses": 714,
+            "reordered_gains": 1732,
+            "ndcg": 0.4156759977369142
+          },
+          "student_no_history": {
+            "delta": 0.0,
+            "wins": 0,
+            "losses": 0,
+            "reordered_gains": 0,
+            "ndcg": 0.4153631274711229
+          },
+          "student_strict": {
+            "delta": 0.005866356676406039,
+            "wins": 6431,
+            "losses": 3348,
+            "reordered_gains": 9779,
+            "ndcg": 0.421229484147529
+          },
+          "student_history": {
+            "delta": 0.010088721906702245,
+            "wins": 16760,
+            "losses": 9977,
+            "reordered_gains": 26737,
+            "ndcg": 0.42545184937782515
+          },
+          "student_qwen": {
+            "delta": 0.010139651282157491,
+            "wins": 18458,
+            "losses": 12411,
+            "reordered_gains": 30869,
+            "ndcg": 0.4255027787532804
+          },
+          "student_btc_control": {
+            "delta": 0.005859502807212418,
+            "wins": 6430,
+            "losses": 3345,
+            "reordered_gains": 9775,
+            "ndcg": 0.42122263027833534
+          },
+          "student_btc_recency": {
+            "delta": 0.006309163573527314,
+            "wins": 6350,
+            "losses": 2976,
+            "reordered_gains": 9326,
+            "ndcg": 0.4216722910446502
+          }
+        }
+      },
+      "btc_s": {
+        "eligible": 116498,
+        "baseline": 0.44989268596628823,
+        "variants": {
+          "previous_item": {
+            "delta": 0.0014761037826167512,
+            "wins": 2131,
+            "losses": 1096,
+            "reordered_gains": 3227,
+            "ndcg": 0.451368789748905
+          },
+          "top_brand": {
+            "delta": 0.00037065774328250183,
+            "wins": 917,
+            "losses": 645,
+            "reordered_gains": 1562,
+            "ndcg": 0.4502633437095707
+          },
+          "student_no_history": {
+            "delta": 0.0,
+            "wins": 0,
+            "losses": 0,
+            "reordered_gains": 0,
+            "ndcg": 0.44989268596628823
+          },
+          "student_strict": {
+            "delta": 0.004521373371106786,
+            "wins": 4005,
+            "losses": 2637,
+            "reordered_gains": 6642,
+            "ndcg": 0.45441405933739504
+          },
+          "student_history": {
+            "delta": 0.009127260542359506,
+            "wins": 11634,
+            "losses": 7283,
+            "reordered_gains": 18917,
+            "ndcg": 0.45901994650864775
+          },
+          "student_qwen": {
+            "delta": 0.009406753848684068,
+            "wins": 13046,
+            "losses": 9144,
+            "reordered_gains": 22190,
+            "ndcg": 0.4592994398149723
+          },
+          "student_btc_control": {
+            "delta": 0.004518552239016477,
+            "wins": 4005,
+            "losses": 2635,
+            "reordered_gains": 6640,
+            "ndcg": 0.4544112382053047
+          },
+          "student_btc_recency": {
+            "delta": 0.004814192119940736,
+            "wins": 3950,
+            "losses": 2366,
+            "reordered_gains": 6316,
+            "ndcg": 0.45470687808622895
+          }
+        }
+      },
+      "fav_s": {
+        "eligible": 84170,
+        "baseline": 0.4308295504777935,
+        "variants": {
+          "previous_item": {
+            "delta": -0.0007492200450863228,
+            "wins": 443,
+            "losses": 918,
+            "reordered_gains": 1361,
+            "ndcg": 0.43008033043270716
+          },
+          "top_brand": {
+            "delta": 0.00019468602923022386,
+            "wins": 572,
+            "losses": 459,
+            "reordered_gains": 1031,
+            "ndcg": 0.4310242365070237
+          },
+          "student_no_history": {
+            "delta": 0.0,
+            "wins": 0,
+            "losses": 0,
+            "reordered_gains": 0,
+            "ndcg": 0.4308295504777935
+          },
+          "student_strict": {
+            "delta": -0.0013385649209092377,
+            "wins": 941,
+            "losses": 2231,
+            "reordered_gains": 3172,
+            "ndcg": 0.42949098555688425
+          },
+          "student_history": {
+            "delta": 0.003995691679850569,
+            "wins": 7121,
+            "losses": 5889,
+            "reordered_gains": 13010,
+            "ndcg": 0.43482524215764407
+          },
+          "student_qwen": {
+            "delta": 0.004472685703043922,
+            "wins": 8286,
+            "losses": 7271,
+            "reordered_gains": 15557,
+            "ndcg": 0.4353022361808374
+          },
+          "student_btc_control": {
+            "delta": -0.0013366718752419041,
+            "wins": 941,
+            "losses": 2228,
+            "reordered_gains": 3169,
+            "ndcg": 0.4294928786025516
+          },
+          "student_btc_recency": {
+            "delta": -0.0008820830826177242,
+            "wins": 882,
+            "losses": 1906,
+            "reordered_gains": 2788,
+            "ndcg": 0.42994746739517575
+          }
+        }
+      },
+      "btc_wo_fav_s": {
+        "eligible": 45699,
+        "baseline": 0.4792754431785701,
+        "variants": {
+          "previous_item": {
+            "delta": 0.005218052168312675,
+            "wins": 1845,
+            "losses": 364,
+            "reordered_gains": 2209,
+            "ndcg": 0.4844934953468828
+          },
+          "top_brand": {
+            "delta": 0.0006681050892611583,
+            "wins": 425,
+            "losses": 243,
+            "reordered_gains": 668,
+            "ndcg": 0.4799435482678313
+          },
+          "student_no_history": {
+            "delta": 0.0,
+            "wins": 0,
+            "losses": 0,
+            "reordered_gains": 0,
+            "ndcg": 0.4792754431785701
+          },
+          "student_strict": {
+            "delta": 0.01449112663337321,
+            "wins": 3350,
+            "losses": 864,
+            "reordered_gains": 4214,
+            "ndcg": 0.49376656981194333
+          },
+          "student_history": {
+            "delta": 0.017698114574966665,
+            "wins": 5584,
+            "losses": 2297,
+            "reordered_gains": 7881,
+            "ndcg": 0.4969735577535368
+          },
+          "student_qwen": {
+            "delta": 0.017894439000021765,
+            "wins": 5991,
+            "losses": 2958,
+            "reordered_gains": 8949,
+            "ndcg": 0.49716988217859187
+          },
+          "student_btc_control": {
+            "delta": 0.014480448196206615,
+            "wins": 3350,
+            "losses": 865,
+            "reordered_gains": 4215,
+            "ndcg": 0.49375589137477677
+          },
+          "student_btc_recency": {
+            "delta": 0.014401669098854798,
+            "wins": 3334,
+            "losses": 897,
+            "reordered_gains": 4231,
+            "ndcg": 0.49367711227742495
+          }
+        }
+      },
+      "btc_s_d7": {
+        "eligible": 115779,
+        "baseline": 0.4598219270514001,
+        "variants": {
+          "previous_item": {
+            "delta": 0.0016275464823957986,
+            "wins": 2585,
+            "losses": 1184,
+            "reordered_gains": 3769,
+            "ndcg": 0.46144947353379595
+          },
+          "top_brand": {
+            "delta": 0.0003838457868884179,
+            "wins": 1010,
+            "losses": 691,
+            "reordered_gains": 1701,
+            "ndcg": 0.46020577283828856
+          },
+          "student_no_history": {
+            "delta": 0.0,
+            "wins": 0,
+            "losses": 0,
+            "reordered_gains": 0,
+            "ndcg": 0.4598219270514001
+          },
+          "student_strict": {
+            "delta": 0.004877907586064318,
+            "wins": 4994,
+            "losses": 2845,
+            "reordered_gains": 7839,
+            "ndcg": 0.46469983463746445
+          },
+          "student_history": {
+            "delta": 0.009618899638800731,
+            "wins": 13445,
+            "losses": 7986,
+            "reordered_gains": 21431,
+            "ndcg": 0.4694408266902009
+          },
+          "student_qwen": {
+            "delta": 0.010031809302162102,
+            "wins": 15000,
+            "losses": 9941,
+            "reordered_gains": 24941,
+            "ndcg": 0.4698537363535622
+          },
+          "student_btc_control": {
+            "delta": 0.0048746006063612995,
+            "wins": 4994,
+            "losses": 2843,
+            "reordered_gains": 7837,
+            "ndcg": 0.4646965276577614
+          },
+          "student_btc_recency": {
+            "delta": 0.005143377539443449,
+            "wins": 4896,
+            "losses": 2559,
+            "reordered_gains": 7455,
+            "ndcg": 0.46496530459084356
+          }
+        }
+      },
+      "fav_s_d7": {
+        "eligible": 86714,
+        "baseline": 0.4369326480520565,
+        "variants": {
+          "previous_item": {
+            "delta": -0.0006529271858680802,
+            "wins": 631,
+            "losses": 1113,
+            "reordered_gains": 1744,
+            "ndcg": 0.43627972086618844
+          },
+          "top_brand": {
+            "delta": 0.00022047043603015573,
+            "wins": 637,
+            "losses": 499,
+            "reordered_gains": 1136,
+            "ndcg": 0.43715311848808663
+          },
+          "student_no_history": {
+            "delta": 0.0,
+            "wins": 0,
+            "losses": 0,
+            "reordered_gains": 0,
+            "ndcg": 0.4369326480520565
+          },
+          "student_strict": {
+            "delta": -0.001107449850262693,
+            "wins": 1337,
+            "losses": 2703,
+            "reordered_gains": 4040,
+            "ndcg": 0.43582519820179383
+          },
+          "student_history": {
+            "delta": 0.0044032239183024275,
+            "wins": 8289,
+            "losses": 6744,
+            "reordered_gains": 15033,
+            "ndcg": 0.44133587197035895
+          },
+          "student_qwen": {
+            "delta": 0.005008652349995162,
+            "wins": 9605,
+            "losses": 8199,
+            "reordered_gains": 17804,
+            "ndcg": 0.44194130040205165
+          },
+          "student_btc_control": {
+            "delta": -0.0011066374036762163,
+            "wins": 1337,
+            "losses": 2700,
+            "reordered_gains": 4037,
+            "ndcg": 0.4358260106483803
+          },
+          "student_btc_recency": {
+            "delta": -0.0006631121601209627,
+            "wins": 1260,
+            "losses": 2357,
+            "reordered_gains": 3617,
+            "ndcg": 0.43626953589193557
+          }
+        }
+      },
+      "btc_wo_fav_s_d7": {
+        "eligible": 52274,
+        "baseline": 0.48211798292374436,
+        "variants": {
+          "previous_item": {
+            "delta": 0.005003378872422049,
+            "wins": 2315,
+            "losses": 468,
+            "reordered_gains": 2783,
+            "ndcg": 0.4871213617961664
+          },
+          "top_brand": {
+            "delta": 0.000638202373236224,
+            "wins": 526,
+            "losses": 308,
+            "reordered_gains": 834,
+            "ndcg": 0.48275618529698056
+          },
+          "student_no_history": {
+            "delta": 0.0,
+            "wins": 0,
+            "losses": 0,
+            "reordered_gains": 0,
+            "ndcg": 0.48211798292374436
+          },
+          "student_strict": {
+            "delta": 0.014158046493737924,
+            "wins": 4352,
+            "losses": 1120,
+            "reordered_gains": 5472,
+            "ndcg": 0.4962760294174823
+          },
+          "student_history": {
+            "delta": 0.017915724943686227,
+            "wins": 7308,
+            "losses": 2964,
+            "reordered_gains": 10272,
+            "ndcg": 0.5000337078674306
+          },
+          "student_qwen": {
+            "delta": 0.018260120039354323,
+            "wins": 7835,
+            "losses": 3760,
+            "reordered_gains": 11595,
+            "ndcg": 0.5003781029630987
+          },
+          "student_btc_control": {
+            "delta": 0.014149799447073355,
+            "wins": 4352,
+            "losses": 1120,
+            "reordered_gains": 5472,
+            "ndcg": 0.4962677823708177
+          },
+          "student_btc_recency": {
+            "delta": 0.014074227525726405,
+            "wins": 4302,
+            "losses": 1129,
+            "reordered_gains": 5431,
+            "ndcg": 0.49619221044947076
+          }
+        }
+      },
+      "contact_s": {
+        "eligible": 20282,
+        "baseline": 0.489669156166372,
+        "variants": {
+          "previous_item": {
+            "delta": 0.00505071400602031,
+            "wins": 825,
+            "losses": 223,
+            "reordered_gains": 1048,
+            "ndcg": 0.49471987017239233
+          },
+          "top_brand": {
+            "delta": 0.000724797889587641,
+            "wins": 205,
+            "losses": 112,
+            "reordered_gains": 317,
+            "ndcg": 0.49039395405595965
+          },
+          "student_no_history": {
+            "delta": 0.0,
+            "wins": 0,
+            "losses": 0,
+            "reordered_gains": 0,
+            "ndcg": 0.489669156166372
+          },
+          "student_strict": {
+            "delta": 0.013387193892827437,
+            "wins": 1448,
+            "losses": 519,
+            "reordered_gains": 1967,
+            "ndcg": 0.5030563500591995
+          },
+          "student_history": {
+            "delta": 0.01692293252892856,
+            "wins": 2411,
+            "losses": 1104,
+            "reordered_gains": 3515,
+            "ndcg": 0.5065920886953006
+          },
+          "student_qwen": {
+            "delta": 0.01728403139912366,
+            "wins": 2629,
+            "losses": 1399,
+            "reordered_gains": 4028,
+            "ndcg": 0.5069531875654957
+          },
+          "student_btc_control": {
+            "delta": 0.013369444385872686,
+            "wins": 1448,
+            "losses": 520,
+            "reordered_gains": 1968,
+            "ndcg": 0.5030386005522447
+          },
+          "student_btc_recency": {
+            "delta": 0.012276000245822639,
+            "wins": 1401,
+            "losses": 552,
+            "reordered_gains": 1953,
+            "ndcg": 0.5019451564121946
+          }
+        }
+      },
+      "contact_s_d7": {
+        "eligible": 26230,
+        "baseline": 0.48571131552970537,
+        "variants": {
+          "previous_item": {
+            "delta": 0.005034909704574831,
+            "wins": 1184,
+            "losses": 317,
+            "reordered_gains": 1501,
+            "ndcg": 0.4907462252342802
+          },
+          "top_brand": {
+            "delta": 0.0007404340166134442,
+            "wins": 279,
+            "losses": 149,
+            "reordered_gains": 428,
+            "ndcg": 0.4864517495463188
+          },
+          "student_no_history": {
+            "delta": 0.0,
+            "wins": 0,
+            "losses": 0,
+            "reordered_gains": 0,
+            "ndcg": 0.48571131552970537
+          },
+          "student_strict": {
+            "delta": 0.013734073570367317,
+            "wins": 2161,
+            "losses": 798,
+            "reordered_gains": 2959,
+            "ndcg": 0.4994453891000727
+          },
+          "student_history": {
+            "delta": 0.018032340837587608,
+            "wins": 3602,
+            "losses": 1617,
+            "reordered_gains": 5219,
+            "ndcg": 0.503743656367293
+          },
+          "student_qwen": {
+            "delta": 0.018690570612806174,
+            "wins": 3918,
+            "losses": 2017,
+            "reordered_gains": 5935,
+            "ndcg": 0.5044018861425116
+          },
+          "student_btc_control": {
+            "delta": 0.013720348999263382,
+            "wins": 2161,
+            "losses": 798,
+            "reordered_gains": 2959,
+            "ndcg": 0.49943166452896876
+          },
+          "student_btc_recency": {
+            "delta": 0.01282378932533505,
+            "wins": 2086,
+            "losses": 842,
+            "reordered_gains": 2928,
+            "ndcg": 0.49853510485504043
+          }
+        }
+      },
+      "target_contact_s_d7": {
+        "eligible": 6372,
+        "baseline": 0.5364318617017096,
+        "variants": {
+          "previous_item": {
+            "delta": 0.012081124733203432,
+            "wins": 546,
+            "losses": 57,
+            "reordered_gains": 603,
+            "ndcg": 0.5485129864349131,
+            "ci95": [
+              0.010868325916726722,
+              0.013324986999581753
+            ]
+          },
+          "top_brand": {
+            "delta": 0.0013773926392633671,
+            "wins": 95,
+            "losses": 42,
+            "reordered_gains": 137,
+            "ndcg": 0.537809254340973,
+            "ci95": [
+              0.0007267185086657684,
+              0.002031956104714513
+            ]
+          },
+          "student_no_history": {
+            "delta": 0.0,
+            "wins": 0,
+            "losses": 0,
+            "reordered_gains": 0,
+            "ndcg": 0.5364318617017096,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "student_strict": {
+            "delta": 0.03432845982164911,
+            "wins": 1014,
+            "losses": 158,
+            "reordered_gains": 1172,
+            "ndcg": 0.5707603215233588,
+            "ci95": [
+              0.03168886772783899,
+              0.03708721811940275
+            ]
+          },
+          "student_history": {
+            "delta": 0.037399331214148575,
+            "wins": 1236,
+            "losses": 307,
+            "reordered_gains": 1543,
+            "ndcg": 0.5738311929158583,
+            "ci95": [
+              0.03450897809802018,
+              0.0404502855903415
+            ]
+          },
+          "student_qwen": {
+            "delta": 0.036886051019944466,
+            "wins": 1274,
+            "losses": 389,
+            "reordered_gains": 1663,
+            "ndcg": 0.5733179127216541,
+            "ci95": [
+              0.03378647453639019,
+              0.040154836721874955
+            ]
+          },
+          "student_btc_control": {
+            "delta": 0.034304436559479935,
+            "wins": 1014,
+            "losses": 158,
+            "reordered_gains": 1172,
+            "ndcg": 0.5707362982611895,
+            "ci95": [
+              0.03167291437422529,
+              0.03704993342121594
+            ]
+          },
+          "student_btc_recency": {
+            "delta": 0.0382662287276405,
+            "wins": 1042,
+            "losses": 153,
+            "reordered_gains": 1195,
+            "ndcg": 0.5746980904293502,
+            "ci95": [
+              0.035399583705002145,
+              0.04124684420688321
+            ]
+          }
+        }
+      }
+    },
+    "teacher_over_control_ci": [
+      -0.001780426189243065,
+      0.0007823035524386145
+    ],
+    "blend": {
+      "student_no_history": 0.0,
+      "student_strict": 2.0,
+      "student_history": 2.0,
+      "student_qwen": 2.0,
+      "student_btc_control": 2.0,
+      "student_btc_repeat": 2.0,
+      "student_btc_recency": 2.0,
+      "qwen_weight_05": 2.0,
+      "qwen_weight_15": 2.0,
+      "qwen_weight_30": 2.0
+    },
+    "followup_selection": {
+      "btc_selected": "student_btc_recency",
+      "qwen_selected": "student_qwen",
+      "qwen_weight": 0.5,
+      "qwen_grid": {
+        "student_history": 0.0,
+        "qwen_weight_05": 0.05,
+        "qwen_weight_15": 0.15,
+        "qwen_weight_30": 0.3,
+        "student_qwen": 0.5
+      },
+      "teacher_sha256": "e8d92daeb6f40b71b25f0389a60e6fbb0d70162d148d86d72017dedb15eab4b1"
+    },
+    "followup_paired": {
+      "btc_selected_over_control": {
+        "delta": 0.003961792168160539,
+        "ci95": [
+          0.00271861991782954,
+          0.005271623755737503
+        ],
+        "eligible": 6372
+      },
+      "qwen_selected_over_control": {
+        "delta": -0.0005132801942041201,
+        "ci95": [
+          -0.001780426189243065,
+          0.0007823035524386145
+        ],
+        "eligible": 6372
+      }
+    }
+  },
+  "verification": {
+    "pairs": 80,
+    "max_abs_error": 1.0230705171920818e-13,
+    "all_denominators_match": true,
+    "fixed_tail_verified": true
+  }
+}

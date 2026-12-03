@@ -11,6 +11,7 @@ import time
 from text2filter import read_rows
 from avito_text2filter import Catalog
 from avito_text2filter.n5 import HIDDEN_TYPES, proposals_v5, teacher_result
+from avito_text2filter.n6 import proposals_v6
 
 
 _INSTRUCTIONS = """Размечай короткие поисковые запросы подержанного автомобиля.
@@ -32,9 +33,9 @@ vehicle_condition (ДТП, ржавчина, состояние), provenance (п
 Пустые поля обязательны, если соответствующих условий нет."""
 
 
-def build_prompt(tokenizer, catalog, record):
+def build_prompt(tokenizer, catalog, record, propose=proposals_v5):
     query = record["query"]
-    _, options = proposals_v5(catalog, query)
+    _, options = propose(catalog, query)
     body = json.dumps({"query": query, "options": [
         [n, r["attr_name"], r.get("value_name"), r.get("min"), r.get("max"), r["evidence"]]
         for n, r in enumerate(options)
@@ -52,13 +53,16 @@ def main():
     parser.add_argument("--run", required=True, type=Path)
     parser.add_argument("--qwen", required=True, type=Path)
     parser.add_argument("--limit", type=int, default=400)
+    parser.add_argument("--linker", choices=("v5", "v6"), default="v5")
     parser.add_argument("--cache", default="qwen_discovery.jsonl")
     parser.add_argument("--batch-size", type=int, default=1, choices=range(1, 25))
     args = parser.parse_args()
     from mlx_lm import batch_generate, generate, load
     from mlx_lm.sample_utils import make_sampler
 
-    prompt_revision = sha256(_INSTRUCTIONS.encode()).hexdigest()
+    revision = _INSTRUCTIONS if args.linker == "v5" else _INSTRUCTIONS + "\nv6"
+    prompt_revision = sha256(revision.encode()).hexdigest()
+    propose = proposals_v6 if args.linker == "v6" else proposals_v5
     model, tokenizer = load(str(args.qwen))
     sampler = make_sampler(temp=0)
     catalog = Catalog.from_zip(args.archive)
@@ -78,7 +82,7 @@ def main():
     with output.open("a", encoding="utf-8") as stream:
         for i in range(0, len(pending), args.batch_size):
             rows = pending[i:i + args.batch_size]
-            prompts, options = zip(*(build_prompt(tokenizer, catalog, r) for r in rows), strict=True)
+            prompts, options = zip(*(build_prompt(tokenizer, catalog, r, propose) for r in rows), strict=True)
             clock = time.perf_counter()
             if args.batch_size == 1:
                 answers = [generate(model, tokenizer, prompt=prompts[0], max_tokens=96, sampler=sampler)]

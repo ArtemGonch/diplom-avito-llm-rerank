@@ -1,4 +1,20 @@
 {
+  "avito_text2filter_n6_20261203": {
+    "status": "done",
+    "path": "metrics/avito_text2filter_n6_20261203.json",
+    "execution_report": "docs/avito_text2filter.md",
+    "test_families": 560,
+    "selected_filter_default": "v3",
+    "selected_hidden_demo": "bio"
+  },
+  "avito_bx_followup_20261203": {
+    "status": "done",
+    "path": "metrics/avito_bx_followup_20261203.json",
+    "execution_report": "docs/avito_bx_notext.md",
+    "scope": "Exploratory replay on the previously examined October period",
+    "test_groups": 157358,
+    "eligible_contact_groups": 6372
+  },
   "avito_bx_rerank_20261203": {
     "status": "done",
     "path": "metrics/avito_bx_rerank_20261203.json",

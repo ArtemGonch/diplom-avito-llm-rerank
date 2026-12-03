@@ -9,6 +9,47 @@ from avito_bx_rerank import (
 
 SCOPES = {"student_no_history": "none", "student_strict": "strict",
           "student_history": "retrospective", "student_qwen": "retrospective"}
+BTC_SCOPES = {
+    "student_btc_control": "btc_control",
+    "student_btc_repeat": "btc_repeat",
+    "student_btc_recency": "btc_recency",
+}
+QWEN_WEIGHTS = {"qwen_weight_05": .05, "qwen_weight_15": .15, "qwen_weight_30": .30,
+                "student_qwen": .50}
+FOLLOWUP_SCOPES = {**SCOPES, **BTC_SCOPES, **dict.fromkeys(QWEN_WEIGHTS, "retrospective")}
+
+
+def row_events(row, scope):
+    key = "btc_activity" if scope in BTC_SCOPES.values() else "events"
+    return row.get(key) or []
+
+
+def row_features(row, scope):
+    events = row_events(row, scope)
+    candidates = row["candidates"]
+    if scope not in BTC_SCOPES.values():
+        return candidate_features(candidates, events, scope)
+    features = candidate_features(candidates, events, "strict")
+    if scope == "btc_control":
+        return features
+    activity = {event["item"]: event for event in events}
+    fields = ("count_30d",) if scope == "btc_repeat" else ("count_30d", "count_1d", "count_7d")
+    # Keep a unique previous visit distinct from repeated visits.
+    counts = [[np.log1p(max(0, activity.get(c["item"], {}).get(field, 0) - 1))
+               if field == "count_30d" else np.log1p(activity.get(c["item"], {}).get(field, 0))
+               for field in fields] for c in candidates]
+    return np.column_stack((features, counts))
+
+
+def pair_weights(observed, teacher, fraction):
+    if not 0 <= fraction < 1 or (fraction and not teacher):
+        raise ValueError("Invalid teacher fraction or empty teacher sample")
+    weights = np.full(observed, 1 - fraction)
+    if fraction:
+        weights = np.r_[weights, np.full(teacher, fraction * observed / teacher)]
+    return weights
+
+
 PILOT = ("qwen_pointwise", "qwen_pointwise_gate", "qwen_listwise_plain",
          "qwen_listwise_template", "qwen_listwise_profile", "match_template", "match_profile")
 
@@ -20,12 +61,11 @@ def pairs_for_rows(rows, scopes, teacher):
         candidates = row["candidates"]
         if len(candidates) < 2:
             continue
-        events = row["events"] or []
         gains = np.asarray(row["gains"], dtype=float)
         if not (np.isfinite(gains).sum() > 1 and np.nanmin(gains) < np.nanmax(gains)) and row["serp_x"] not in teacher:
             continue
         for scope in scopes:
-            features = candidate_features(candidates, events, scope)
+            features = row_features(row, scope)
             pair_rows = arrays[scope]
             for vector, label in pairwise_design(features, gains):
                 pair_rows[0].append(vector)
@@ -39,29 +79,29 @@ def pairs_for_rows(rows, scopes, teacher):
     return arrays, qwen
 
 
-def train_students(rows, teacher):
+def train_students(rows, teacher, *, followup=False):
     from sklearn.linear_model import LogisticRegression
 
-    arrays, qwen = pairs_for_rows(rows, set(SCOPES.values()), teacher)
+    scopes = FOLLOWUP_SCOPES if followup else SCOPES
+    arrays, qwen = pairs_for_rows(rows, set(scopes.values()), teacher)
     models = {}
     counts = {}
-    for method, scope in SCOPES.items():
+    for method, scope in scopes.items():
         features, labels = arrays[scope]
         x, y = np.asarray(features), np.asarray(labels)
-        weights = np.ones(len(y))
-        if method == "student_qwen":
-            if not qwen[0]:
-                continue
+        fraction = QWEN_WEIGHTS.get(method, 0.)
+        if fraction and not qwen[0]:
+            continue
+        weights = pair_weights(len(y), len(qwen[0]), fraction)
+        if fraction:
             x = np.concatenate((x, qwen[0]))
             y = np.concatenate((y, qwen[1]))
-            # Equal total weight for logged outcomes and the offline teacher.
-            weights = np.r_[weights, np.full(len(qwen[0]), len(labels) / len(qwen[0]))] * 0.5
         model = LogisticRegression(fit_intercept=False, C=1, max_iter=100)
         model.fit(np.concatenate((x, -x)), np.concatenate((y, 1-y)),
                   sample_weight=np.tile(weights, 2))
         models[method] = model.coef_[0].tolist()
         counts[method] = {"observed_pairs": len(labels),
-                          "teacher_pairs": len(qwen[1]) if method == "student_qwen" else 0,
+                          "teacher_pairs": len(qwen[1]) if fraction else 0,
                           "iterations": int(model.n_iter_[0])}
     return models, counts
 
@@ -76,7 +116,6 @@ def adjacent_priority(values):
 
 def short_orders(row, models, decision=None, gate_threshold=None, blend=None):
     candidates = row["candidates"]
-    events = row["events"] or []
     size = len(candidates)
     bx = list(range(size))
     btc_events = row.get("btc_events") or []
@@ -87,9 +126,9 @@ def short_orders(row, models, decision=None, gate_threshold=None, blend=None):
         "top_brand": adjacent_priority([None if c["brand"] is None else c["brand"].strip().lower() == brand for c in candidates]),
     }
     for method, coefficient in models.items():
-        scope = SCOPES[method]
-        if events or scope == "none":
-            features = candidate_features(candidates, events, scope)
+        scope = FOLLOWUP_SCOPES[method]
+        if row_events(row, scope) or scope == "none":
+            features = row_features(row, scope)
             model_score = features @ coefficient
             alpha = None if blend is None else blend[method]
             if alpha is not None:

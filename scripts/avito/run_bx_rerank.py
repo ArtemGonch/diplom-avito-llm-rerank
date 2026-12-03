@@ -143,15 +143,68 @@ def prepare_btc(args):
         """, cache / "test-btc.parquet")
 
 
+def build_btc_activity(db, path):
+    """Count unique BTC events before collapsing history to 40 distinct items."""
+    invalid_events = db.execute("""
+        SELECT count(*) FROM (
+            SELECT event_id FROM events WHERE interaction_type = 'btc'
+            GROUP BY event_id HAVING event_id IS NULL OR count(*) > 1
+        )
+    """).fetchone()[0]
+    if invalid_events:
+        raise ValueError(f"Expected unique nonnull BTC event IDs: {invalid_events} invalid keys")
+    persist(db, """
+        WITH item_history AS (
+            SELECT s.split, s.serp_x, s.search_at, e.item_id,
+                max(e.event_at) AS latest,
+                arg_min_null(e.snapshot_id, struct_pack(at := -epoch(e.event_at), id := e.event_id))
+                    AS snapshot_id,
+                count(*) FILTER (WHERE e.event_at >= s.search_at - INTERVAL 1 DAY) AS count_1d,
+                count(*) FILTER (WHERE e.event_at >= s.search_at - INTERVAL 7 DAYS) AS count_7d,
+                count(*) AS count_30d
+            FROM serps s JOIN events e ON e.user_id = s.external_user_id
+                AND s.external_user_id > 0
+                AND e.event_at >= greatest(s.history_from, s.search_at - INTERVAL 30 DAYS)
+                AND e.event_at < s.search_at
+            WHERE e.interaction_type = 'btc' AND s.history_from IS NOT NULL
+            GROUP BY s.split, s.serp_x, s.search_at, e.item_id
+            QUALIFY row_number() OVER (
+                PARTITION BY s.split, s.serp_x ORDER BY max(e.event_at) DESC,
+                    arg_min(e.event_id, struct_pack(at := -epoch(e.event_at), id := e.event_id))
+            ) <= 40
+        )
+        SELECT e.split, e.serp_x, list(
+            {'item': e.item_id, 'days': epoch(e.search_at - e.latest) / 86400.0,
+             'count_1d': e.count_1d, 'count_7d': e.count_7d, 'count_30d': e.count_30d,
+             'strict_price': CASE WHEN v.price_at <= e.latest AND v.price_loaded_at <= e.latest
+                                AND isfinite(v.attr_price) AND v.attr_price > 0 THEN v.attr_price END}
+            ORDER BY e.latest DESC, e.item_id) AS btc_activity
+        FROM item_history e LEFT JOIN snapshots v
+            ON e.snapshot_id = v.snapshot_id AND v.item_id = e.item_id
+        GROUP BY e.split, e.serp_x
+    """, path)
+
+
+def prepare_btc_activity(args):
+    import duckdb
+
+    cache = args.work
+    cache.mkdir(exist_ok=True, parents=True, mode=0o700)
+    with duckdb.connect(config={"threads": args.threads, "memory_limit": args.memory}) as db:
+        db.execute("SET temp_directory = ?", [str(cache / "spill")])
+        install_views(db, args.data)
+        build_btc_activity(db, cache / "btc-activity.parquet")
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data", type=Path, required=True)
     parser.add_argument("--work", type=Path, required=True)
     parser.add_argument("--threads", type=int, default=4)
     parser.add_argument("--memory", default="5GB")
-    parser.add_argument("stage", choices=("prepare", "btc"))
+    parser.add_argument("stage", choices=("prepare", "btc", "btc-activity"))
     args = parser.parse_args()
-    (prepare if args.stage == "prepare" else prepare_btc)(args)
+    stages = {"prepare": prepare, "btc": prepare_btc, "btc-activity": prepare_btc_activity}
+    stages[args.stage](args)
 
 
 if __name__ == "__main__":

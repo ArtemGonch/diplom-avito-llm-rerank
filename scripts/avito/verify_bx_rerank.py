@@ -62,14 +62,45 @@ def verify(data, scores, methods):
     return summaries
 
 
+def reconcile(metrics, summaries, *, tolerance=1e-12):
+    """Check all requested method/label means and exact eligible denominators."""
+    maximum = 0.
+    pairs = 0
+    for method, checked in summaries.items():
+        labels = metrics["metrics"]
+        if set(checked) != {f"NDCG_b0.8({label})" for label in labels}:
+            raise ValueError(f"{method}: producer labels differ from local metrics")
+        for label, local in labels.items():
+            producer = checked[f"NDCG_b0.8({label})"]
+            if local["eligible"] != producer["eligible_groups"]:
+                raise ValueError(f"{method}/{label}: denominator differs")
+            for expected, actual in (
+                (local["baseline"], producer["baseline"]),
+                (local["variants"][method]["ndcg"], producer["experiment"]),
+            ):
+                if expected is None or actual is None:
+                    if expected is not actual:
+                        raise ValueError(f"{method}/{label}: absent mean differs")
+                    continue
+                error = abs(expected - actual)
+                if not error <= tolerance:
+                    raise ValueError(f"{method}/{label}: metric mismatch {error}")
+                maximum = max(maximum, error)
+            pairs += 1
+    return {"pairs": pairs, "max_abs_error": maximum,
+            "all_denominators_match": True, "fixed_tail_verified": True}
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data", type=Path, required=True)
     parser.add_argument("--scores", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--metrics", type=Path, help="Reconcile this local metrics JSON against producer results")
     parser.add_argument("methods", nargs="+")
     args = parser.parse_args()
     result = verify(args.data, args.scores, args.methods)
+    if args.metrics:
+        result = reconcile(json.loads(args.metrics.read_text()), result)
     with args.out.open("x", encoding="utf-8") as file:
         json.dump(result, file, indent=2, allow_nan=False)
         file.write("\n")

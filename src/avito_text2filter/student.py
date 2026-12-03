@@ -14,7 +14,7 @@ def description(row):
     return f"{row['attr_name']} = {value} | {row['evidence']}"
 
 
-def labeled_examples(catalog, propose, rows):
+def labeled_examples(catalog, propose, rows, *, single_candidate_evidence=False):
     examples = []
     missed = 0
     for row in rows:
@@ -27,6 +27,8 @@ def labeled_examples(catalog, propose, rows):
             if gold & rejections:
                 raise ValueError("A candidate cannot have both audited labels")
         _, options = propose(catalog, row["query"])
+        if single_candidate_evidence:
+            options = {filter_key(option): option for option in options}.values()
         keys = {filter_key(option) for option in options}
         missed += len(gold - keys)
         for option in options:
@@ -75,12 +77,14 @@ def train(catalog, propose, args, read_rows):
     eligible = {"reviewed"}
     if args.linker == "v2":
         eligible.add("qwen_consensus")
-    if args.linker in {"v3", "v4", "v5"}:
+    if args.linker in {"v3", "v4", "v5", "v6"}:
         eligible.add("audited_pairs")
     if any(row.get("status") not in eligible for row in pseudo):
         raise ValueError("Expected reviewed examples for this linker")
     reference_examples, reference_missed = labeled_examples(catalog, propose, human)
-    weak_examples, weak_missed = labeled_examples(catalog, propose, pseudo)
+    weak_examples, weak_missed = labeled_examples(
+        catalog, propose, pseudo, single_candidate_evidence=args.linker == "v6"
+    )
     examples = reference_examples + weak_examples
     counts = Counter(c for _, _, c in examples)
     if set(counts) != {0, 1} or args.steps < 1:
@@ -98,7 +102,7 @@ def train(catalog, propose, args, read_rows):
     if args.linker == "v1":
         reference = {label: reference[label] + weak[label] for label in (0, 1)}
         weak = {0: [], 1: []}
-    distinct_weak = args.linker in {"v3", "v4", "v5"}
+    distinct_weak = args.linker in {"v3", "v4", "v5", "v6"}
     if distinct_weak:
         weak = {label: list(dict.fromkeys(weak[label])) for label in (0, 1)}
     for _ in range(args.steps):
