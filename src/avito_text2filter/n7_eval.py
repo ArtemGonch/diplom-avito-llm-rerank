@@ -24,7 +24,7 @@ def estimates(counts):
     return (ratio(tp, predicted), ratio(tp, expected), ratio(exact, n), ratio(false_apply, empty))
 
 
-def paired(gold, control, candidate, manifest, *, draws=2000):
+def paired(gold, control, candidate, manifest, *, draws=2000, metric_support=False):
     refs, left, right = [{r["id"]: {filter_key(f) for f in r["filters"]} for r in rows}
                          for rows in (gold, control, candidate)]
     group = defaultdict(list)
@@ -62,6 +62,15 @@ def paired(gold, control, candidate, manifest, *, draws=2000):
             if i == 3:
                 denom = sum(a[5] for a, _, _ in flat)
                 discordant = sum(a[4] != b[4] for a, b, _ in flat)
+            elif metric_support and i == 0:
+                denom = sum(bool(a[1] or b[1]) for a, b, _ in flat)
+                discordant = sum(a[:2] != b[:2] for a, b, _ in flat)
+            elif metric_support and i == 1:
+                denom = sum(bool(a[2]) for a, _, _ in flat)
+                discordant = sum(a[0] != b[0] for a, b, _ in flat)
+            elif metric_support and i == 2:
+                denom = len(flat)
+                discordant = sum(a[3] != b[3] for a, b, _ in flat)
             else:
                 denom = len(flat)
                 discordant = sum(a[:4] != b[:4] for a, b, _ in flat)
@@ -73,14 +82,14 @@ def paired(gold, control, candidate, manifest, *, draws=2000):
     return output
 
 
-def compare(gold, arms, manifest, *, draws=2000):
+def compare(gold, arms, manifest, *, draws=2000, metric_support=False):
     ids = {x["id"] for x in gold}
     if not ids:
         return {"support": 0, "models": {}}
     eligible = [{**x, "split": "test"} for x in manifest if x["id"] in ids]
     predictions = {name: [r for r in rows if r["id"] in ids] for name, rows in arms.items()}
     models = {name: evaluate(gold, rows, eligible) for name, rows in predictions.items()}
-    diffs = {name: paired(gold, predictions["v3"], rows, eligible, draws=draws)
+    diffs = {name: paired(gold, predictions["v3"], rows, eligible, draws=draws, metric_support=metric_support)
              for name, rows in predictions.items() if name != "v3"} if "v3" in arms else {}
     return {"support": len(ids), "models": models, "deltas_vs_v3": diffs}
 

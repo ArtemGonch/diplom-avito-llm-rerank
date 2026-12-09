@@ -17,6 +17,7 @@ SECTIONS = {
     "n7-parts": ("Запчасти", "Что изменила очистка от запчастей"),
     "n7-astra": ("Качество Astra", "Независимый аудит разметки Astra"),
     "n7-retrieval": ("Поиск фильтра", "Поиск поколений и разметка с объявлениями"),
+    "n8-recall": ("Откуда выросла полнота", "Откуда выросла полнота"),
     "bx": ("Полный тест BX", "Переранжирование объявлений"),
     "profiles": ("Пилот Qwen", "Профили и прямое ранжирование"),
 }
@@ -69,6 +70,12 @@ def render_errors(errors):
             raise ValueError("Invalid error row")
         kind = escape(" ".join(row["kinds"]), quote=True)
         cells = "".join(f"<td>{html_text(value or None)}</td>" for value in row["cells"])
+        if "details" in row:
+            cells = "".join(f"<td>{html_text(value or None)}</td>" for value in row["cells"][:-1])
+            cells += (
+                f'<td><details><summary>{html_text(row["cells"][-1])}</summary>'
+                f'{html_text(row["details"])}</details></td>'
+            )
         rendered.append(f'<tr data-kinds="{kind}">{cells}</tr>')
     defaults = [("generator selection", "Все пропуски"), ("generator", "Нет среди кандидатов"),
                 ("selection", "Кандидат не попал в ответ"), ("extra", "Лишние фильтры"),
@@ -105,7 +112,7 @@ def render_section(key, title, section):
 
 def render(payload):
     sections = payload["sections"]
-    optional = {"errors", "no-filters", "n7-parts", "n7-astra", "n7-retrieval"}
+    optional = {"errors", "no-filters", "n7-parts", "n7-astra", "n7-retrieval", "n8-recall"}
     visible = {key: titles for key, titles in SECTIONS.items() if key not in optional or key in sections}
     navigation = "".join(f'<a href="#{key}">{label}</a>' for key, (label, _) in visible.items())
     content = "".join(

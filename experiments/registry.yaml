@@ -365,6 +365,16 @@ experiments:
     execution_report: docs/avito_text2filter.md
     notes: "160 fresh families; 107 versus 108 exact filter sets for v3 and audited-Qwen v5. Family recall interval includes zero. BIO predicted zero of 57 hidden spans at the frozen threshold. v3 remains the default."
 
+  avito_text2filter_n8_20261209:
+    method: catalog identity candidates, closed paired BERT v3 comparison, and audited Qwen teacher
+    dataset: avito_usedcars_text_queries_20261119
+    script: scripts/avito/run_text2filter_n8.py
+    status: done
+    finished: "2026-12-09"
+    metrics: results/current/metrics/avito_text2filter_n8_20261209.json
+    execution_report: docs/avito_text2filter_n8.md
+    notes: "1200 fresh families. Exact catalog proposals improved recall on 1142 clean families. Precision interval missed the adoption margin. The Qwen audit did not admit silver training."
+
   avito_text2filter_n7_20261209:
     method: parts screening, independent Astra reference audit, generation retrieval, and paired listing-context teacher
     dataset: avito_usedcars_text_queries_20261119

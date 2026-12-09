@@ -52,12 +52,13 @@ def near_key(query):
     return re.sub(r"[\W_]+", "", canonical)
 
 
-def sample_split(counts, excluded, *, test_size=320, dev_size=80, seed=SEED):
+def sample_split(counts, excluded, *, test_size=320, dev_size=80, seed=SEED, family=None, study_name="n7", test_first=False):
     """Sample transliteration groups; select the observed text within each group by frequency."""
-    excluded_near = {near_key(query) for query in excluded}
+    family = family or near_key
+    excluded_near = {family(query) for query in excluded}
     variants = defaultdict(Counter)
     for query, n in counts.items():
-        key = near_key(query)
+        key = family(query)
         if key:
             variants[key][query] += n
     frequencies = {key: values.total() for key, values in variants.items()}
@@ -72,7 +73,8 @@ def sample_split(counts, excluded, *, test_size=320, dev_size=80, seed=SEED):
         raise ValueError("Insufficient independent families")
     rng = random.Random(seed)
     quotas = {name: {"test": 0, "dev": 0} for name in pool}
-    for size, split in ((dev_size, "dev"), (test_size, "test")):
+    allocation = ((dev_size, "dev"), (test_size, "test"))
+    for size, split in (reversed(allocation) if test_first else allocation):
         for _ in range(size):
             eligible = [name for name, keys in pool.items() if sum(quotas[name].values()) < len(keys)]
             name = min(eligible, key=lambda name: quotas[name][split])
@@ -88,7 +90,7 @@ def sample_split(counts, excluded, *, test_size=320, dev_size=80, seed=SEED):
                 texts, weights = zip(*sorted(variants[key].items()), strict=True)
                 query = rng.choices(texts, weights=weights, k=1)[0]
                 entries.append({
-                    "id": sha256(f"usedcars-n7\0{key}".encode()).hexdigest()[:24],
+                    "id": sha256(f"usedcars-{study_name}\0{key}".encode()).hexdigest()[:24],
                     "split": split, "query": query, "near": key, "family_key": family_key(query),
                     "query_sha256": sha256(query.encode()).hexdigest(),
                     "study": {"stratum": name, "probability": len(selection) / len(keys),

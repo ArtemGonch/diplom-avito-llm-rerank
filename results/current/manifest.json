@@ -1,4 +1,11 @@
 {
+  "avito_text2filter_n8_20261209": {
+    "status": "done",
+    "path": "metrics/avito_text2filter_n8_20261209.json",
+    "execution_report": "docs/avito_text2filter_n8.md",
+    "test_families": 1200,
+    "selected_filter_default": "v3"
+  },
   "avito_text2filter_n7_20261209": {
     "status": "done",
     "path": "metrics/avito_text2filter_n7_20261209.json",
