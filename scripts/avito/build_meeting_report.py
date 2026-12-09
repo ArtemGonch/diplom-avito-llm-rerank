@@ -18,6 +18,7 @@ SECTIONS = {
     "n7-astra": ("Качество Astra", "Независимый аудит разметки Astra"),
     "n7-retrieval": ("Поиск фильтра", "Поиск поколений и разметка с объявлениями"),
     "n8-recall": ("Откуда выросла полнота", "Откуда выросла полнота"),
+    "n9-compare": ("Сравнение v3, N8 и N9", "Сравнение v3, N8 и N9"),
     "bx": ("Полный тест BX", "Переранжирование объявлений"),
     "profiles": ("Пилот Qwen", "Профили и прямое ранжирование"),
 }
@@ -112,7 +113,7 @@ def render_section(key, title, section):
 
 def render(payload):
     sections = payload["sections"]
-    optional = {"errors", "no-filters", "n7-parts", "n7-astra", "n7-retrieval", "n8-recall"}
+    optional = {"errors", "no-filters", "n7-parts", "n7-astra", "n7-retrieval", "n8-recall", "n9-compare"}
     visible = {key: titles for key, titles in SECTIONS.items() if key not in optional or key in sections}
     navigation = "".join(f'<a href="#{key}">{label}</a>' for key, (label, _) in visible.items())
     content = "".join(

@@ -365,6 +365,16 @@ experiments:
     execution_report: docs/avito_text2filter.md
     notes: "160 fresh families; 107 versus 108 exact filter sets for v3 and audited-Qwen v5. Family recall interval includes zero. BIO predicted zero of 57 hidden spans at the frozen threshold. v3 remains the default."
 
+  avito_text2filter_n9_20261209:
+    method: preserve v3 filters and verify contextual N8 catalog additions
+    dataset: avito_usedcars_text_queries_20261119
+    script: scripts/avito/run_text2filter_n9.py
+    status: done
+    finished: "2026-12-09"
+    metrics: results/current/metrics/avito_text2filter_n9_20261209.json
+    execution_report: docs/avito_text2filter_n9.md
+    notes: "Development on revealed N8, 1142 clean families. Rules regain part of the N8 precision loss. 62 positive and 23 negative training families after 400 additional labels, below the required 50 per class. No candidate meets selection criteria, fresh test unopened and v3 remains default."
+
   avito_text2filter_n8_20261209:
     method: catalog identity candidates, closed paired BERT v3 comparison, and audited Qwen teacher
     dataset: avito_usedcars_text_queries_20261119

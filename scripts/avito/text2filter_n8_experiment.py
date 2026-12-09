@@ -350,7 +350,7 @@ def report_scope(scope, weight="families"):
                                for arm, result in scope["models"].items()}}
 
 
-def report(args):
+def report(args, *, render_page=True):
     run = args.run
     design = json.loads((run / "design.json").read_text())
     dev_path = run / "development.json"
@@ -455,7 +455,8 @@ def report(args):
         tables.append(table("Изменения разборов на " + ("закрытом тесте" if "test" in metrics else "разработке"),
                             ["Есть исправление", "Есть регрессия", "Остался пропуск"],
                             [[counts["fixed"], counts["regression"], counts["miss"]]]))
-    write_json(run / "metrics.json", metrics)
+    if render_page:
+        write_json(run / "metrics.json", metrics)
     section = {"summary": summary, "tables": tables,
                "notes": [f"Рамка N8 включает {sum(x['families'] for x in design['strata'].values()):,} семейств "
                          f"и {sum(x['events'] for x in design['strata'].values()):,} событий."],
@@ -468,6 +469,8 @@ def report(args):
     prior = json.loads((run / "meeting_reference.json").read_text())
     prior["updated"] = "09.12.2026"
     prior["sections"]["n8-recall"] = section
+    if not render_page:
+        return prior
     view = run / "view"
     view.mkdir(exist_ok=True, mode=0o700)
     (view / "index.html").write_text(render(prior), encoding="utf-8")

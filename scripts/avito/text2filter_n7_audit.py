@@ -76,8 +76,9 @@ def signature(row):
     return (*semantic_sets(row), row["intent"])
 
 
-def reconcile_n7(run, archive, split):
-    directory = run if split == "dev" else run / "sealed"
+def reconcile_n7(run, archive, split, *, directory=None):
+    if directory is None:
+        directory = run if split == "dev" else run / "sealed"
     allowed = catalog_ids(archive)
     years = years_from_catalog(archive)
     manifest = index(directory / f"{split}_manifest.jsonl")
