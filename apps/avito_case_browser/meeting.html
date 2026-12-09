@@ -44,7 +44,7 @@
   .notes { color: var(--muted); padding-left: 1.3rem; margin-bottom: 0 }
   .error-controls { display: flex; flex-wrap: wrap; align-items: end; gap: .75rem 1rem }
   .error-controls label { display: grid; gap: .25rem; font-weight: 650 }
-  .error-controls input, .error-controls select { font: inherit; padding: .35rem; max-width: 100%; }
+  .cohort-picker select, .error-controls input, .error-controls select { font: inherit; padding: .35rem; max-width: 100%; }
   .error-table { max-height: 36rem; }
   .error-table th { position: sticky; top: 0; white-space: normal; }
   .error-table td { min-width: 9rem; overflow-wrap: anywhere; }
@@ -60,6 +60,12 @@
 <nav aria-label="Разделы отчёта">$navigation</nav>
 <main>$content</main>
 <script>
+  for (const select of document.querySelectorAll("[data-cohorts]")) {
+    const rows = select.closest("label").nextElementSibling.querySelectorAll("[data-cohort]");
+    select.addEventListener("change", () => {
+      for (const row of rows) row.hidden = !!select.value && row.dataset.cohort !== select.value;
+    });
+  }
   for (const search of document.querySelectorAll("[data-search]")) {
     const section = search.closest("section");
     const kind = section.querySelector("[data-kind]");

@@ -1,0 +1,1067 @@
+{
+  "date": "2026-12-09",
+  "population": {
+    "texts": 70323,
+    "events": 1370084,
+    "totals": {
+      "car": {
+        "texts": 9703,
+        "events": 366615
+      },
+      "unclear": {
+        "texts": 59796,
+        "events": 999979
+      },
+      "other": {
+        "texts": 160,
+        "events": 1805
+      },
+      "parts": {
+        "texts": 664,
+        "events": 1685
+      }
+    }
+  },
+  "n6_replay": {
+    "original": {
+      "support": 560,
+      "metrics": {
+        "v3": {
+          "queries": 560,
+          "model_fallback_queries": 0,
+          "families": {
+            "exact_filters": 0.6800226252667233,
+            "exact_with_unresolved": 0.17801357516003372,
+            "filter_precision": 0.8729895687483004,
+            "filter_recall": 0.7536613666468194,
+            "coverage": 0.5757719262747442,
+            "false_apply_on_empty": 0.1617104343031008
+          },
+          "traffic": {
+            "exact_filters": 0.6824203160982963,
+            "exact_with_unresolved": 0.22968650846341865,
+            "filter_precision": 0.9121273263485906,
+            "filter_recall": 0.6804395923557739,
+            "coverage": 0.5060828032579611,
+            "false_apply_on_empty": 0.04261198813288449
+          }
+        },
+        "n6_frozen": {
+          "queries": 560,
+          "model_fallback_queries": 0,
+          "families": {
+            "exact_filters": 0.6779353064528023,
+            "exact_with_unresolved": 0.18447603193289816,
+            "filter_precision": 0.863975706799231,
+            "filter_recall": 0.7683141805740488,
+            "coverage": 0.6034855786917847,
+            "false_apply_on_empty": 0.19101350955693763
+          },
+          "traffic": {
+            "exact_filters": 0.691166152408361,
+            "exact_with_unresolved": 0.2386545940702685,
+            "filter_precision": 0.9093226760301462,
+            "filter_recall": 0.6946229694603246,
+            "coverage": 0.5170975400117451,
+            "false_apply_on_empty": 0.04920266479738508
+          }
+        },
+        "n6_control": {
+          "queries": 560,
+          "model_fallback_queries": 0,
+          "families": {
+            "exact_filters": 0.6708711647413758,
+            "exact_with_unresolved": 0.19328250312707088,
+            "filter_precision": 0.8515297202094698,
+            "filter_recall": 0.7711503231096712,
+            "coverage": 0.6110884960635748,
+            "false_apply_on_empty": 0.20626870753605456
+          },
+          "traffic": {
+            "exact_filters": 0.6755245546715183,
+            "exact_with_unresolved": 0.2386485863004911,
+            "filter_precision": 0.8997016542649103,
+            "filter_recall": 0.6788405150276198,
+            "coverage": 0.5111479895965777,
+            "false_apply_on_empty": 0.06295572438849674
+          }
+        },
+        "n6_qwen": {
+          "queries": 560,
+          "model_fallback_queries": 0,
+          "families": {
+            "exact_filters": 0.652745015083514,
+            "exact_with_unresolved": 0.19019065925980574,
+            "filter_precision": 0.8505722706450388,
+            "filter_recall": 0.7506510367027354,
+            "coverage": 0.586778658671183,
+            "false_apply_on_empty": 0.20626870753605456
+          },
+          "traffic": {
+            "exact_filters": 0.6707927868272201,
+            "exact_with_unresolved": 0.23779281004368605,
+            "filter_precision": 0.9018211959774669,
+            "filter_recall": 0.6672527860697637,
+            "coverage": 0.4958065257820879,
+            "false_apply_on_empty": 0.06295572438849674
+          }
+        },
+        "n6_control_fixed": {
+          "queries": 560,
+          "model_fallback_queries": 0,
+          "families": {
+            "exact_filters": 0.6636276764035052,
+            "exact_with_unresolved": 0.18963312118313735,
+            "filter_precision": 0.8537693189822823,
+            "filter_recall": 0.7587943846914703,
+            "coverage": 0.5982876535942937,
+            "false_apply_on_empty": 0.1992176380963486
+          },
+          "traffic": {
+            "exact_filters": 0.6691384735947306,
+            "exact_with_unresolved": 0.23559377538028003,
+            "filter_precision": 0.9010519409885446,
+            "filter_recall": 0.668788034421895,
+            "coverage": 0.5018240200003731,
+            "false_apply_on_empty": 0.06191151922325873
+          }
+        },
+        "n6_qwen_fixed": {
+          "queries": 560,
+          "model_fallback_queries": 0,
+          "families": {
+            "exact_filters": 0.609520362740052,
+            "exact_with_unresolved": 0.15577155838422596,
+            "filter_precision": 0.88531297000853,
+            "filter_recall": 0.6696176402700766,
+            "coverage": 0.4999688212787917,
+            "false_apply_on_empty": 0.12705874745676954
+          },
+          "traffic": {
+            "exact_filters": 0.5902820912659642,
+            "exact_with_unresolved": 0.17987048877585562,
+            "filter_precision": 0.9096240643147575,
+            "filter_recall": 0.5690772832988324,
+            "coverage": 0.4208106701249685,
+            "false_apply_on_empty": 0.04784868356555581
+          }
+        }
+      }
+    },
+    "clean": {
+      "support": 534,
+      "metrics": {
+        "v3": {
+          "queries": 534,
+          "model_fallback_queries": 0,
+          "families": {
+            "exact_filters": 0.7032153478186863,
+            "exact_with_unresolved": 0.1916107329397196,
+            "filter_precision": 0.9361242175084058,
+            "filter_recall": 0.7536613666468194,
+            "coverage": 0.5721174826060997,
+            "false_apply_on_empty": 0.06410892966834869
+          },
+          "traffic": {
+            "exact_filters": 0.6870653536541633,
+            "exact_with_unresolved": 0.23368790099559447,
+            "filter_precision": 0.9358285339126955,
+            "filter_recall": 0.6804395923557739,
+            "coverage": 0.5047216981329975,
+            "false_apply_on_empty": 0.0170667136394445
+          }
+        },
+        "n6_frozen": {
+          "queries": 534,
+          "model_fallback_queries": 0,
+          "families": {
+            "exact_filters": 0.7042966012093591,
+            "exact_with_unresolved": 0.19856680961941442,
+            "filter_precision": 0.9271056295236235,
+            "filter_recall": 0.7683141805740488,
+            "coverage": 0.5986199714094543,
+            "false_apply_on_empty": 0.09039734002070936
+          },
+          "traffic": {
+            "exact_filters": 0.6968342369113271,
+            "exact_with_unresolved": 0.242812220553734,
+            "filter_precision": 0.9333278759240059,
+            "filter_recall": 0.6946229694603246,
+            "coverage": 0.5150576389364787,
+            "false_apply_on_empty": 0.021610937214907807
+          }
+        },
+        "n6_control": {
+          "queries": 534,
+          "model_fallback_queries": 0,
+          "families": {
+            "exact_filters": 0.7000208885245799,
+            "exact_with_unresolved": 0.20804594287434164,
+            "filter_precision": 0.9150711999905905,
+            "filter_recall": 0.7711503231096712,
+            "coverage": 0.603475612895054,
+            "false_apply_on_empty": 0.09966952917698312
+          },
+          "traffic": {
+            "exact_filters": 0.6830968573346502,
+            "exact_with_unresolved": 0.24280610812197498,
+            "filter_precision": 0.9261312513115866,
+            "filter_recall": 0.6788405150276198,
+            "coverage": 0.5068277287255113,
+            "false_apply_on_empty": 0.030119400519271602
+          }
+        },
+        "n6_qwen": {
+          "queries": 534,
+          "model_fallback_queries": 0,
+          "families": {
+            "exact_filters": 0.6805102145875188,
+            "exact_with_unresolved": 0.2047179356197867,
+            "filter_precision": 0.9134205826993155,
+            "filter_recall": 0.7506510367027354,
+            "coverage": 0.5773089244488835,
+            "false_apply_on_empty": 0.09966952917698312
+          },
+          "traffic": {
+            "exact_filters": 0.6782826568710274,
+            "exact_with_unresolved": 0.2419354232980708,
+            "filter_precision": 0.9284003312189218,
+            "filter_recall": 0.6672527860697637,
+            "coverage": 0.491218999675677,
+            "false_apply_on_empty": 0.030119400519271602
+          }
+        },
+        "n6_control_fixed": {
+          "queries": 534,
+          "model_fallback_queries": 0,
+          "families": {
+            "exact_filters": 0.6891366802491604,
+            "exact_with_unresolved": 0.20411781127861675,
+            "filter_precision": 0.9138074495825347,
+            "filter_recall": 0.7587943846914703,
+            "coverage": 0.5927844502259165,
+            "false_apply_on_empty": 0.09966952917698312
+          },
+          "traffic": {
+            "exact_filters": 0.6761956499273567,
+            "exact_with_unresolved": 0.23969807902327744,
+            "filter_precision": 0.9251040960487361,
+            "filter_recall": 0.668788034421895,
+            "coverage": 0.49774519903450354,
+            "false_apply_on_empty": 0.030119400519271602
+          }
+        },
+        "n6_qwen_fixed": {
+          "queries": 534,
+          "model_fallback_queries": 0,
+          "families": {
+            "exact_filters": 0.6090438401622015,
+            "exact_with_unresolved": 0.1676698108351065,
+            "filter_precision": 0.9213912458281119,
+            "filter_recall": 0.6696176402700766,
+            "coverage": 0.508808423520285,
+            "false_apply_on_empty": 0.07271563104809929
+          },
+          "traffic": {
+            "exact_filters": 0.5926715750529683,
+            "exact_with_unresolved": 0.1830040312523444,
+            "filter_precision": 0.9257116533281509,
+            "filter_recall": 0.5690772832988324,
+            "coverage": 0.4186144344868775,
+            "false_apply_on_empty": 0.024311322650672644
+          }
+        }
+      }
+    },
+    "automatic_clean": {
+      "support": 555,
+      "metrics": {
+        "v3": {
+          "queries": 555,
+          "model_fallback_queries": 0,
+          "families": {
+            "exact_filters": 0.6852907512280335,
+            "exact_with_unresolved": 0.18021200985720923,
+            "filter_precision": 0.8874469650972533,
+            "filter_recall": 0.7536613666468194,
+            "coverage": 0.5736628156691541,
+            "false_apply_on_empty": 0.14362976875231
+          },
+          "traffic": {
+            "exact_filters": 0.68422696967806,
+            "exact_with_unresolved": 0.23101884726135932,
+            "filter_precision": 0.923845862295338,
+            "filter_recall": 0.6804395923557739,
+            "coverage": 0.5053695966600483,
+            "false_apply_on_empty": 0.033578441888547174
+          }
+        },
+        "n6_frozen": {
+          "queries": 555,
+          "model_fallback_queries": 0,
+          "families": {
+            "exact_filters": 0.6831776544131907,
+            "exact_with_unresolved": 0.1867542767748095,
+            "filter_precision": 0.8778593193119275,
+            "filter_recall": 0.7683141805740488,
+            "coverage": 0.6017187265628546,
+            "false_apply_on_empty": 0.17383876199253256
+          },
+          "traffic": {
+            "exact_filters": 0.6930235378187153,
+            "exact_with_unresolved": 0.2400389538966849,
+            "filter_precision": 0.9207280147048792,
+            "filter_recall": 0.6946229694603246,
+            "coverage": 0.5164482264183643,
+            "false_apply_on_empty": 0.04027064455891422
+          }
+        },
+        "n6_control": {
+          "queries": 555,
+          "model_fallback_queries": 0,
+          "families": {
+            "exact_filters": 0.6791562994260542,
+            "exact_with_unresolved": 0.19566950625786855,
+            "filter_precision": 0.8672293241235278,
+            "filter_recall": 0.7711503231096712,
+            "coverage": 0.6062855109900154,
+            "false_apply_on_empty": 0.18173014126028003
+          },
+          "traffic": {
+            "exact_filters": 0.679443058980594,
+            "exact_with_unresolved": 0.24003291127773493,
+            "filter_precision": 0.9134391447082026,
+            "filter_recall": 0.6788405150276198,
+            "coverage": 0.5083123136821801,
+            "false_apply_on_empty": 0.04852103619702325
+          }
+        },
+        "n6_qwen": {
+          "queries": 555,
+          "model_fallback_queries": 0,
+          "families": {
+            "exact_filters": 0.6608062951756524,
+            "exact_with_unresolved": 0.19253947869124263,
+            "filter_precision": 0.8666721245642683,
+            "filter_recall": 0.7506510367027354,
+            "coverage": 0.581675451606362,
+            "false_apply_on_empty": 0.18173014126028003
+          },
+          "traffic": {
+            "exact_filters": 0.6746838436474382,
+            "exact_with_unresolved": 0.2391721709335008,
+            "filter_precision": 0.9158674226870739,
+            "filter_recall": 0.6672527860697637,
+            "coverage": 0.49288185888779346,
+            "false_apply_on_empty": 0.04852103619702325
+          }
+        },
+        "n6_control_fixed": {
+          "queries": 555,
+          "model_fallback_queries": 0,
+          "families": {
+            "exact_filters": 0.671823355348214,
+            "exact_with_unresolved": 0.1919750551225457,
+            "filter_precision": 0.867497067959934,
+            "filter_recall": 0.7587943846914703,
+            "coverage": 0.5933265804860873,
+            "false_apply_on_empty": 0.17446108478087427
+          },
+          "traffic": {
+            "exact_filters": 0.6730199342670584,
+            "exact_with_unresolved": 0.23696038036545033,
+            "filter_precision": 0.9126876120521206,
+            "filter_recall": 0.668788034421895,
+            "coverage": 0.4989342586870248,
+            "false_apply_on_empty": 0.047460745584853394
+          }
+        },
+        "n6_qwen_fixed": {
+          "queries": 555,
+          "model_fallback_queries": 0,
+          "families": {
+            "exact_filters": 0.6141440524029421,
+            "exact_with_unresolved": 0.1576953082919345,
+            "filter_precision": 0.8938718135363297,
+            "filter_recall": 0.6696176402700766,
+            "coverage": 0.49669730276855684,
+            "false_apply_on_empty": 0.10734042548232318
+          },
+          "traffic": {
+            "exact_filters": 0.5933068700762405,
+            "exact_with_unresolved": 0.18091386059775255,
+            "filter_precision": 0.9174596041814153,
+            "filter_recall": 0.5690772832988324,
+            "coverage": 0.41785023691546913,
+            "false_apply_on_empty": 0.03424156974279327
+          }
+        }
+      }
+    }
+  },
+  "mask_reference": {
+    "support": 560,
+    "totals": {
+      "families": {
+        "tn": 63132.74999999962,
+        "tp": 828.9937500000001,
+        "fn": 3993.2562499999985,
+        "precision": 1.0,
+        "recall": 0.1719101560474883,
+        "false_removal": 0.0
+      },
+      "traffic": {
+        "tn": 482622.97500000265,
+        "tp": 2831.8875,
+        "fn": 5575.937499999998,
+        "precision": 1.0,
+        "recall": 0.33681570441820574,
+        "false_removal": 0.0
+      }
+    }
+  },
+  "astra_quality": {
+    "n": 112,
+    "disagreed": 12,
+    "complete": true,
+    "weighted": {
+      "weight": 67954.99999999996,
+      "filter_set_matches": 64872.28829823365,
+      "hidden_matches": 64740.10453519567,
+      "intent_matches": 66774.57660590274
+    },
+    "known_cases": 4,
+    "known_rechecks": 2,
+    "historical_vs_reaudit": {
+      "weight": 67954.99999999996,
+      "filter_set_matches": 62433.84649981468,
+      "hidden_matches": 58183.310971638915,
+      "intent_matches": 64629.56920948613
+    },
+    "historical_by_attribute": {
+      "110000": {
+        "tp": 32704.066386178354,
+        "fp": 4395.827709671443
+      },
+      "110001": {
+        "fn": 1031.430681818182,
+        "tp": 25854.02413691946,
+        "fp": 101.58260869565218
+      },
+      "164669": {
+        "tp": 13626.872747344361
+      },
+      "110003": {
+        "tp": 3261.0011641551387
+      },
+      "110008": {
+        "tp": 7045.5199666501985
+      },
+      "110007": {
+        "tp": 962.4113281250001
+      },
+      "110006": {
+        "tp": 187.79021739130437
+      },
+      "110012": {
+        "tp": 5113.009810400198
+      },
+      "price": {
+        "tp": 1031.430681818182,
+        "fp": 93.89510869565218
+      },
+      "2687": {
+        "tp": 1031.430681818182
+      }
+    },
+    "intent_matrix": {
+      "unclear|unclear": 17178.217218653932,
+      "car|car": 41384.82102787385,
+      "unclear|parts": 96.8236111111111,
+      "parts|parts": 5039.6571875,
+      "other|other": 3171.8811718750003,
+      "other|unclear": 1083.5997829861112
+    }
+  },
+  "n7_sampling": {
+    "head": {
+      "families": 27,
+      "events": 35911,
+      "test": 7,
+      "dev": 20
+    },
+    "torso": {
+      "families": 2791,
+      "events": 137202,
+      "test": 105,
+      "dev": 20
+    },
+    "repeat_tail": {
+      "families": 30990,
+      "events": 130769,
+      "test": 104,
+      "dev": 20
+    },
+    "singleton": {
+      "families": 28662,
+      "events": 28662,
+      "test": 104,
+      "dev": 20
+    }
+  },
+  "n7_annotations": {
+    "dev": {
+      "primary": 80,
+      "overlap": 16,
+      "disagreed": 1,
+      "complete": true
+    },
+    "test": {
+      "primary": 320,
+      "overlap": 64,
+      "disagreed": 10,
+      "complete": true
+    },
+    "challenge": {
+      "primary": 80,
+      "overlap": 16,
+      "disagreed": 2,
+      "complete": true
+    }
+  },
+  "n7_candidate": "sparse_direct",
+  "n7_decision": {
+    "winner": "v3",
+    "checks": {
+      "filter_recall": null,
+      "filter_precision": null,
+      "exact_filters": null,
+      "false_apply_on_empty": null
+    },
+    "reason": "insufficient_support"
+  },
+  "n7_original_gate": {
+    "winner": "v3",
+    "checks": {
+      "filter_recall": false,
+      "filter_precision": true,
+      "exact_filters": true,
+      "false_apply_on_empty": null
+    },
+    "reason": "insufficient_support"
+  },
+  "n7_scores": {
+    "original": {
+      "support": 320,
+      "metrics": {
+        "v3": {
+          "queries": 320,
+          "model_fallback_queries": 0,
+          "families": {
+            "exact_filters": 0.6958689944066931,
+            "exact_with_unresolved": 0.15318835238716833,
+            "filter_precision": 0.8251631376060201,
+            "filter_recall": 0.7974822069440429,
+            "coverage": 0.5367742259874494,
+            "false_apply_on_empty": 0.1513168739984985
+          },
+          "traffic": {
+            "exact_filters": 0.7349399106233062,
+            "exact_with_unresolved": 0.23098088404345601,
+            "filter_precision": 0.8534137122199662,
+            "filter_recall": 0.8211506812607068,
+            "coverage": 0.5316497664017155,
+            "false_apply_on_empty": 0.09436910716782386
+          }
+        },
+        "sparse_direct": {
+          "queries": 320,
+          "model_fallback_queries": 0,
+          "families": {
+            "exact_filters": 0.6958689944066931,
+            "exact_with_unresolved": 0.15318835238716833,
+            "filter_precision": 0.8251631376060201,
+            "filter_recall": 0.7974822069440429,
+            "coverage": 0.5367742259874494,
+            "false_apply_on_empty": 0.1513168739984985
+          },
+          "traffic": {
+            "exact_filters": 0.7349399106233062,
+            "exact_with_unresolved": 0.23098088404345601,
+            "filter_precision": 0.8534137122199662,
+            "filter_recall": 0.8211506812607068,
+            "coverage": 0.5316497664017155,
+            "false_apply_on_empty": 0.09436910716782386
+          }
+        }
+      }
+    },
+    "clean": {
+      "support": 303,
+      "metrics": {
+        "v3": {
+          "queries": 303,
+          "model_fallback_queries": 0,
+          "families": {
+            "exact_filters": 0.7187464846335014,
+            "exact_with_unresolved": 0.16593008767562079,
+            "filter_precision": 0.8839761585173552,
+            "filter_recall": 0.7974822069440429,
+            "coverage": 0.5332472822266241,
+            "false_apply_on_empty": 0.06710198292327782
+          },
+          "traffic": {
+            "exact_filters": 0.7382783599907291,
+            "exact_with_unresolved": 0.23688919749093082,
+            "filter_precision": 0.866279859279578,
+            "filter_recall": 0.8211506812607068,
+            "coverage": 0.5351304760320065,
+            "false_apply_on_empty": 0.07727480161859694
+          }
+        },
+        "sparse_direct": {
+          "queries": 303,
+          "model_fallback_queries": 0,
+          "families": {
+            "exact_filters": 0.7187464846335014,
+            "exact_with_unresolved": 0.16593008767562079,
+            "filter_precision": 0.8839761585173552,
+            "filter_recall": 0.7974822069440429,
+            "coverage": 0.5332472822266241,
+            "false_apply_on_empty": 0.06710198292327782
+          },
+          "traffic": {
+            "exact_filters": 0.7382783599907291,
+            "exact_with_unresolved": 0.23688919749093082,
+            "filter_precision": 0.866279859279578,
+            "filter_recall": 0.8211506812607068,
+            "coverage": 0.5351304760320065,
+            "false_apply_on_empty": 0.07727480161859694
+          }
+        }
+      }
+    }
+  },
+  "n7_deltas": {
+    "sparse_direct": {
+      "families": {
+        "filter_precision": {
+          "delta": 0.0,
+          "ci95": null,
+          "support": 303,
+          "discordant": 0,
+          "valid_replicates": 2000
+        },
+        "filter_recall": {
+          "delta": 0.0,
+          "ci95": null,
+          "support": 303,
+          "discordant": 0,
+          "valid_replicates": 2000
+        },
+        "exact_filters": {
+          "delta": 0.0,
+          "ci95": null,
+          "support": 303,
+          "discordant": 0,
+          "valid_replicates": 2000
+        },
+        "false_apply_on_empty": {
+          "delta": 0.0,
+          "ci95": null,
+          "support": 132,
+          "discordant": 0,
+          "valid_replicates": 2000
+        }
+      },
+      "traffic": {
+        "filter_precision": {
+          "delta": 0.0,
+          "ci95": null,
+          "support": 303,
+          "discordant": 0,
+          "valid_replicates": 2000
+        },
+        "filter_recall": {
+          "delta": 0.0,
+          "ci95": null,
+          "support": 303,
+          "discordant": 0,
+          "valid_replicates": 2000
+        },
+        "exact_filters": {
+          "delta": 0.0,
+          "ci95": null,
+          "support": 303,
+          "discordant": 0,
+          "valid_replicates": 2000
+        },
+        "false_apply_on_empty": {
+          "delta": 0.0,
+          "ci95": null,
+          "support": 132,
+          "discordant": 0,
+          "valid_replicates": 2000
+        }
+      }
+    }
+  },
+  "n7_intent": {
+    "car": 216,
+    "unclear": 65,
+    "other": 22,
+    "parts": 17
+  },
+  "generation_challenge": {
+    "retrieval": {
+      "sparse": {
+        "gold": 7,
+        "covered": 7,
+        "families": 80,
+        "r1": 5,
+        "r5": 7,
+        "r10": 7,
+        "rr": 5.833333333333333,
+        "recall@1": 0.7142857142857143,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr": 0.8333333333333333
+      },
+      "dense": {
+        "gold": 7,
+        "covered": 7,
+        "families": 80,
+        "r1": 3,
+        "r5": 5,
+        "r10": 6,
+        "rr": 3.9761904761904763,
+        "recall@1": 0.42857142857142855,
+        "recall@5": 0.7142857142857143,
+        "recall@10": 0.8571428571428571,
+        "mrr": 0.5680272108843537
+      },
+      "hybrid": {
+        "gold": 7,
+        "covered": 7,
+        "families": 80,
+        "r1": 5,
+        "r5": 7,
+        "r10": 7,
+        "rr": 5.833333333333334,
+        "recall@1": 0.7142857142857143,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr": 0.8333333333333334
+      }
+    },
+    "generation": {
+      "v3": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 7,
+        "negative_queries": 73,
+        "negative_with_generation": 0
+      },
+      "sparse_direct": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 6,
+        "negative_queries": 73,
+        "negative_with_generation": 1
+      },
+      "dense_direct": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 6,
+        "negative_queries": 73,
+        "negative_with_generation": 1
+      },
+      "hybrid_direct": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 6,
+        "negative_queries": 73,
+        "negative_with_generation": 1
+      },
+      "sparse_bert": {
+        "tp": 1,
+        "fp": 2,
+        "fn": 6,
+        "negative_queries": 73,
+        "negative_with_generation": 1
+      },
+      "dense_bert": {
+        "tp": 1,
+        "fp": 2,
+        "fn": 6,
+        "negative_queries": 73,
+        "negative_with_generation": 1
+      },
+      "hybrid_bert": {
+        "tp": 1,
+        "fp": 2,
+        "fn": 6,
+        "negative_queries": 73,
+        "negative_with_generation": 1
+      }
+    },
+    "query_embedding_avg_ms": 15.6810020750072,
+    "lookup_ms": {
+      "sparse": {
+        "median": 0.4219169986754423,
+        "p95": 2.9588332998173428
+      },
+      "dense_lookup": {
+        "median": 0.5698955010302598,
+        "p95": 0.654241997290228
+      }
+    }
+  },
+  "generation_reference": {
+    "retrieval": {
+      "sparse": {
+        "gold": 10,
+        "covered": 10,
+        "families": 40,
+        "r1": 8,
+        "r5": 10,
+        "r10": 10,
+        "rr": 8.833333333333334,
+        "recall@1": 0.8,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr": 0.8833333333333334
+      },
+      "dense": {
+        "gold": 10,
+        "covered": 10,
+        "families": 40,
+        "r1": 7,
+        "r5": 8,
+        "r10": 8,
+        "rr": 7.333333333333333,
+        "recall@1": 0.7,
+        "recall@5": 0.8,
+        "recall@10": 0.8,
+        "mrr": 0.7333333333333333
+      },
+      "hybrid": {
+        "gold": 10,
+        "covered": 10,
+        "families": 40,
+        "r1": 8,
+        "r5": 9,
+        "r10": 10,
+        "rr": 8.366666666666665,
+        "recall@1": 0.8,
+        "recall@5": 0.9,
+        "recall@10": 1.0,
+        "mrr": 0.8366666666666666
+      }
+    },
+    "generation": {
+      "v3": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 10,
+        "negative_queries": 30,
+        "negative_with_generation": 0
+      },
+      "sparse_direct": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 8,
+        "negative_queries": 30,
+        "negative_with_generation": 0
+      },
+      "dense_direct": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 8,
+        "negative_queries": 30,
+        "negative_with_generation": 0
+      },
+      "hybrid_direct": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 8,
+        "negative_queries": 30,
+        "negative_with_generation": 0
+      }
+    },
+    "query_embedding_avg_ms": 84.82772812503754,
+    "lookup_ms": {
+      "sparse": {
+        "median": 0.5202709999139188,
+        "p95": 3.856649999943329
+      },
+      "dense_lookup": {
+        "median": 0.5824790023325477,
+        "p95": 0.7097795005392982
+      }
+    },
+    "reference_status": {
+      "confirmed": 10,
+      "ambiguous": 16,
+      "not_generation": 14
+    }
+  },
+  "qwen_pilot": {
+    "comparison": {
+      "support": 80,
+      "models": {
+        "text_items": {
+          "queries": 80,
+          "model_fallback_queries": 0,
+          "families": {
+            "exact_filters": 0.40683127901392657,
+            "exact_with_unresolved": 0.25416199775892445,
+            "filter_precision": 0.808576714240872,
+            "filter_recall": 0.07859995234753323,
+            "coverage": 0.08603809828717789,
+            "false_apply_on_empty": 0.062185136489670556
+          },
+          "traffic": {
+            "exact_filters": 0.5124573364156284,
+            "exact_with_unresolved": 0.30674471831995853,
+            "filter_precision": 0.9878977298637512,
+            "filter_recall": 0.25961318350919554,
+            "coverage": 0.2030720648888023,
+            "false_apply_on_empty": 0.012670168917903388
+          }
+        },
+        "text": {
+          "queries": 80,
+          "model_fallback_queries": 0,
+          "families": {
+            "exact_filters": 0.46316231791259777,
+            "exact_with_unresolved": 0.2319625420201698,
+            "filter_precision": 0.7876498788157038,
+            "filter_recall": 0.2873580083086686,
+            "coverage": 0.3370954057947816,
+            "false_apply_on_empty": 0.2588422135148858
+          },
+          "traffic": {
+            "exact_filters": 0.6384613288666836,
+            "exact_with_unresolved": 0.3403586035599358,
+            "filter_precision": 0.9341471689902431,
+            "filter_recall": 0.5059234402901795,
+            "coverage": 0.4640531695816533,
+            "false_apply_on_empty": 0.13493451403169707
+          }
+        }
+      },
+      "deltas_vs_text": {
+        "text_items": {
+          "families": {
+            "filter_precision": {
+              "delta": 0.020926835425168155,
+              "ci95": [
+                -0.44489047289578276,
+                0.3334050564819796
+              ],
+              "support": 80,
+              "discordant": 21,
+              "valid_replicates": 2000
+            },
+            "filter_recall": {
+              "delta": -0.20875805596113522,
+              "ci95": [
+                -0.4006161990784597,
+                -0.027288407046938468
+              ],
+              "support": 80,
+              "discordant": 21,
+              "valid_replicates": 2000
+            },
+            "exact_filters": {
+              "delta": -0.05633103889867136,
+              "ci95": [
+                -0.20587401952937467,
+                0.09025852409156448
+              ],
+              "support": 80,
+              "discordant": 21,
+              "valid_replicates": 2000
+            },
+            "false_apply_on_empty": {
+              "delta": -0.19665707702521515,
+              "ci95": null,
+              "support": 31,
+              "discordant": 3,
+              "valid_replicates": 2000
+            }
+          },
+          "traffic": {
+            "filter_precision": {
+              "delta": 0.05375056087350838,
+              "ci95": [
+                -0.004142503554717569,
+                0.14952734649453314
+              ],
+              "support": 80,
+              "discordant": 21,
+              "valid_replicates": 2000
+            },
+            "filter_recall": {
+              "delta": -0.246310256780984,
+              "ci95": [
+                -0.435755009752651,
+                -0.0867638202375633
+              ],
+              "support": 80,
+              "discordant": 21,
+              "valid_replicates": 2000
+            },
+            "exact_filters": {
+              "delta": -0.1260039924510553,
+              "ci95": [
+                -0.25478044410484924,
+                0.005796737003218588
+              ],
+              "support": 80,
+              "discordant": 21,
+              "valid_replicates": 2000
+            },
+            "false_apply_on_empty": {
+              "delta": -0.12226434511379371,
+              "ci95": null,
+              "support": 31,
+              "discordant": 3,
+              "valid_replicates": 2000
+            }
+          }
+        }
+      }
+    },
+    "effective_only": {
+      "effective_docs": 1064,
+      "with_valid_attributes": 1064
+    },
+    "scope": "Verified source snapshot of 2026-10-16; November catalog shared across both arms",
+    "archive_asof_docs": 1064,
+    "snapshot_date": "2026-10-16",
+    "queries_with_listings": 72,
+    "invalid": {
+      "text": 24,
+      "text_items": 57
+    },
+    "tokens_in": {
+      "text": 44268,
+      "text_items": 80009
+    },
+    "tokens_out": {
+      "text": 3423,
+      "text_items": 5065
+    },
+    "inference_seconds": {
+      "text": 92.63835845700305,
+      "text_items": 179.5636533350007
+    },
+    "false_identity_filters": {
+      "text": 2,
+      "text_items": 1
+    }
+  },
+  "student_retrained": false
+}

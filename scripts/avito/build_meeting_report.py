@@ -14,6 +14,9 @@ SECTIONS = {
     "filters": ("Text2Filter", "Поисковый запрос и фильтры"),
     "errors": ("Ошибки Text2Filter", "Ошибки BERT v3 на тесте N6"),
     "no-filters": ("Запросы без фильтров Astra", "Запросы без применимых фильтров по Astra"),
+    "n7-parts": ("Запчасти", "Что изменила очистка от запчастей"),
+    "n7-astra": ("Качество Astra", "Независимый аудит разметки Astra"),
+    "n7-retrieval": ("Поиск фильтра", "Поиск поколений и разметка с объявлениями"),
     "bx": ("Полный тест BX", "Переранжирование объявлений"),
     "profiles": ("Пилот Qwen", "Профили и прямое ранжирование"),
 }
@@ -28,15 +31,24 @@ def render_table(table):
     if not columns or any(len(row) != len(columns) for row in table["rows"]):
         raise ValueError("Each row must match the table columns")
     headings = "".join(f'<th scope="col">{html_text(label)}</th>' for label in columns)
+    cohorts = table.get("cohorts")
     rows = "".join(
-        "<tr>" + "".join(f"<td>{html_text(value)}</td>" for value in row) + "</tr>"
+        (f'<tr data-cohort="{html_text(row[0])}">' if cohorts else "<tr>")
+        + "".join(f"<td>{html_text(value)}</td>" for value in row) + "</tr>"
         for row in table["rows"]
     )
+    selector = ""
+    if cohorts:
+        options = '<option value="">Все срезы</option>' + "".join(
+            f'<option value="{html_text(label)}">{html_text(label)}</option>' for label in cohorts
+        )
+        selector = f'<label class="cohort-picker">Выборка <select data-cohorts>{options}</select></label>'
     return (
-        '<div class="table-wrap" tabindex="0"><table>'
+        selector + '<div class="table-wrap" tabindex="0"><table>'
         f'<caption>{html_text(table["title"])}</caption>'
         f"<thead><tr>{headings}</tr></thead><tbody>{rows}</tbody></table></div>"
     )
+
 
 
 def render_example(example):
@@ -93,7 +105,7 @@ def render_section(key, title, section):
 
 def render(payload):
     sections = payload["sections"]
-    optional = {"errors", "no-filters"}
+    optional = {"errors", "no-filters", "n7-parts", "n7-astra", "n7-retrieval"}
     visible = {key: titles for key, titles in SECTIONS.items() if key not in optional or key in sections}
     navigation = "".join(f'<a href="#{key}">{label}</a>' for key, (label, _) in visible.items())
     content = "".join(
