@@ -1,4 +1,17 @@
 {
+  "avito_text2filter_iterations_20261209": {
+    "status": "done",
+    "path": "metrics/avito_text2filter_iterations_20261209.json",
+    "execution_report": "docs/avito_text2filter_iterations.md",
+    "fresh_test_families": 520,
+    "fresh_test_clean_families": 501,
+    "fresh_frame_families": 55369,
+    "confirmed_research_variant": "aliases",
+    "accepted_steps": [
+      "displacement",
+      "aliases"
+    ]
+  },
   "avito_text2filter_n9_20261209": {
     "status": "done",
     "path": "metrics/avito_text2filter_n9_20261209.json",

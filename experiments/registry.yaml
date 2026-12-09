@@ -365,6 +365,16 @@ experiments:
     execution_report: docs/avito_text2filter.md
     notes: "160 fresh families; 107 versus 108 exact filter sets for v3 and audited-Qwen v5. Family recall interval includes zero. BIO predicted zero of 57 hidden spans at the frozen threshold. v3 remains the default."
 
+  avito_text2filter_iterations_20261209:
+    method: sequential displacement parser, attested aliases, and a candidate verifier
+    dataset: avito_usedcars_text_queries_20261119
+    script: scripts/avito/run_text2filter_iterations.py
+    status: done
+    finished: "2026-12-09"
+    metrics: results/current/metrics/avito_text2filter_iterations_20261209.json
+    execution_report: docs/avito_text2filter_iterations.md
+    notes: "520 newly annotated families, 501 after excluding parts. Displacement and aliases both pass sequential fresh checks. Family recall 75.58% to 77.06%; precision 85.95% to 86.14%. The verifier is dropped after archival evaluation."
+
   avito_text2filter_n9_20261209:
     method: preserve v3 filters and verify contextual N8 catalog additions
     dataset: avito_usedcars_text_queries_20261119
