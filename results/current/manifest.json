@@ -1,4 +1,12 @@
 {
+  "avito_text2filter_n16_20261216": {
+    "status": "done",
+    "path": "metrics/avito_text2filter_n16_20261216.json",
+    "execution_report": "docs/avito_text2filter_n16.md",
+    "fresh_test_families": 800,
+    "fresh_test_clean_families": 739,
+    "decision": "keep_n14_insufficient_risk_evidence"
+  },
   "avito_text2filter_n15_20261216": {
     "status": "done",
     "path": "metrics/avito_text2filter_n15_20261216.json",

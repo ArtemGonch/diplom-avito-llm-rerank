@@ -365,6 +365,16 @@ experiments:
     execution_report: docs/avito_text2filter.md
     notes: "160 fresh families; 107 versus 108 exact filter sets for v3 and audited-Qwen v5. Family recall interval includes zero. BIO predicted zero of 57 hidden spans at the frozen threshold. v3 remains the default."
 
+  avito_text2filter_n16_20261216:
+    method: offline Astra and Qwen dictionaries and patterns on the same blind families
+    dataset: avito_usedcars_text_queries_20261119
+    script: scripts/avito/run_text2filter_n16.py
+    status: done
+    finished: "2026-12-16"
+    metrics: results/current/metrics/avito_text2filter_n16_20261216.json
+    execution_report: docs/avito_text2filter_n16.md
+    notes: "739 clean families. F1 BERT 81.95%, BERT plus expanded rules 85.94%, N14 86.81%, challenger 87.48%. Keep N14 pending better evidence on empty references."
+
   avito_text2filter_n15_20261216:
     method: Qwen make-only fallback on empty predictions
     dataset: avito_usedcars_text_queries_20261119
