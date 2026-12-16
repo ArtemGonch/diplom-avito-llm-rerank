@@ -365,6 +365,26 @@ experiments:
     execution_report: docs/avito_text2filter.md
     notes: "160 fresh families; 107 versus 108 exact filter sets for v3 and audited-Qwen v5. Family recall interval includes zero. BIO predicted zero of 57 hidden spans at the frozen threshold. v3 remains the default."
 
+  avito_text2filter_n14_20261216:
+    method: second numeric extraction after entity resolution
+    dataset: avito_usedcars_text_queries_20261119
+    script: scripts/avito/run_text2filter_n14.py
+    status: done
+    finished: "2026-12-16"
+    metrics: results/current/metrics/avito_text2filter_n14_20261216.json
+    execution_report: docs/avito_text2filter_n14.md
+    notes: "Changed cases only. 109 clean of 114 touched. All edit checks passed = True. No overall F1 estimate."
+
+  avito_text2filter_n13_20261216:
+    method: unique catalog suffix and joined-year repair
+    dataset: avito_usedcars_text_queries_20261119
+    script: scripts/avito/run_text2filter_n13.py
+    status: done
+    finished: "2026-12-16"
+    metrics: results/current/metrics/avito_text2filter_n13_20261216.json
+    execution_report: docs/avito_text2filter_n13.md
+    notes: "Changed cases only. 327 clean of 348 touched. All edit checks passed = True. No overall F1 estimate."
+
   avito_text2filter_n12_20261216:
     ablation_metrics: results/current/metrics/avito_text2filter_n12_ablation_20261216.json
     method: owner-confirmed model additions and selective activation

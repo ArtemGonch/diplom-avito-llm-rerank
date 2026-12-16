@@ -1,0 +1,40 @@
+{
+  "frame": 50435,
+  "agreement": {
+    "filters": 112,
+    "intent": 81,
+    "unresolved": 112,
+    "extra": 113,
+    "spans": 109,
+    "n": 114,
+    "arbitration": 39
+  },
+  "results": {
+    "changed": 114,
+    "clean": 109,
+    "old_correct": 201,
+    "new_correct": 310,
+    "old_total": 249,
+    "new_total": 358,
+    "old_exact": 0,
+    "new_exact": 39,
+    "gold": 345,
+    "gained": 109,
+    "lost": 0,
+    "wins": 109,
+    "parts": 5,
+    "p": 1.5407439555097887e-33,
+    "passes": true
+  },
+  "timing": {
+    "p50": 0.6720000001223525,
+    "p95": 4.179167000074813,
+    "n": 6000,
+    "p99": 6.124915999862424,
+    "over40": 0.0,
+    "replay": {
+      "text2filter_n13": 348,
+      "text2filter_n14": 114
+    }
+  }
+}

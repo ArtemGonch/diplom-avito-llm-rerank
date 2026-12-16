@@ -1,0 +1,51 @@
+{
+  "version": "combined",
+  "frame": 50783,
+  "agreement": {
+    "filters": 335,
+    "intent": 343,
+    "unresolved": 331,
+    "extra": 348,
+    "spans": 309,
+    "n": 348,
+    "arbitration": 46
+  },
+  "results": {
+    "suffix": {
+      "changed": 328,
+      "clean": 310,
+      "old_correct": 443,
+      "new_correct": 739,
+      "old_total": 852,
+      "new_total": 852,
+      "old_exact": 1,
+      "new_exact": 195,
+      "gold": 763,
+      "gained": 297,
+      "lost": 1,
+      "wins": 297,
+      "ties": 12,
+      "parts": 18,
+      "losses": 1,
+      "p": 5.871275784496081e-88,
+      "passes": true
+    },
+    "year": {
+      "changed": 20,
+      "parts": 3,
+      "clean": 17,
+      "old_correct": 19,
+      "new_correct": 41,
+      "old_total": 21,
+      "new_total": 43,
+      "old_exact": 0,
+      "new_exact": 11,
+      "gold": 48,
+      "gained": 22,
+      "lost": 0,
+      "wins": 17,
+      "p": 7.62939453125e-06,
+      "passes": true
+    }
+  }
+}

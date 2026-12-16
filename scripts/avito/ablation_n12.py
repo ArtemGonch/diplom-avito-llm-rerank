@@ -55,6 +55,19 @@ def run():
     plain = [standalone(r) for r in rows]
     for k in plain[0]:
         scores[k] = [keys(v[k]) for v in plain]
+    for source in ("v3", "current"):
+        for rule in ("dictionary", "patterns", "combined"):
+            scores[source + "_" + rule] = [
+                keys(
+                    v[source]
+                    + [
+                        f
+                        for f in v[rule]
+                        if not any(f["attr_id"] == b["attr_id"] for b in v[source])
+                    ]
+                )
+                for v in plain
+            ]
     for name in [
         "full",
         "no_qwen_dict",

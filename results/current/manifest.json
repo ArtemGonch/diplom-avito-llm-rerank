@@ -1,4 +1,20 @@
 {
+  "avito_text2filter_n14_20261216": {
+    "status": "done",
+    "path": "metrics/avito_text2filter_n14_20261216.json",
+    "execution_report": "docs/avito_text2filter_n14.md",
+    "changed_families": 114,
+    "clean_changed_families": 109,
+    "all_edit_checks_passed": true
+  },
+  "avito_text2filter_n13_20261216": {
+    "status": "done",
+    "path": "metrics/avito_text2filter_n13_20261216.json",
+    "execution_report": "docs/avito_text2filter_n13.md",
+    "changed_families": 348,
+    "clean_changed_families": 327,
+    "all_edit_checks_passed": true
+  },
   "avito_text2filter_n12_20261216": {
     "ablation_path": "metrics/avito_text2filter_n12_ablation_20261216.json",
     "status": "done",
