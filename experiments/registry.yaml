@@ -365,6 +365,17 @@ experiments:
     execution_report: docs/avito_text2filter.md
     notes: "160 fresh families; 107 versus 108 exact filter sets for v3 and audited-Qwen v5. Family recall interval includes zero. BIO predicted zero of 57 hidden spans at the frozen threshold. v3 remains the default."
 
+  avito_text2filter_n12_20261216:
+    ablation_metrics: results/current/metrics/avito_text2filter_n12_ablation_20261216.json
+    method: owner-confirmed model additions and selective activation
+    dataset: avito_usedcars_text_queries_20261119
+    script: scripts/avito/run_text2filter_n12.py
+    status: done
+    finished: "2026-12-16"
+    metrics: results/current/metrics/avito_text2filter_n12_20261216.json
+    execution_report: docs/avito_text2filter_n12.md
+    notes: "935 clean families. F1 83.20% locked vs 84.09% combined. Passed paired and risk checks."
+
   avito_text2filter_n11_20261216:
     method: frozen BERT and H100-trained proposal and rejection networks
     dataset: avito_usedcars_text_queries_20261119
