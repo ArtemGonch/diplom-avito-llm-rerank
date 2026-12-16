@@ -1,4 +1,28 @@
 {
+  "avito_text2filter_n19_20261216": {
+    "status": "done",
+    "path": "metrics/avito_text2filter_n19_20261216.json",
+    "execution_report": "docs/avito_text2filter_n17.md",
+    "panel_families": 2349,
+    "clean_families": 2205,
+    "decision": "N18"
+  },
+  "avito_text2filter_n18_20261216": {
+    "status": "done",
+    "path": "metrics/avito_text2filter_n18_20261216.json",
+    "execution_report": "docs/avito_text2filter_n17.md",
+    "panel_families": 2342,
+    "clean_families": 2198,
+    "decision": "N18"
+  },
+  "avito_text2filter_n17_20261216": {
+    "status": "done",
+    "path": "metrics/avito_text2filter_n17_20261216.json",
+    "execution_report": "docs/avito_text2filter_n17.md",
+    "panel_families": 1258,
+    "clean_families": 1162,
+    "decision": "N17"
+  },
   "avito_text2filter_n16_20261216": {
     "status": "done",
     "path": "metrics/avito_text2filter_n16_20261216.json",

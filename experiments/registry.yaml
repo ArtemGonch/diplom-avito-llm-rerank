@@ -365,6 +365,36 @@ experiments:
     execution_report: docs/avito_text2filter.md
     notes: "160 fresh families; 107 versus 108 exact filter sets for v3 and audited-Qwen v5. Family recall interval includes zero. BIO predicted zero of 57 hidden spans at the frozen threshold. v3 remains the default."
 
+  avito_text2filter_n19_20261216:
+    method: Exploratory generation suppression audit, seven new confirmations
+    dataset: avito_usedcars_text_queries_20261119
+    script: scripts/avito/evaluate_n19.py
+    status: done
+    finished: "2026-12-16"
+    metrics: results/current/metrics/avito_text2filter_n19_20261216.json
+    execution_report: docs/avito_text2filter_n17.md
+    notes: "2205 clean of 2349 sampled families. Weighted F1 N14 84.78%, N19 88.17%. Selected N18. Machine labels, fixed archive."
+
+  avito_text2filter_n18_20261216:
+    method: Make preservation, spelling recovery and conflict checks on extended N17 panel
+    dataset: avito_usedcars_text_queries_20261119
+    script: scripts/avito/evaluate_n18.py
+    status: done
+    finished: "2026-12-16"
+    metrics: results/current/metrics/avito_text2filter_n18_20261216.json
+    execution_report: docs/avito_text2filter_n17.md
+    notes: "2198 clean of 2342 sampled families. Weighted F1 N14 84.80%, N18 88.15%. Selected N18. Machine labels, fixed archive."
+
+  avito_text2filter_n17_20261216:
+    method: Astra consensus additions and explicit make validation
+    dataset: avito_usedcars_text_queries_20261119
+    script: scripts/avito/evaluate_n17.py
+    status: done
+    finished: "2026-12-16"
+    metrics: results/current/metrics/avito_text2filter_n17_20261216.json
+    execution_report: docs/avito_text2filter_n17.md
+    notes: "1162 clean of 1258 sampled families. Weighted F1 N14 84.79%, N17 86.90%. Selected N17. Machine labels, fixed archive."
+
   avito_text2filter_n16_20261216:
     method: offline Astra and Qwen dictionaries and patterns on the same blind families
     dataset: avito_usedcars_text_queries_20261119
