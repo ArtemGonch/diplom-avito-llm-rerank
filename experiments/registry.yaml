@@ -365,6 +365,46 @@ experiments:
     execution_report: docs/avito_text2filter.md
     notes: "160 fresh families; 107 versus 108 exact filter sets for v3 and audited-Qwen v5. Family recall interval includes zero. BIO predicted zero of 57 hidden spans at the frozen threshold. v3 remains the default."
 
+  avito_text2filter_n23_20261216:
+    method: Adjacent model qualifiers and common descriptive replay
+    dataset: avito_usedcars_text_queries_20261119
+    script: scripts/avito/evaluate_n20.py
+    status: done
+    finished: "2026-12-16"
+    metrics: results/current/metrics/avito_text2filter_n23_20261216.json
+    execution_report: docs/avito_text2filter_n17.md
+    notes: "2334 clean of 2493 sampled families. Use --round 23. Weighted F1 N14 84.88%, N23 88.49%. Selected N23. Machine labels, fixed archive."
+
+  avito_text2filter_n22_20261216:
+    method: Engine size and family name collisions
+    dataset: avito_usedcars_text_queries_20261119
+    script: scripts/avito/evaluate_n20.py
+    status: done
+    finished: "2026-12-16"
+    metrics: results/current/metrics/avito_text2filter_n22_20261216.json
+    execution_report: docs/avito_text2filter_n17.md
+    notes: "2328 clean of 2485 sampled families. Use --round 22. Weighted F1 N14 84.75%, N22 88.32%. Selected N22. Machine labels, fixed archive."
+
+  avito_text2filter_n21_20261216:
+    method: Immediate model alias with known owner
+    dataset: avito_usedcars_text_queries_20261119
+    script: scripts/avito/evaluate_n20.py
+    status: done
+    finished: "2026-12-16"
+    metrics: results/current/metrics/avito_text2filter_n21_20261216.json
+    execution_report: docs/avito_text2filter_n17.md
+    notes: "2295 clean of 2452 sampled families. Use --round 21. Weighted F1 N14 84.74%, N21 88.24%. Selected N21. Machine labels, fixed archive."
+
+  avito_text2filter_n20_20261216:
+    method: Incompatible make nested in model
+    dataset: avito_usedcars_text_queries_20261119
+    script: scripts/avito/evaluate_n20.py
+    status: done
+    finished: "2026-12-16"
+    metrics: results/current/metrics/avito_text2filter_n20_20261216.json
+    execution_report: docs/avito_text2filter_n17.md
+    notes: "2243 clean of 2390 sampled families. Use --round 20. Weighted F1 N14 84.80%, N20 88.23%. Selected N20. Machine labels, fixed archive."
+
   avito_text2filter_n19_20261216:
     method: Exploratory generation suppression audit, seven new confirmations
     dataset: avito_usedcars_text_queries_20261119

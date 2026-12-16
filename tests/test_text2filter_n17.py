@@ -146,3 +146,39 @@ class N17(unittest.TestCase):
         self.assertAlmostEqual(sign(6, 1), 0.0625)
         self.assertAlmostEqual(sign(7, 0), 1 / 128)
         self.assertEqual(sign(0, 0), 1)
+
+    def test_incompatible_nested(self):
+        from seal_n20 import nested
+        from types import SimpleNamespace
+
+        repair = SimpleNamespace(catalog=SimpleNamespace(_v4_model_makes={}))
+        m = dict(attr_id="110000", value_id="r", start=6, end=11)
+        v = dict(
+            attr_id="110001", value_id="rr", value_name="Range Rover", start=0, end=11
+        )
+        self.assertEqual(nested([m, v], repair, {"rr": "lr"}), [v])
+        for owner in ({}, {"rr": "r"}):
+            self.assertEqual(nested([m, v], repair, owner), [m, v])
+        for outside in [dict(m, start=0), dict(m, end=12)]:
+            self.assertEqual(nested([outside, v], repair, {"rr": "lr"}), [outside, v])
+
+    def test_badges_and_volume(self):
+        from n22_model import refine
+
+        a = dict(attr_id="110001", value_name="9-5", start=0, end=3, evidence="9.5")
+        v = dict(attr_id="110012", min=9.5, max=9.5, start=0, end=3)
+        self.assertEqual(refine("9.5", [a, v]), [a, v])
+        g = dict(a, value_name="ГАЗель 33023", evidence="газель фермер")
+        self.assertEqual(refine("газель фермер", [g]), [])
+        self.assertEqual(refine("газель фермер 33023", [g]), [g])
+
+    def test_qualifier(self):
+        from n23_model import refine
+        from unittest.mock import patch
+
+        a = dict(attr_id="110001", value_name="Test", start=0, end=4, evidence="Test")
+        with patch(
+            "n23_model.model_index", return_value={"testprime": {"p": "Test Prime"}}
+        ):
+            self.assertEqual(refine("Test прайм", [a])[0]["value_id"], "p")
+            self.assertEqual(refine("Test 2024", [a]), [a])

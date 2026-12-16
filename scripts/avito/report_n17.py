@@ -153,9 +153,9 @@ def build():
             + f" · защита {int(c['guard'])} · пустые {int(c['unlock'])} · голосов {c['votes']}"
         )
         vals[i] = r["metrics"]
-    s = f"""<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Text2Filter · N17 и N18</title><style>{style}summary{{cursor:pointer}}td:first-child,th{{white-space:normal}}td:nth-child(4){{font-weight:bold}}.hero{{color:#12684f;font-size:20px}}</style>
+    s = f"""<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Text2Filter · N17–N23</title><style>{style}summary{{cursor:pointer}}td:first-child,th{{white-space:normal}}td:nth-child(4){{font-weight:bold}}.hero{{color:#12684f;font-size:20px}}</style>
 <header><div>AVITO AUTO　/　TEXT2FILTER　·　16 ДЕКАБРЯ<h1>Какие фильтры подтверждает запрос</h1>Словари и регулярные выражения Astra поверх BERT и прежнего каскада N14</div></header><main>
-<section><h2>Основное сравнение · {y["choice"]}　/　Итог · {z["choice"]}</h2><p class="hero">F1 на общей панели　N14 {y["clean"]["base"]["f1"]:.2%} → N17 {y["clean"]["rules"]["f1"]:.2%} → N18 {y["clean"]["combined"]["f1"]:.2%}</p>
+<section><h2>Основное сравнение · {y["choice"]}</h2><p class="hero">F1 на общей панели　N14 {y["clean"]["base"]["f1"]:.2%} → N17 {y["clean"]["rules"]["f1"]:.2%} → N18 {y["clean"]["combined"]["f1"]:.2%}</p>
 <p>В N17 добавляем пропущенные поля по единственному непротиворечивому значению. Если исходный ответ пуст, для добавления фильтра нужны голоса минимум двух наборов. Убираем марку, выведенную только из модели. N18 сохраняет явно написанную марку, распознаёт варианты написания и проверяет конфликты марки, модели и кузова.</p>
 <p>Отдельная проверка N18 против N17 с повторной выборкой всех групп, включая проверенные целиком. Изменение F1 — {effect(y["vs17"]["f1"])}. Решение учитывает также риск ложных ответов и скорость.</p></section>"""
     s += (
@@ -175,8 +175,35 @@ def build():
     shift = 100 * (new["restricted"]["f1"] - new["combined"]["f1"])
     s += f"""<section><h2>N19 · стоит ли добавлять поколение по правилам?</h2>
 <p>После первого теста проверили отдельную идею. Сохраняем поколения из N14, отключаем только новые предложения. Проверены все 24 затронутых запроса, включая запчасти. Из семи новых случаев улучшений {fresh.get("wins", 0)}, ухудшений {fresh.get("losses", 0)}, запчастей {fresh.get("parts", 0)}. Односторонний тест знаков на новых случаях дал p = {z["sign_p"]:.4f} при пороге 0,05.</p>
-<p>После исключения запчастей во всей группе улучшений {totals.get("wins", 0)}, ухудшений {totals.get("losses", 0)}. Изменение F1 на уточнённой панели {shift:+.3f} п.п. Итоговый выбор — {z["choice"]}. Это дополнительный анализ после просмотра N17.</p>
+<p>После исключения запчастей во всей группе улучшений {totals.get("wins", 0)}, ухудшений {totals.get("losses", 0)}. Изменение F1 на уточнённой панели {shift:+.3f} п.п. После N19 оставили {z["choice"]}. Это дополнительный анализ после просмотра N17.</p>
 {table(new, {"base": "N14", "combined": "N18", "restricted": "N19"})}<!--audit--></section>"""
+    final = D.parent / "text2filter_n23"
+    totals = read_json(final / "common.json")
+    labels = dict(
+        N14="N14 · контроль",
+        N17="N17 · правила Astra и явная марка",
+        N18="N18 · варианты и конфликты",
+        N19="N19 · без новых поколений, отклонено",
+        N20="N20 · марка внутри модели",
+        N21="N21 · модель после марки",
+        N22="N22 · объём и индекс",
+        N23="N23 · уточнение названия",
+    )
+    best = totals["N23"]
+    start = totals["N14"]
+    hero = f"""<section><h2>Итог · N23</h2><p class="hero">F1 {start["f1"]:.2%} → {best["f1"]:.2%}　·　{100 * (best["f1"] - start["f1"]):+.2f} п.п.</p>
+<p>Все версии на {best["n"]} запросах без запчастей из 2 493. Это сравнение после выбора правил. Часть примеров подсказала улучшения. Основная проверка N18 с интервалами приведена ниже.</p>
+{table(totals, labels)}
+<p>С N20 продолжаем от N18. Отклонённая N19 в итоговую систему не входит. Наибольший эффект дали правила Astra и проверка явно указанной марки. BERT не переобучали.</p>
+<details><summary>Четыре точечные проверки на новых запросах</summary><article><table><tr><th>Правка</th><th>Лучше</th><th>Хуже</th><th>Запчасти</th><th>p95, мс</th></tr>"""
+    for n in range(20, 24):
+        r = read_json(D.parent / f"text2filter_n{n}" / "aggregate.json")
+        c = r["counts"]["fresh"]
+        hero += f"<tr><td>{labels['N' + str(n)]}</td><td>{c.get('wins', 0)}</td><td>{c.get('losses', 0)}</td><td>{c.get('parts', 0)}</td><td>{r['latency']['p95']:.2f}</td></tr>"
+    hero += """</table></article><p>Учитываем только ранее не проверенные семейства. Сравнение с предыдущей принятой версией. N20 исключает неверную марку внутри названия модели. N21 использует словарь при совпадении марки. N22 исправляет захват цифры объёма (16) и лишний индекс модели (17). N23 уточняет название по следующему слову. Случаи сгруппированы вокруг нескольких моделей. Рост на новом трафике пока неизвестен.</p></details></section>"""
+    s = s.replace("<!--cases-->", "").replace(
+        "<main>", "<main>" + hero + "<!--cases-->", 1
+    )
     (PREV / "Text2Filter_N17_N18_aggregates.html").write_text(s + "</main></html>")
     examples = "<details><summary>Посмотреть проверенные случаи</summary><article><table><tr><th>Текст</th><th>Эталон</th><th>N18</th><th>N19</th></tr>"
     for r in changes:
@@ -204,9 +231,21 @@ def build():
                     ],
                 ]
             )
+    for r in read(final / "examples.jsonl"):
+        data.append(
+            [
+                2,
+                safe(r["query"]),
+                safe(describe(r["ref"])),
+                [
+                    [t, safe(describe(r[k])), len(key(r[k]) ^ key(r["ref"]))]
+                    for k, t in labels.items()
+                ],
+            ]
+        )
     body = """<section id="errors"><h2>Разбор ошибок</h2>
-<select id="panel" aria-label="Панель"><option value="0">Общая панель</option><option value="1">Первый тест</option></select>
-<select id="arm" aria-label="С чем сравнить"><option value="0">Относительно N14</option><option value="1">Относительно второй строки</option><option value="2">Относительно третьей строки</option><option value="3">Относительно четвёртой строки</option></select>
+<select id="panel" aria-label="Панель"><option value="2">Итог · N23</option><option value="0">Общая панель N18</option><option value="1">Первый тест</option></select>
+<select id="arm" aria-label="С чем сравнить"><option value="0">Относительно N14</option><option value="1">Относительно второй строки</option><option value="2">Относительно третьей строки</option><option value="3">Относительно четвёртой строки</option><option value="4"></option><option value="5"></option><option value="6"></option></select>
 <select id="diff" aria-label="Изменения"><option value="better">Улучшения</option><option value="worse">Ухудшения</option><option value="miss">Все ошибки</option><option value="all">Все запросы</option></select><input id="q" placeholder="Поиск по запросу">
 <p><button id="prev">Назад</button> <span id="counter"></span> <button id="next">Дальше</button></p><div id="card"></div>
 <small>Сравниваем последнюю строку с выбранной. Число ошибок — сумма пропусков и лишних фильтров. Счётчик примеров без весов, поэтому он не показывает частоту в поиске.</small></section>"""
@@ -215,8 +254,8 @@ def build():
 function view(){let r=rows[i];$('prev').disabled=i===0;$('next').disabled=i+1>=rows.length;$('counter').textContent=r?(i+1)+' из '+rows.length:'Нет примеров';$('card').replaceChildren();if(!r)return;
 function item(k,v){const p=document.createElement('p'),b=document.createElement('b');b.textContent=k;p.append(b,document.createElement('br'),v);$('card').append(p)}
 item('Запрос',r[1]);item('Эталон Astra',r[2]);r[3].forEach(([k,v,e])=>item(k+' · ошибок '+e,v))}
-function change(){i=0;let p=+$('panel').value;let arm=$('arm');if(+arm.value>=3&&p)arm.value='0';
-let names=data.find(r=>r[0]===p)[3];Array.from(arm.options).forEach((opt,j)=>{opt.hidden=j>=names.length-1;opt.textContent='Сравнить с '+names[j][0]});
+function change(){i=0;let p=+$('panel').value;let arm=$('arm');if(+arm.value>=[4,3,7][p])arm.value='0';
+let names=data.find(r=>r[0]===p)[3];Array.from(arm.options).forEach((opt,j)=>{opt.hidden=j>=names.length-1;opt.textContent=opt.hidden?'':'Сравнить с '+names[j][0]});
 rows=data.filter(r=>{if(r[0]!==p)return false;let a=r[3][arm.value][2],b=r[3].at(-1)[2];return r[1].toLowerCase().includes($('q').value.trim().toLowerCase())&&({better:b<a,worse:b>a,miss:b>0,all:true})[$('diff').value]});view()}
 $('prev').onclick=()=>{i--;view()};$('next').onclick=()=>{i++;view()};for(let k of ['panel','arm','diff','q'])$(k).oninput=change;change()</script></html>"""
     (demo / "n17.html").write_text(
@@ -225,11 +264,15 @@ $('prev').onclick=()=>{i--;view()};$('next').onclick=()=>{i++;view()};for(let k 
             "DATA", json.dumps(data, ensure_ascii=False).replace("<", r"\u003c")
         )
     )
+    if "N17–N19 · Сравнение" in base:
+        (demo / "index.html").write_text(
+            base.replace("N17–N19 · Сравнение", "N17–N23 · Сравнение")
+        )
     if 'href="n17.html"' not in base:
         (demo / "index.html").write_text(
             base.replace(
                 "<main>",
-                '<main><section><a href="n17.html"><b>N17–N19 · Сравнение версий и ошибки →</b></a></section>',
+                '<main><section><a href="n17.html"><b>N17–N23 · Сравнение версий и ошибки →</b></a></section>',
                 1,
             )
         )
