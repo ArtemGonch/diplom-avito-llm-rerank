@@ -1,4 +1,12 @@
 {
+  "avito_text2filter_n15_20261216": {
+    "status": "done",
+    "path": "metrics/avito_text2filter_n15_20261216.json",
+    "execution_report": "docs/avito_text2filter_n15.md",
+    "changed_families": 140,
+    "clean_changed_families": 131,
+    "make_fallback_accepted": false
+  },
   "avito_text2filter_n14_20261216": {
     "status": "done",
     "path": "metrics/avito_text2filter_n14_20261216.json",

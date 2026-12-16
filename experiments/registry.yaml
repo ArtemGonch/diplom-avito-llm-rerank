@@ -365,6 +365,16 @@ experiments:
     execution_report: docs/avito_text2filter.md
     notes: "160 fresh families; 107 versus 108 exact filter sets for v3 and audited-Qwen v5. Family recall interval includes zero. BIO predicted zero of 57 hidden spans at the frozen threshold. v3 remains the default."
 
+  avito_text2filter_n15_20261216:
+    method: Qwen make-only fallback on empty predictions
+    dataset: avito_usedcars_text_queries_20261119
+    script: scripts/avito/run_text2filter_n15.py
+    status: done
+    finished: "2026-12-16"
+    metrics: results/current/metrics/avito_text2filter_n15_20261216.json
+    execution_report: docs/avito_text2filter_n15.md
+    notes: "Changed cases only. 131 clean of 140. Make fallback accepted = False."
+
   avito_text2filter_n14_20261216:
     method: second numeric extraction after entity resolution
     dataset: avito_usedcars_text_queries_20261119

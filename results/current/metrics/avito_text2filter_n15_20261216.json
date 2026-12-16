@@ -1,0 +1,33 @@
+{
+  "frame": 50321,
+  "agreement": {
+    "filters": 134,
+    "intent": 136,
+    "unresolved": 104,
+    "extra": 139,
+    "spans": 130,
+    "n": 140,
+    "arbitration": 40
+  },
+  "results": {
+    "n": 131,
+    "changed": 140,
+    "wins": 93,
+    "losses": 38,
+    "empty": 35,
+    "added_precision": 0.7099236641221374,
+    "reference_lower": 12498,
+    "risk": 0.0028004480716914706,
+    "p": 8.50252590334003e-07,
+    "passes": false
+  },
+  "timing": {
+    "p50": 0.601832999564067,
+    "p95": 3.440833000240673,
+    "n": 6000,
+    "p99": 4.567083000438288,
+    "over40": 0.0,
+    "replay": 140,
+    "enabled": false
+  }
+}
