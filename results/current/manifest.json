@@ -1,4 +1,12 @@
 {
+  "avito_text2filter_n10_20261216": {
+    "status": "done",
+    "path": "metrics/avito_text2filter_n10_20261216.json",
+    "execution_report": "docs/avito_text2filter_n10.md",
+    "fresh_test_families": 800,
+    "fresh_test_clean_families": 758,
+    "decision": "keep_current"
+  },
   "avito_text2filter_iterations_20261209": {
     "status": "done",
     "path": "metrics/avito_text2filter_iterations_20261209.json",

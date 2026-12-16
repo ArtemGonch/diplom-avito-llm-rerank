@@ -1,0 +1,75 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Text2Filter · Проверка на новых запросах</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5ef;color:#172e29;font:16px/1.5 system-ui,sans-serif}
+header{background:#10372e;color:#fff;padding:30px 0}main,.wrap{max-width:1180px;padding:0 20px;margin:auto}
+h1{font-size:clamp(28px,4vw,48px);letter-spacing:-.04em;margin:8px 0}header small{color:#bbdfc8}
+nav,.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center}nav a{color:white;font-size:14px;margin-right:12px}
+h2{font-size:23px;margin:0 0 12px}section{margin:18px 0;background:white;border-radius:20px;padding:22px;border:1px solid #dfe6dd}
+p,small{color:#51665e}p{margin:10px 0}select,input,button{font:inherit;padding:9px 12px;max-width:100%;border:1px solid #c8d6ca;background:white;border-radius:9px;color:inherit}
+button{background:#195e46;color:white;cursor:pointer}button:disabled{opacity:.35}table{border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums;width:100%}
+th,td{text-align:right;padding:10px;border-bottom:1px solid #e4e9e3;white-space:nowrap}th:first-child,td:first-child{text-align:left}
+th{color:#456053}tr.focus{background:#e2f4e9;font-weight:650}.scroll{overflow:auto}#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-top:18px}
+article{background:#f1f5ee;padding:14px;border-radius:12px;overflow-wrap:anywhere}article strong{display:block;font-size:27px}
+.bad{color:#963829}.ok{color:#00634d}#detail{overflow-wrap:anywhere}summary{cursor:pointer;font-weight:600}b{font-weight:650}
+@media(max-width:600px){section{padding:14px}main{padding:0 9px}td,th{padding:8px}}
+</style>
+<header><div class="wrap"><small>AVITO AUTO　/　16 ДЕКАБРЯ 2026　/　N10</small><h1>Какие фильтры есть в запросе?</h1>
+<nav><a href="#metrics">Качество</a><a href="#cases">Запросы и ошибки</a><a href="#coverage">Покрытие</a><a href="#extra">Новые фильтры</a><a href="#speed">Скорость</a><a href="#rules">Правила</a><a href="previous/index.html#bx">BX и прошлые замеры</a><a href="previous/profiles.html#u=14&tab=summary">Профили</a></nav></div></header>
+<main><section id="metrics"><h2>Сравнение на одинаковых запросах</h2>
+<div class="controls"><select id="scope" aria-label="Выборка"><option value="clean">Тест без запчастей</option><option value="supported">Только доступные фильтры</option><option value="mixed">Смешанные запросы</option><option value="all">Весь тест</option><option value="audit">Описательный аудит архива</option></select>
+<select id="weight" aria-label="Веса"><option value="units">По семействам / текстам</option><option value="traffic">По частоте событий</option></select></div>
+<div id="cards"></div><p id="note"></p><div id="quality"></div>
+<p>Точность — доля верных среди выданных фильтров. Полнота — доля найденных среди эталонных. Полный разбор требует совпадения всего набора. Покрытие — есть хотя бы один исходный фильтр. «Есть верный» — хотя бы один фильтр совпадает с эталоном. Ложное применение считается только на пустом эталоне.</p>
+<details><summary>Полнота по атрибутам · тест без запчастей, по семействам</summary><div id="byattr"></div></details><details><summary>Как принято решение</summary><div id="decision"></div></details></section>
+<section id="cases"><h2>Запросы и ошибки</h2><p>Здесь действует выборка из таблицы выше. Переключите модель и тип ошибки.</p>
+<div class="controls"><select id="model" aria-label="Модель"></select><select id="error" aria-label="Ошибка"><option value="err">Все ошибки</option><option value="empty">Нет ответа</option><option value="miss">Пропущен фильтр</option><option value="fp">Лишний фильтр</option><option value="none">Нет фильтров в эталоне</option><option value="fail">Невалидный или частичный ответ</option><option value="new">Новые атрибуты</option><option value="extra">Ошибка в новых полях</option><option value="all">Все случаи</option></select>
+<select id="group" aria-label="Тип запроса"></select><input id="search" placeholder="Поиск по тексту" aria-label="Поиск"></div>
+<p class="controls"><button id="back">Назад</button><span id="counter"></span><button id="next">Дальше</button></p><div id="detail"></div></section>
+<section id="coverage"><h2>Покрытие всего архива</h2><p>70 323 текста · 1 370 084 события. Учитываются валидные фильтры исходной схемы. Объём ответов сам по себе не показывает их правильность.</p><div id="population"></div><p id="invalid"></p><h3>Где нет ответа</h3><div id="empty"></div><p id="possible"></p><p id="agreement"></p></section>
+<section id="extra"><h2>Что можно добавить к каталогу</h2><p>Отдельные исследовательские поля. У географии нет идентификаторов площадки. Справочник <a href="https://www.geonames.org/export/">GeoNames RU</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, с локальной нормализацией. Для редких полей смотрите число примеров. Доли на нескольких случаях ненадёжны.</p><div id="extras"></div></section>
+<section id="speed"><h2>Задержка одного запроса</h2><div id="latency"></div>
+<p>Ориентир поиска 40 мс. CPU · по 6 000 замеров, 4 потока для BERT, 29 194 394 параметра. Qwen3-4B · H100, отдельный пилот на исторических текстах. Замеры получены на разном оборудовании и разных запросах, без сетевой очереди.</p></section>
+<section id="rules"><h2>Словарь и регулярные выражения Qwen</h2><p id="counts"></p><details><summary>Принятые правила и частота срабатывания</summary><div id="rulelist"></div></details></section></main>
+<script>
+const data=/*PAYLOAD*/,d=data.result,$=id=>document.getElementById(id);
+const names={gold:'Эталон Astra',current:'BERT v3 + объём и словарь',catalog:'Каталог',v3:'BERT v3',qwen:'Qwen3-4B',combined:'Словарь + регулярки',dictionary:'Словарь Qwen',patterns:'Регулярки Qwen',geo:'GeoNames'};
+const groups={parts:'Запчасти',supported:'Только фильтры',mixed:'Смешанные',geo:'География',broad:'Широкие',ambiguous:'Неоднозначные',none:'Нет фильтра',other:'Прочие',unsupported:'Вне каталога',car:'Автомобиль'};
+const attr={110000:'Марка',110001:'Модель',110003:'Кузов',110005:'Поколение',110010:'Комплектация',110011:'Мощность',110012:'Литры',110006:'Топливо',110007:'Привод',110008:'Коробка',633:'Цвет',164669:'Год',2687:'Пробег',price:'Цена',used:'С пробегом',exchange:'Обмен',damaged:'Повреждения',city:'Город',region:'Регион'};
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'),pct=n=>n==null?'—':(100*n).toFixed(2).replace('.',',')+'%',pp=n=>n==null?'—':(100*n).toFixed(2)+' п.п.';
+function table(id,head,rows){$(id).innerHTML='<div class="scroll"><table><thead><tr>'+head.map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr class="'+(r[0]===names.current?'focus':'')+'">'+r.map(x=>'<td>'+esc(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'}
+const arms=Object.keys(d.metrics.clean.units);
+$('model').innerHTML=arms.map(k=>'<option value="'+k+'">'+names[k]+'</option>').join('');$('model').value='current';
+$('group').innerHTML='<option value="">Все типы</option>'+Object.entries(groups).map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('');
+let pos=0,rows=[];
+function render(){
+let s=$('scope').value,w=$('weight').value,m=d.metrics[s][w],c=m.current;
+$('cards').innerHTML=[['Запросов',c.n],['Эталонных фильтров',c.gold],['Полнота BERT с правками',pct(c.recall)],['Полнота Qwen',pct(m.qwen.recall)]].map(([k,v])=>'<article>'+k+'<strong>'+v+'</strong></article>').join('');
+$('note').textContent=s==='audit'?'320 текстов из архива, включая ранее встречавшиеся. Только описание. Частотная оценка нестабильна, эффективный размер около 13.':'Тест из 800 новых семейств. Рамка отбора охватывает 54 849 семейств и 242 639 событий. Объёмы до взвешивания, доли с весами.';
+table('quality',['Метод','Точность','Полнота','F1','Полный разбор','Покрытие','Есть верный','Ложное применение','Верных / выдано'],arms.map(k=>[names[k],...['precision','recall','f1','exact','coverage','any_correct','false_apply'].map(x=>pct(m[k][x])),m[k].tp+' / '+m[k].predicted]));
+rows=data[s==='audit'?'audit':'test'].filter(r=>s==='clean'?r.group!=='parts':['supported','mixed'].includes(s)?r.group===s:true);
+const model=$('model').value;
+let reach=d.distribution[s==='audit'?'audit':'all'][w];
+$('possible').textContent=(s==='audit'?'Аудит':'Весь тест')+' · Astra нашла хотя бы один исходный фильтр в '+pct(reach.applicable)+' запросов. С учётом пяти новых полей — '+pct(reach.expanded)+'.';
+table('empty',['Тип запроса','Всего','Без ответа BERT с правками','Без ответа Qwen'],Object.entries(groups).map(([k,v])=>{let a=rows.filter(r=>r.group===k);return [v,a.length,...['current','qwen'].map(x=>a.filter(r=>!r.answers[x].filters.length).length)]}).filter(r=>r[1]));
+let e=d.extras[s==='audit'?'audit':'clean'];
+table('extras',['Поле · '+(s==='audit'?'аудит':'тест без запчастей')+' · без весов трафика','Метод','Верных / выдано / эталон','Точность','Полнота','F1'],Object.entries(e).flatMap(([k,v])=>Object.entries(v).filter(([a])=>k!=='extra'&&(a==='qwen'||a==='combined'||['city','region'].includes(k))).map(([a,x])=>[attr[k],names[a],[x.tp,x.predicted,x.gold].join(' / '),pct(x.precision),pct(x.recall),pct(x.f1)])));
+rows=rows.filter(r=>{let x=r.answers[model];return (!$('group').value||$('group').value===r.group)&&r.query.toLowerCase().includes($('search').value.toLowerCase())&&({err:x.missed||x.wrong,miss:x.missed,fp:x.wrong,none:!r.answers.gold.filters.length,empty:!x.filters.length,fail:x.status!=='ok',new:r.answers.gold.extra.length,extra:x.wrong_extra,all:true})[$('error').value]});
+pos=0;show()}
+function show(){let r=rows[pos];$('counter').textContent=rows.length?(pos+1)+' из '+rows.length:'Нет примеров';$('back').disabled=pos===0;$('next').disabled=pos+1>=rows.length;
+if(!r){$('detail').replaceChildren();return}
+let selected=r.answers[$('model').value];let fmt=vs=>vs.map(([a,v,t])=>(attr[a]||a)+' · '+(v==='yes'?'да':v)+' («'+t+'»)').join(' / ')||'—';
+$('detail').innerHTML='<h3>'+esc(r.query)+(r.masked?' · вход Qwen замаскирован':'')+'</h3><p>'+esc(groups[r.group]||r.group)+' · Вне исходных фильтров: '+esc(r.hidden.join(', ')||'—')+'</p><div id="issues"></div><div id="answers"></div>';
+$('issues').innerHTML='<p><b>'+esc(names[$('model').value])+'</b></p><p class="bad">Пропущено · '+esc(fmt(selected.missing_fields))+'<br>Лишнее · '+esc(fmt(selected.wrong_fields))+'</p>';
+table('answers',['Метод','Итог','Фильтры и цитаты','Новые поля'],['gold','current','qwen','v3','combined','dictionary','patterns','catalog','geo'].map(k=>{let x=r.answers[k];return [names[k],k==='gold'||k==='geo'?'—':x.status!=='ok'?x.status:[x.missed?'пропуск':'',x.wrong?'лишнее':''].filter(Boolean).join(', ')||'совпало',fmt(x.filters),fmt(x.extra)]}))}
+$('back').onclick=()=>{pos--;show()};$('next').onclick=()=>{pos++;show()};document.querySelectorAll('select,input').forEach(el=>el.oninput=render);
+table('byattr',['Атрибут','В эталоне',...arms.map(k=>names[k])],Object.entries(d.by_attribute).map(([k,v])=>[attr[k]||k,v.current.gold,...arms.map(a=>pct(v[a].recall))]).sort((a,b)=>b[1]-a[1]));
+table('population',['Метод','Текстов с ответом','Доля текстов','Событий с ответом','Доля событий','С новыми полями · тексты'],arms.map(k=>{let p=d.population[k],v=p.filters||{texts:0,events:0};return [names[k],v.texts,pct(v.texts/p.total.texts),v.events,pct(v.events/p.total.events),p.either?.texts||0]}));
+$('invalid').textContent='Qwen · невалидных ответов '+(d.population.qwen.model_error?.texts||0)+', частично разобранных '+(d.population.qwen.partial?.texts||0)+'. Учитываем только валидные значения. В 164 текстах архива, включая 4 из 800 тестовых, часть входа Qwen скрыта при подготовке данных.';
+$('agreement').textContent='Повторная разметка теста Astra · одинаковый набор фильтров у '+d.agreement.test.filters+' из '+d.agreement.test.n+'. Это оценка согласия двух разметчиков одной модели.';
+table('latency',['Метод','p50, мс','p95, мс','p99, мс','Доля свыше 40 мс'],Object.entries(d.latency).map(([k,v])=>[names[k],...[v.p50,v.p95,v.p99].map(x=>x.toFixed(3)),pct(v.over40)]));
+$('counts').textContent='Предложено '+d.rules.proposed+' · принято '+d.rules.accepted+' · срабатывало '+d.rules.activated+'. Минимум два исторических семейства без противоречий.';
+table('rulelist',['Вид','Выражение','Поле','Значение','Семейств','Срабатываний'],data.rules.map(([k,t,a,...r])=>[k,t,attr[a]||a,...r]));
+$('decision').textContent='Тест без запчастей · '+names[d.selected]+' относительно BERT с правками. '+({dev_rejected:'Правила не прошли отбор на разработке. Сравнение диагностическое.',accept:'Критерии замены выполнены.',worse:'Выявлено ухудшение.',inconclusive:'Для замены недостаточно доказательств.'})[d.decision]+' Изменение полноты '+pp(d.paired.recall.delta)+', парный 95% интервал '+(d.paired.recall.ci||[]).map(pp).join(' … ')+'.';
+render()
+</script></html>
